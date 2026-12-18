@@ -12,6 +12,7 @@ from sqlalchemy import (
     Text,
     Unicode,
     UnicodeText,
+    UniqueConstraint,
 )
 from sqlalchemy.orm import relationship
 
@@ -99,6 +100,8 @@ class LoanProduct(Base):
     last_verified_at = Column(DateTime(timezone=True), nullable=False, default=utc_now)
 
     category = relationship("LoanCategory", back_populates="products")
+    sync_record = relationship("LoanProductSyncRecord", back_populates="loan_product", uselist=False, cascade="all, delete-orphan")
+    histories = relationship("LoanProductHistory", back_populates="loan_product", cascade="all, delete-orphan")
 
 
 class UserLoanPreference(Base):
@@ -178,5 +181,77 @@ class PasswordResetToken(Base):
     created_at = Column(DateTime(timezone=True), nullable=False, default=utc_now)
 
 
+class BankSyncStatus(Base):
+    __tablename__ = "BankSyncStatuses"
+
+    sync_status_id = Column(Integer, primary_key=True, autoincrement=True)
+    bank_code = Column(String(64), unique=True, nullable=False, index=True)
+    bank_name = Column(Unicode(150), nullable=False)
+    status = Column(String(32), nullable=False, default="idle")  # idle | running | success | partial_success | failed
+    last_attempted_at = Column(DateTime(timezone=True), nullable=True)
+    last_success_at = Column(DateTime(timezone=True), nullable=True)
+    total_extracted = Column(Integer, nullable=False, default=0)
+    inserted_count = Column(Integer, nullable=False, default=0)
+    updated_count = Column(Integer, nullable=False, default=0)
+    unchanged_count = Column(Integer, nullable=False, default=0)
+    skipped_invalid_count = Column(Integer, nullable=False, default=0)
+    retry_count = Column(Integer, nullable=False, default=0)
+    error_message = Column(UnicodeText, nullable=True)
+    sources_json = Column(UnicodeText, nullable=True)
+    next_scheduled_run_at = Column(DateTime(timezone=True), nullable=True)
+    updated_at = Column(DateTime(timezone=True), nullable=False, default=utc_now, onupdate=utc_now)
+
+
+class LoanProductSyncRecord(Base):
+    __tablename__ = "LoanProductSyncRecords"
+    __table_args__ = (
+        UniqueConstraint("bank_code", "external_product_id", name="uq_sync_bank_external_product"),
+    )
+
+    sync_id = Column(Integer, primary_key=True, autoincrement=True)
+    loan_id = Column(Integer, ForeignKey("LoanProducts.loan_id", ondelete="CASCADE"), unique=True, nullable=False, index=True)
+    bank_code = Column(String(64), nullable=False, index=True)
+    external_product_id = Column(String(120), nullable=False, index=True)
+    canonical_source_url = Column(String(500), nullable=False, index=True)
+    content_hash = Column(String(64), nullable=False)
+    interest_rate_max = Column(Float, nullable=True)
+    rate_benchmark = Column(Unicode(120), nullable=True)
+    rate_type = Column(String(64), nullable=True)
+    published_effective_date = Column(String(64), nullable=True)
+    strict_db_sync_eligible = Column(Boolean, nullable=False, default=False)
+    raw_metadata_json = Column(UnicodeText, nullable=True)
+    last_seen_at = Column(DateTime(timezone=True), nullable=False, default=utc_now)
+    last_updated_at = Column(DateTime(timezone=True), nullable=False, default=utc_now)
+
+    loan_product = relationship("LoanProduct", back_populates="sync_record")
+
+
+class LoanProductHistory(Base):
+    __tablename__ = "LoanProductHistories"
+
+    history_id = Column(Integer, primary_key=True, autoincrement=True)
+    loan_id = Column(Integer, ForeignKey("LoanProducts.loan_id", ondelete="CASCADE"), nullable=False, index=True)
+    bank_code = Column(String(64), nullable=False, index=True)
+    external_product_id = Column(String(120), nullable=False)
+    previous_interest_rate = Column(Float, nullable=True)
+    new_interest_rate = Column(Float, nullable=True)
+    previous_min_amount = Column(Numeric(14, 2), nullable=True)
+    new_min_amount = Column(Numeric(14, 2), nullable=True)
+    previous_max_amount = Column(Numeric(14, 2), nullable=True)
+    new_max_amount = Column(Numeric(14, 2), nullable=True)
+    previous_tenure = Column(Integer, nullable=True)
+    new_tenure = Column(Integer, nullable=True)
+    previous_processing_fee = Column(Unicode(120), nullable=True)
+    new_processing_fee = Column(Unicode(120), nullable=True)
+    previous_effective_date = Column(String(64), nullable=True)
+    new_effective_date = Column(String(64), nullable=True)
+    change_summary = Column(UnicodeText, nullable=False)
+    changed_at = Column(DateTime(timezone=True), nullable=False, default=utc_now)
+
+    loan_product = relationship("LoanProduct", back_populates="histories")
+
+
 Index("ix_loan_products_category_rate", LoanProduct.category_id, LoanProduct.interest_rate)
 Index("ix_chat_messages_conv_time", ChatMessage.conversation_id, ChatMessage.timestamp)
+Index("ix_loan_product_histories_loan_time", LoanProductHistory.loan_id, LoanProductHistory.changed_at)
+

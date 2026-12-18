@@ -47,6 +47,20 @@ class Settings:
         if origin.strip()
     ]
 
+    # Automated Bank Loan Sync & Scheduler (default: every 3 hours = 180 minutes)
+    ENABLE_LOAN_SYNC_SCHEDULER: bool = os.getenv("ENABLE_LOAN_SYNC_SCHEDULER", "true").strip().lower() in {
+        "1", "true", "yes", "on"
+    }
+    LOAN_SYNC_INTERVAL_MINUTES: int = max(1, int(os.getenv("LOAN_SYNC_INTERVAL_MINUTES", "180")))
+    LOAN_SYNC_RUN_ON_STARTUP: bool = os.getenv("LOAN_SYNC_RUN_ON_STARTUP", "false").strip().lower() in {
+        "1", "true", "yes", "on"
+    }
+    LOAN_SYNC_HYDRATE_JSON_ON_STARTUP: bool = os.getenv("LOAN_SYNC_HYDRATE_JSON_ON_STARTUP", "true").strip().lower() in {
+        "1", "true", "yes", "on"
+    }
+    LOAN_SYNC_MAX_RETRIES: int = max(0, int(os.getenv("LOAN_SYNC_MAX_RETRIES", "2")))
+    LOAN_SYNC_RETRY_BACKOFF_SECONDS: float = max(0.0, float(os.getenv("LOAN_SYNC_RETRY_BACKOFF_SECONDS", "15")))
+
     @property
     def validated_database_name(self) -> str:
         if not re.fullmatch(r"[A-Za-z0-9_]{1,64}", self.MSSQL_DATABASE):

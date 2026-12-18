@@ -38,6 +38,7 @@ from app.scraper.sbi_config import (
     SBI_URL_CATEGORY_KEYWORDS,
 )
 from app.scraper.sbi_parser import (
+    _SBI_CATEGORY_HUB_PATHS,
     SbiRateAndChargeRegistry,
     _date_sort_key,
     _parse_sbi_income_limits,
@@ -56,6 +57,7 @@ from app.scraper.sbi_parser import (
     parse_sbi_product_html,
     parse_sbi_product_pdf,
     parse_sbi_scheme_rates_html,
+    sanitize_sbi_field_sources,
     sbi_canonicalize_url,
 )
 
@@ -353,6 +355,7 @@ class SbiScraper:
         curated_canons = {sbi_canonicalize_url(s.url) for s in SBI_CURATED_SEEDS}
         non_product_hubs = (
             {sbi_canonicalize_url(u) for u in SBI_DISCOVERY_INDEX_URLS}
+            | {sbi_canonicalize_url(f"{SBI_PORTAL_BASE_URL}{p}") for p in _SBI_CATEGORY_HUB_PATHS}
             | {sbi_canonicalize_url(f"{SBI_BASE_URL}/"), sbi_canonicalize_url(f"{SBI_PORTAL_BASE_URL}/")}
             | SBI_SHARED_RATE_CHARGE_URLS
         ) - curated_canons
@@ -808,6 +811,9 @@ class SbiScraper:
             canonicalize_fn=sbi_canonicalize_url,
             shared_rate_urls=SBI_SHARED_RATE_CHARGE_URLS,
         )
+        for p in deduped:
+            p.compute_missing_fields()
+            sanitize_sbi_field_sources(p)
 
         has_disability = any("disability" in p.category_tags for p in deduped)
         effective_not_listed = frozenset() if has_disability else SBI_NOT_LISTED_CATEGORIES

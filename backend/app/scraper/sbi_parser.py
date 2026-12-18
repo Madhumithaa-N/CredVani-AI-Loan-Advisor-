@@ -100,26 +100,47 @@ _SBI_NON_APPLY_PATHS: Tuple[str, ...] = (
     "penal-interest-other-charges",
 )
 
+_SBI_CATEGORY_HUB_PATHS: FrozenSet[str] = frozenset(
+    {
+        "/web/personal-banking/loans/auto-loans",
+        "/web/personal-banking/loans/personal-loans",
+        "/web/personal-banking/loans/education-loans",
+        "/web/personal-banking/loans/home-loans",
+        "/web/personal-banking/loans/gold-loan",
+        "/web/personal-banking/loans/loans-against-property",
+        "/web/personal-banking/loans/loans-against-securities",
+        "/web/business/sme/sme-loans",
+        "/web/agri-rural/agriculture-banking/crop-loan",
+        "/web/agri-rural/agriculture-banking/allied-activities",
+        "/web/agri-rural/agriculture-banking/farm-mechanization-loan",
+        "/web/agri-rural/agriculture-banking/government-schemes",
+        "/web/agri-rural/agriculture-banking/micro-credit",
+        "/web/agri-rural/agriculture-banking/miscellaneous-activities",
+    }
+)
+
 _SBI_RATE_ALIAS_RULES: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
-    ("xpress credit", ("xpress credit", "real time xpress", "personal loan")),
-    ("sbi pension loan", ("pension loan", "loans to pensioners", "jai jawan", "papnl")),
-    ("pre-approved personal loan", ("pre-approved personal", "papl")),
+    ("xpress credit", ("xpress credit", "real time xpress")),
+    ("jai jawan pension loan", ("jai jawan",)),
+    ("sbi pension loan", ("pension loan", "loans to pensioners", "papnl")),
+    ("pre-approved personal loan", ("pre-approved personal", "pre approved personal", "papl")),
     ("green car loan", ("green car", "electric car")),
     ("loyalty car loan", ("loyalty car",)),
     ("pre-owned car loan", ("pre-owned car", "pre owned car", "certified pre-owned")),
     ("super bike loan", ("super bike",)),
     ("two wheeler loan", ("two wheeler", "two-wheeler")),
     ("commercial vehicle", ("commercial vehicle", "fleet finance", "transport vehicle")),
-    ("sbi car loan", ("new car loan", "assured car loan", "sbi car loan", "nri car loan", "auto loan")),
+    ("sbi car loan", ("new car loan", "sbi car loan", "nri car loan", "auto loan", "sbi new car")),
+    ("assured car loan", ("assured car loan",)),
     ("sbi pm-vidyalaxmi", ("pm vidyalaxmi", "pm-vidyalaxmi", "pmvl")),
     ("shaurya education loan", ("shaurya education",)),
     ("global ed-vantage", ("global ed-vantage", "global ed vantage")),
     ("sbi skill loan", ("skill loan",)),
     ("sbi scholar loan", ("scholar loan",)),
     ("sbi student loan", ("student loan", "education loan")),
-    ("loan against nsc/kvp", ("nsc/kvp", "nsc / kvp")),
+    ("loan against nsc/kvp", ("nsc/kvp", "nsc / kvp", "nscs/kvps")),
     ("loan against mutual fund", ("mutual fund", "lamf")),
-    ("loan against insurance", ("insurance polic",)),
+    ("loan against insurance", ("insurance polic", "surrender value")),
     ("loan against sovereign gold bond", ("sovereign gold bond", "sgb")),
     ("loan against time deposit", ("time deposit", "fixed deposit", "over-draft against deposit", "overdraft against deposit", "od against deposit")),
     ("insta home top up loan", ("insta home top up", "insta home top-up", "yono insta home top up")),
@@ -127,6 +148,7 @@ _SBI_RATE_ALIAS_RULES: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
     ("home top up od", ("top up (od)", "top-up (od)", "home top up od", "top up overdraft")),
     ("home top up loan", ("home top up", "home top-up", "top up loan")),
     ("reverse mortgage loan", ("reverse mortgage", "rml")),
+    ("rent plus", ("rent plus", "lease rental")),
     ("loan against property (p-lap)", ("p-lap", "loans against property", "mortgage of immovable property")),
     ("home loan", ("home loan (tl)", "home loan", "nri home")),
     ("pm surya ghar", ("surya ghar", "solar roof top", "solar rooftop")),
@@ -141,13 +163,14 @@ _SBI_RATE_ALIAS_RULES: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
     ("kisan samriddhi rin", ("kisan samriddhi",)),
     ("tractor loan", ("tractor", "drip irrigation", "farm mechanization")),
     ("gold loan", ("gold loan",)),
-    ("loan against property", ("against property", "rent plus", "lease rental")),
+    ("loan against property", ("against property",)),
     ("supply chain finance", ("supply chain", "e-dealer", "e-vendor")),
     ("cgtmse", ("cgtmse",)),
     ("pmegp", ("pmegp",)),
     ("pmmy", ("mudra", "pmmy")),
     ("stand-up india", ("stand-up india", "stand up india")),
     ("sbi asmita", ("asmita", "women entrepreneur")),
+    ("xpress credit", ("personal loan",)),
 )
 
 # SHA-256 checksum-verified verbatim transcript of SBI's official Home Loan Card Rate JPEG
@@ -248,6 +271,9 @@ def validate_sbi_application_url(url: str) -> Tuple[bool, Optional[str]]:
     low = url.lower()
     if any(tok in low for tok in _SBI_NON_APPLY_PATHS):
         return False, "irrelevant_utility_link"
+    parsed_path = urlparse(low).path.rstrip("/")
+    if parsed_path in _SBI_CATEGORY_HUB_PATHS:
+        return False, "irrelevant_utility_link"
     return True, None
 
 
@@ -267,6 +293,8 @@ def is_generic_sbi_marketing_page(title: str, container: Tag, url: str) -> bool:
     path = urlparse(low_url).path.strip("/")
 
     if not path and not any(h in low_url for h in ("homeloans.sbi", "sbicard.com")):
+        return True
+    if f"/{path}" in _SBI_CATEGORY_HUB_PATHS:
         return True
     if is_sbi_boilerplate_url(low_url):
         return True
@@ -587,7 +615,7 @@ def _preprocess_rate_line_for_effective(
         return None
     low = ln.lower()
     if re.search(
-        r"\b(?:overdue\s+amount|period\s+of\s+default|penal\s+(?:charge|interest)|over\s+and\s+above)\b",
+        r"\b(?:overdue\s+amount|period\s+of\s+default|penal\s+(?:charge|interest)|over\s+and\s+above|mean\s+rate|mean\s+roi)\b",
         low,
     ):
         return None
@@ -613,17 +641,20 @@ def _preprocess_rate_line_for_effective(
             cleaned = " | ".join(selected)
         elif len(cells) >= 3:
             # Heuristic for unheaded SBI tables like: Scheme | [MCLR] | Spread | Effective Rate | [Reset]
+            # vs multi-slab effective rows like: 6. | Interest Rate | EBLR - 2.15% Effective Rate ... 6.00% | EBLR + 0% Effective Rate ... 8.15%
             filtered_cells: List[str] = []
             for idx_c, cell_v in enumerate(cells):
-                if idx_c == 0:
+                if idx_c == 0 or (idx_c == 1 and re.match(r"^\s*(?:interest\s+rate|rate\s+of\s+interest)\b", cell_v, re.I) and "%" not in cell_v):
                     continue
                 if re.search(r"\b\d+\s*(?:year|month)s?\b", cell_v, re.I) and "%" not in cell_v:
                     continue
                 filtered_cells.append(cell_v)
             if filtered_cells:
-                # If last percentage cell clearly follows smaller spread/base cells, prefer last percentage cell
                 pct_cells = [c for c in filtered_cells if "%" in c]
-                if len(pct_cells) >= 2:
+                eff_cells = [c for c in pct_cells if "effective" in c.lower()]
+                if len(eff_cells) >= 2:
+                    cleaned = " | ".join(eff_cells)
+                elif len(pct_cells) >= 2 and not any("effective" in c.lower() for c in pct_cells[:-1]):
                     cleaned = pct_cells[-1]
                 else:
                     cleaned = " | ".join(filtered_cells)
@@ -641,13 +672,25 @@ def _preprocess_rate_line_for_effective(
         cleaned,
         flags=re.I,
     )
+    # Strip "One Year MCLR is 8.95% + Spread is 1.25 BPS =" and parenthetical "8.90% + 3.25% =" benchmark arithmetic
+    cleaned = re.sub(
+        r"(?:\d+[- ]?(?:year|month)s?\s*)?(?:EBLR|RLLR|EBR|MCLR|Repo\s+Rate)\s*(?:is|@|=|:)\s*\d{1,2}\.\d{1,2}\s*%?(?:\s*\+\s*spread\s*(?:is)?\s*\d+(?:\.\d+)?\s*(?:%|bps)\s*=?)?",
+        "",
+        cleaned,
+        flags=re.I,
+    )
+    cleaned = re.sub(r"\b\d{1,2}\.\d{1,2}\s*%\s*\+\s*\d{1,2}\.\d{1,2}\s*%?\s*(?:=|,)?", "", cleaned, flags=re.I)
     # Strip "100 bps", "200 bps" standalone mentions
     cleaned = re.sub(r"\b\d+\s*bps\b", "", cleaned, flags=re.I)
     cleaned = _clean_text(cleaned)
     return cleaned or None
 
 
-def _parse_sbi_interest_info(rate_lines: List[str]) -> InterestRateInfo:
+def _parse_sbi_interest_info(
+    rate_lines: List[str],
+    conflicts_out: Optional[List[Dict[str, Any]]] = None,
+    source_url: Optional[str] = None,
+) -> InterestRateInfo:
     if not rate_lines:
         return InterestRateInfo()
     clean_rate_lines = [
@@ -655,7 +698,7 @@ def _parse_sbi_interest_info(rate_lines: List[str]) -> InterestRateInfo:
         for ln in rate_lines
         if ln
         and not re.search(
-            r"\b(?:overdue\s+amount|period\s+of\s+default|penal\s+(?:charge|interest)|over\s+and\s+above)\b",
+            r"\b(?:overdue\s+amount|period\s+of\s+default|penal\s+(?:charge|interest)|over\s+and\s+above|mean\s+rate|mean\s+roi)\b",
             ln,
             re.I,
         )
@@ -672,6 +715,46 @@ def _parse_sbi_interest_info(rate_lines: List[str]) -> InterestRateInfo:
     if not clean_rate_lines:
         return InterestRateInfo()
 
+    # Track per-line effective dates (including preceding FAQ date context like "A: As on date (15.12.2025),")
+    line_dates: List[Tuple[str, Optional[str], Tuple[int, int, int]]] = []
+    inherited_faq_date: Optional[str] = None
+    for ln in clean_rate_lines:
+        ln_eff = _parse_sbi_effective_date(ln) or parse_pdf_effective_date(ln)
+        if re.search(r"\bas\s+on\s+date\b", ln, re.I) and ln_eff:
+            inherited_faq_date = ln_eff
+        elif re.match(r"^\s*\([a-z0-9]+\)", ln, re.I) and not ln_eff and inherited_faq_date:
+            ln_eff = inherited_faq_date
+        else:
+            inherited_faq_date = None
+        line_dates.append((ln, ln_eff, _date_sort_key(ln_eff)))
+
+    dated_keys = [dk for _, _, dk in line_dates if dk > (0, 0, 0)]
+    active_lines: List[str] = []
+    superseded_lines: List[Tuple[str, str]] = []
+    if dated_keys:
+        newest_key = max(dated_keys)
+        newest_eff = next(eff for _, eff, dk in line_dates if dk == newest_key)
+        for ln, ln_eff, dk in line_dates:
+            if dk > (0, 0, 0) and dk < newest_key:
+                superseded_lines.append((ln, ln_eff or ""))
+            else:
+                active_lines.append(ln)
+        if not active_lines:
+            active_lines = list(clean_rate_lines)
+        elif superseded_lines and conflicts_out is not None:
+            conflicts_out.append(
+                {
+                    "field": "interest_rate",
+                    "product_page_value": f"outdated_schedule ({superseded_lines[0][1]}): {superseded_lines[0][0][:180]}",
+                    "rate_table_value": f"latest_schedule ({newest_eff})",
+                    "source_url": source_url,
+                    "effective_date": newest_eff,
+                    "resolution": f"ignored_outdated_schedule ({superseded_lines[0][1]} < {newest_eff})",
+                }
+            )
+    else:
+        active_lines = list(clean_rate_lines)
+
     # Column-aware filtering across pipe-delimited table rows
     eff_cols: Optional[set] = None
     spread_cols: Optional[set] = None
@@ -682,7 +765,7 @@ def _parse_sbi_interest_info(rate_lines: List[str]) -> InterestRateInfo:
     slabs: List[Dict[str, Any]] = []
     pa_pcts: List[float] = []
 
-    for ln in clean_rate_lines:
+    for ln in active_lines:
         if "|" in ln and not re.search(r"processing\s+(?:fee|charge)", ln, re.I):
             cells = [c.strip() for c in ln.split("|")]
             low_cells = [c.lower() for c in cells]
@@ -717,6 +800,20 @@ def _parse_sbi_interest_info(rate_lines: List[str]) -> InterestRateInfo:
                         if val_s not in spread_col_vals:
                             spread_col_vals.append(val_s)
 
+            # Extract multi-slab rates directly when a single pipe row contains multiple "Effective Rate ... X.XX%" cells
+            if not eff_cols and not (spread_cols or mclr_cols):
+                eff_slab_cells = [c for c in cells if "effective" in c.lower() and "%" in c]
+                if len(eff_slab_cells) >= 2:
+                    for ec in eff_slab_cells:
+                        ec_pre = _preprocess_rate_line_for_effective(ec)
+                        if ec_pre:
+                            effective_lines.append(ec_pre)
+                            ec_pcts = [float(p) for p in re.findall(r"(?<![\d.])(\d{1,2}(?:\.\d{1,2})?)\s*%", ec_pre) if 4.5 <= float(p) <= 28.0]
+                            if ec_pcts:
+                                slabs.append({"description": ec[:180], "min_rate_pct": min(ec_pcts), "max_rate_pct": max(ec_pcts)})
+                                pa_pcts.extend(ec_pcts)
+                    continue
+
             pre = _preprocess_rate_line_for_effective(ln, eff_cols=eff_cols, spread_cols=spread_cols, mclr_cols=mclr_cols)
             if pre:
                 effective_lines.append(pre)
@@ -733,6 +830,7 @@ def _parse_sbi_interest_info(rate_lines: List[str]) -> InterestRateInfo:
             if pre:
                 effective_lines.append(pre)
 
+    joined_active = " ".join(active_lines)
     joined_orig = " ".join(clean_rate_lines)
     rate_clean = " ".join(effective_lines)
     info = parse_interest_from_lines(effective_lines) if effective_lines else InterestRateInfo()
@@ -746,13 +844,20 @@ def _parse_sbi_interest_info(rate_lines: List[str]) -> InterestRateInfo:
         (r"\b(?:2[- ]year|1[- ]year|3[- ]month|6[- ]month)?\s*MCLR\b", "MCLR"),
         (r"\bfixed\s+rate\b", "Fixed Rate"),
     ):
-        if re.search(b_pat, joined_orig, re.I):
+        if re.search(b_pat, joined_active, re.I):
             benchmark = b_name
             break
 
-    has_fixed = bool(re.search(r"\bfixed(?:\s+rate)?\b|\bno\s+reset\b", joined_orig, re.I))
-    has_floating = bool(re.search(r"\bfloating\b|\bEBLR\b|\bRLLR\b|\bEBR\b|\brepo\b|\bMCLR\b", joined_orig, re.I))
-    if re.search(r"effective\s+interest\s+rate\s+with\s+no\s+reset|fixed\s+rate[-\s]+interest\s+rate\s+applied\s+at\s+the\s+time", joined_orig, re.I):
+    joined_for_type = re.sub(r"\b(?:repayment|emi)\s+(?:is|will\s+be)\s+fixed\b", " ", joined_active, flags=re.I)
+    has_fixed = bool(
+        re.search(
+            r"\bfixed\s+(?:rate|interest)\b|\bno\s+reset\b|\((?:\s*)?fixed(?:\s*)?\)|\bfixed\b\s*$",
+            joined_for_type,
+            re.I,
+        )
+    )
+    has_floating = bool(re.search(r"\bfloating\b|\bEBLR\b|\bRLLR\b|\bEBR\b|\brepo\b|\bMCLR\b", joined_for_type, re.I))
+    if re.search(r"effective\s+interest\s+rate\s+with\s+no\s+reset|fixed\s+rate[-\s]+interest\s+rate\s+applied\s+at\s+the\s+time", joined_for_type, re.I):
         rate_type = "Fixed"
     elif has_fixed and has_floating:
         rate_type = "Floating / Fixed"
@@ -765,20 +870,38 @@ def _parse_sbi_interest_info(rate_lines: List[str]) -> InterestRateInfo:
 
     spread = None
     if spread_col_vals:
-        spread = spread_col_vals[0] if len(spread_col_vals) == 1 else f"{spread_col_vals[0]} - {spread_col_vals[-1]}"
+        uniq_spreads = list(dict.fromkeys(spread_col_vals))
+        spread = uniq_spreads[0] if len(uniq_spreads) == 1 else f"{uniq_spreads[0]} - {uniq_spreads[-1]}"
     else:
-        sp_patterns = [
-            r"(?:EBLR|RLLR|EBR|MCLR|Repo\s+Rate)\s*\+\s*(\d+(?:\.\d+)?%?(?:\s*(?:to|-)\s*\d+(?:\.\d+)?%?)?)",
-            r"(\d+(?:\.\d+)?%?\s*(?:to|-)\s*\d+(?:\.\d+)?%?)\s+(?:above|over)\s+(?:\d+[- ]?(?:year|month)s?\s*)?(?:MCLR|EBLR|EBR|RLLR)",
-            r"(\d+(?:\.\d+)?\s*(?:%|bps))\s+(?:above|over)\s+(?:\d+[- ]?(?:year|month)s?\s*)?(?:MCLR|EBLR|EBR|RLLR)",
-        ]
-        if not saw_mclr_cols:
-            sp_patterns.append(r"\|\s*(\d{1,2}\.\d{1,2}\s*%\s*(?:[-–to]+\s*\d{1,2}\.\d{1,2}\s*%)?)\s*\|")
-        for sp_pat in sp_patterns:
-            m_spread = re.search(sp_pat, joined_orig, re.I)
-            if m_spread:
-                spread = m_spread.group(1).strip()
-                break
+        signed_spreads: List[str] = []
+        for m_signed in re.finditer(
+            r"(?:EBLR|RLLR|EBR|MCLR|Repo\s+Rate)\s*([+-])\s*(\d+(?:\.\d+)?\s*(?:%|bps)?)",
+            joined_active,
+            re.I,
+        ):
+            sign = m_signed.group(1)
+            val = re.sub(r"\s+", "", m_signed.group(2))
+            if not val.endswith(("%", "bps")):
+                val += "%"
+            formatted = f"-{val}" if sign == "-" else val
+            if formatted not in signed_spreads:
+                signed_spreads.append(formatted)
+        if len(signed_spreads) >= 2:
+            spread = f"{signed_spreads[0]} to {signed_spreads[-1]}"
+        else:
+            sp_patterns = [
+                r"(?:EBLR|RLLR|EBR|MCLR|Repo\s+Rate)\s*\+\s*(\d+(?:\.\d+)?%?(?:\s*(?:to|-)\s*\d+(?:\.\d+)?%?)?)",
+                r"(?:EBLR|RLLR|EBR|MCLR|Repo\s+Rate)\s*(-\s*\d+(?:\.\d+)?%?)",
+                r"(\d+(?:\.\d+)?%?\s*(?:to|-)\s*\d+(?:\.\d+)?%?)\s+(?:above|over)\s+(?:\d+[- ]?(?:year|month)s?\s*)?(?:MCLR|EBLR|EBR|RLLR)",
+                r"(\d+(?:\.\d+)?\s*(?:%|bps))\s+(?:above|over)\s+(?:\d+[- ]?(?:year|month)s?\s*)?(?:MCLR|EBLR|EBR|RLLR)",
+            ]
+            if not saw_mclr_cols:
+                sp_patterns.append(r"\|\s*(\d{1,2}\.\d{1,2}\s*%\s*(?:[-–to]+\s*\d{1,2}\.\d{1,2}\s*%)?)\s*\|")
+            for sp_pat in sp_patterns:
+                m_spread = re.search(sp_pat, joined_active, re.I)
+                if m_spread:
+                    spread = re.sub(r"\s+", " ", m_spread.group(1)).strip()
+                    break
 
     min_pct = None
     max_pct = None
@@ -796,8 +919,8 @@ def _parse_sbi_interest_info(rate_lines: List[str]) -> InterestRateInfo:
         rate_clean,
         re.I,
     ):
-        frag_ctx = rate_clean[max(0, m_single.start() - 36): min(len(rate_clean), m_single.end() + 24)]
-        if re.search(r"p\.?\s*a\.?|per\s+annum|starting\s+from|mean\s+rate|effective\s+(?:rate|interest)|interest\s+rate|rate\s+of\s+interest|roi\s*:|\bfixed\b|\bwef\b", frag_ctx, re.I):
+        frag_ctx = rate_clean[max(0, m_single.start() - 40): min(len(rate_clean), m_single.end() + 28)]
+        if re.search(r"p\.?\s*a\.?|per\s+annum|starting\s+from|effective\s+(?:rate|interest)|interest\s+rate|rate\s+of\s+interest|roi\s*:|\bfixed\b|\bwef\b|as\s+of\s+\d", frag_ctx, re.I):
             v = float(m_single.group(1))
             if 4.5 <= v <= 60.0:
                 pa_pcts.append(v)
@@ -819,11 +942,15 @@ def _parse_sbi_interest_info(rate_lines: List[str]) -> InterestRateInfo:
             max_pct = round(max(pm_pcts) * 12, 2)
 
     women_conc = None
-    m_w = re.search(r"(\d\.\d{1,2})\s*%\s*(?:concession|lower|discount|rebate)[^.|]{0,50}(?:women|girl)", joined_orig, re.I)
+    m_w = re.search(r"(\d\.\d{1,2})\s*%\s*(?:concession|lower|discount|rebate)[^.|]{0,50}(?:women|girl)", joined_active, re.I)
     if m_w:
         women_conc = float(m_w.group(1))
 
-    eff = _parse_sbi_effective_date(joined_orig) or parse_pdf_effective_date(joined_orig)
+    if spread and re.fullmatch(r"\d+(?:\.\d+)?", spread.strip()):
+        if float(spread.strip()) >= 25.0:
+            spread = f"{spread.strip()} bps"
+
+    eff = _parse_sbi_effective_date(joined_active) or parse_pdf_effective_date(joined_active)
     raw_txt = " | ".join(clean_rate_lines)[:500] if clean_rate_lines else info.raw_text
     return InterestRateInfo(
         min_rate_pct=min_pct,
@@ -835,6 +962,7 @@ def _parse_sbi_interest_info(rate_lines: List[str]) -> InterestRateInfo:
         effective_date=eff,
         raw_text=raw_txt,
         rate_slabs=slabs,
+        conflicts=list(conflicts_out or []),
     )
 
 
@@ -884,21 +1012,64 @@ def _split_fixed_vs_percentage_charges(lines: List[str]) -> Tuple[List[str], Lis
     return pct_clauses, fixed_clauses
 
 
+def _clean_sbi_fee_fragment(txt: str) -> Optional[str]:
+    s = _clean_text(txt)
+    if not s or s.endswith("?"):
+        return None
+    s = re.sub(r"^\s*\d+\.\s*\|\s*(?:(?:processing\s+(?:fees?|charges?)|fees?)\s*\|\s*)?", "", s, flags=re.I).strip()
+    low = s.lower().strip(" .:-")
+    if not low or re.fullmatch(r"\d+", low) or low in {"processing fee", "processing fees", "processing charges", "processing fee/ upfront fee", "processing fee /upfront fee"}:
+        return None
+    if re.search(r"click\s+here\s+to\s+view", low):
+        return None
+    if re.match(r"^(?:avail\s+)?low(?:est)?(?:\s+loan)?\s+processing\s+(?:fees?|charges?)\b", low):
+        if re.search(r"\d|nil|zero|waiv", low):
+            s = re.sub(r"^(?:avail\s+)?low(?:est)?(?:\s+loan)?\s+processing\s+(?:fees?|charges?)\s*[.|:-]*\s*", "", s, flags=re.I).strip()
+            low = s.lower().strip(" .:-")
+        else:
+            return None
+    if re.match(r"^no\s+hidden\s+costs?\s+or\s+administrative\s+charges?$", low):
+        return None
+    if not low:
+        return None
+    return s
+
+
 def _parse_sbi_charges(fee_lines: List[str], all_lines: List[str]) -> ChargesInfo:
-    concise_proc = _extract_concise_fee_lines(fee_lines or all_lines)
+    raw_concise = _extract_concise_fee_lines(fee_lines or all_lines)
+    concise_proc: List[str] = []
+    for item in raw_concise:
+        pre_cleaned = re.sub(r"^\s*\d+\.\s*\|\s*(?:(?:processing\s+(?:fees?|charges?)|fees?)\s*\|\s*)?", "", item, flags=re.I).strip()
+        for seg in re.split(r"\s*\|\s*", pre_cleaned):
+            cs = _clean_sbi_fee_fragment(seg)
+            if cs and cs not in concise_proc:
+                concise_proc.append(cs)
+    # Also accept direct "Processing Charges ..." or "% of loan amount + Service Tax/GST" lines when fee_lines came from Fees tab
+    if not concise_proc and fee_lines:
+        for ln in fee_lines:
+            cs = _clean_sbi_fee_fragment(ln)
+            if cs and (
+                re.search(r"\b(?:nil|zero|no\s+processing|%\s+of\s+(?:the\s+)?loan|rs\.?|₹|guarantee\s+fee)\b", cs, re.I)
+            ) and cs not in concise_proc:
+                concise_proc.append(cs)
+
     pool = fee_lines + all_lines
 
-    def _find(pat: str) -> Optional[str]:
+    def _find(pat: str, exclude_no_hidden: bool = False) -> Optional[str]:
         for ln in pool:
+            if ln.strip().endswith("?"):
+                continue
+            if exclude_no_hidden and re.search(r"\bno\s+hidden\s+cost|\bno\s+administrative\s+charge", ln, re.I) and not re.search(r"\d|rs\.?|₹", ln, re.I):
+                continue
             if re.search(pat, ln, re.I):
                 return ln.strip()[:260]
         return None
 
     proc_str = " | ".join(concise_proc)[:450].strip() if concise_proc else None
     doc_ch = _find(r"documentation\s+(?:charge|fee)|stamp\s+duty|franking|cibil\s+charge|cersai")
-    admin_ch = _find(r"administrative\s+charge|legal\s*(?:&|and)?\s*technical|valuation\s+(?:charge|fee)|appraiser\s+charge|inspection\s+charge|login\s+fee")
+    admin_ch = _find(r"administrative\s+charge|legal\s*(?:&|and)?\s*technical|valuation\s+(?:charge|fee)|appraiser\s+charge|inspection\s+charge|login\s+fee", exclude_no_hidden=True)
     penal_ch = _find(r"penal\s+(?:charge|interest)|overdue\s+interest|late\s+payment|bouncing\s+charge|dishonour")
-    pct_fees, fixed_fees = _split_fixed_vs_percentage_charges(fee_lines or concise_proc)
+    pct_fees, fixed_fees = _split_fixed_vs_percentage_charges(concise_proc or [ln for ln in fee_lines if not ln.strip().endswith("?")])
 
     other_parts: List[str] = []
     if pct_fees:
@@ -907,16 +1078,28 @@ def _parse_sbi_charges(fee_lines: List[str], all_lines: List[str]) -> ChargesInf
         other_parts.append(f"Fixed fees: {'; '.join(fixed_fees[:3])}")
     other_extra = _find(r"foreclosure|pre[- ]?payment|cancellation|statement\s+charge")
     if other_extra:
-        # Extract the specific prepayment/foreclosure clause rather than an unrelated table prefix
+        # Extract the specific prepayment/foreclosure clause rather than an unrelated tenure/table prefix
+        extracted_clause: Optional[str] = None
         for seg in re.split(r"\s*\|\s*|(?<!\d)\.(?!\d)(?=\s|$)", other_extra):
             if re.search(r"foreclosure|pre[- ]?payment|cancellation|statement\s+charge", seg, re.I):
-                other_extra = seg.strip()[:220]
+                seg_clean = seg.strip()
+                if re.search(r"\b(?:tenor|months|years|moratorium)\b", seg_clean, re.I):
+                    m_paren = re.search(r"\(([^)]*(?:pre[- ]?payment|foreclosure)[^)]*)\)", seg_clean, re.I)
+                    if m_paren:
+                        extracted_clause = m_paren.group(1).strip()
+                    else:
+                        m_tail = re.search(r"((?:no|nil|zero)\s+[^.;|]*(?:pre[- ]?payment|foreclosure)[^.;|]*)", seg_clean, re.I)
+                        extracted_clause = m_tail.group(1).strip() if m_tail else None
+                else:
+                    extracted_clause = seg_clean[:220]
                 break
-        if other_extra and other_extra not in other_parts:
-            other_parts.append(other_extra)
+        if extracted_clause and extracted_clause not in other_parts:
+            other_parts.append(extracted_clause[:220])
     other_ch = " | ".join(other_parts)[:380] if other_parts else None
 
-    raw_all = " | ".join(fee_lines)[:450].strip() if fee_lines else proc_str
+    cleaned_raw_fees = [_clean_sbi_fee_fragment(ln) for ln in fee_lines]
+    cleaned_raw_fees = [c for c in cleaned_raw_fees if c]
+    raw_all = " | ".join(cleaned_raw_fees)[:450].strip() if cleaned_raw_fees else proc_str
     gst_app, gst_note = _extract_sbi_gst_details(proc_str, doc_ch, admin_ch, penal_ch, other_ch, raw_all)
 
     return ChargesInfo(
@@ -936,22 +1119,35 @@ def _normalize_sbi_amount_line(line: str) -> str:
     s = re.sub(r"\blkahs?\b", "Lakhs", s, flags=re.I)
     s = re.sub(r"(?i)(amount|cap|limit|minimum|maximum|max\.?|min\.?)\s*[-–:]\s*(Rs\.?|₹|INR)", r"\1: \2", s)
     s = re.sub(r"(?i)from\s+(?=\d[\d,]*(?:\.\d+)?\s+to\s+(?:Rs\.?|₹))", "from Rs. ", s)
+    # Normalize unitless Stand-Up India style phrases: "between 10 lakh and 1 Crore", "above 10 lakh and upto 100 lakh"
+    s = re.sub(
+        r"(?i)\b(between|above)\s+(\d[\d,]*(?:\.\d+)?)\s*(lakhs?|lacs?|crores?|cr)\s+and\s+(?:(upto|up\s*to)\s+)?(\d[\d,]*(?:\.\d+)?)\s*(lakhs?|lacs?|crores?|cr)\b",
+        lambda m: f"{m.group(1)} Rs. {m.group(2)} {m.group(3)} and {m.group(4) or 'up to'} Rs. {m.group(5)} {m.group(6)}",
+        s,
+    )
     return s
 
 
 def _is_sbi_non_quantum_line(line: str) -> bool:
     low = line.lower().strip()
     if re.search(
-        r"\b(?:processing\s+fee|upfront\s+fee|guarantee\s+fee|cibil\s+score|credit\s+score|net\s+annual\s+income|annual\s+income|"
-        r"margin\s*:|margin\s*\(|collateral\s+(?:is\s+)?waived|collateral\s+security|tangible\s+collateral|co-borrower\s+is\s+mandatory|"
-        r"asset-liability\s+statement|viii\s+standard|educational\s+qualification|interest\s+subvention|govt\.?\s+subsidy|subvention\s+of|"
-        r"illustration|for\s+example|presume|assuming|eligible\s+loan\s+amount\s+would\s+be\s+rs\.)\b",
+        r"\b(?:processing\s+(?:fee|charge)s?|upfront\s+(?:fee|charge)s?|review(?:/renewal)?\s+charges?|renewal\s+charges?|"
+        r"guarantee\s+(?:fee|charge)s?|service\s+(?:tax|charge)s?|cibil\s+(?:score|charge)s?|credit\s+score|"
+        r"net\s+annual\s+income|annual\s+income|minimum\s+service\b|margin\s*:|margin\s*\(|collateral\s+(?:is\s+)?waived|"
+        r"collateral\s+security|tangible\s+collateral|co-?borrower\s+is\s+mandatory|parent/\s*guardian\s+as\s+co-?borrower|"
+        r"asset-liability\s+statement|viii\s+standard|educational\s+qualification|interest\s+subvention|govt\.?\s+subsidy|"
+        r"subvention\s+of|illustration|for\s+example|presume|assuming|eligible\s+loan\s+amount\s+would\s+be\s+rs\.|"
+        r"\+\s*(?:applicable\s+)?gst\b|\bapplicable\s+gst\b|plus\s+(?:applicable\s+)?gst\b|\bapplicable\s+taxes\b|\d+(?:\.\d+)?\s*%\s+of\s+(?:the\s+)?loan\s+amount|"
+        r"minimum\s+of\s+(?:rs\.?|₹)\s*[\d,.]+\s*(?:/-\s*)?(?:and|\+|plus)|minimum\s+(?:rs\.?|₹)\s*[\d,.]+\s+(?:and|&)\s+maximum\s*[:\-]?\s*(?:rs\.?|₹)|whichever\s+is\s+(?:higher|lower)|select\s+institutions)\b",
         low,
-    ) and not re.search(r"\b(?:maximum\s+(?:loan\s+)?amount|minimum\s+(?:loan\s+)?amount|quantum\s+of\s+loan|overall\s+cap|maximum\s+cost\s+of\s+the\s+project|permissible\s+under\s+the\s+scheme)\b", low):
+    ) and not re.search(r"\b(?:maximum\s+(?:loan\s+)?amount|minimum\s+(?:loan\s+)?amount|quantum\s+of\s+(?:the\s+)?loan|overall\s+cap|maximum\s+cost\s+of\s+the\s+project|permissible\s+under\s+the\s+scheme|no\s+ceiling\s+on\s+maximum\s+loan)\b", low):
         return True
     if re.search(r"^(?:sr\.?\s*no|\d+\s*\|\s*(?:₹|rs\.?|above|upto|loans?\s+(?:upto|from|above)))", low):
         return True
-    if re.search(r"(?:loans?\s+(?:upto|up\s*to|from|above)|loan\s+limit\s+(?:upto|up\s*to|above))\s*(?:₹|rs\.?)?\s*\d[\d,.]*\s*(?:lakh|lac|cr)?[^.]{0,30}(?:\bnil\b|\d+\s*%|\+\s*gst|\+\s*taxes)", low):
+    if "|" in low and re.search(
+        r"(?:loans?\s+(?:upto|up\s*to|from|above)|loan\s+limit\s+(?:upto|up\s*to|above))\s*(?:₹|rs\.?)?\s*\d[\d,.]*\s*(?:lakh|lac|cr)?[^|]{0,40}\|\s*(?:nil\b|\d+(?:\.\d+)?\s*%|\+\s*gst|rs\.?\s*\d)",
+        low,
+    ):
         return True
     return False
 
@@ -976,6 +1172,9 @@ def _extract_sbi_loan_amount(quantum_lines: List[str], all_lines: List[str], loa
 
     joined_all = " ".join(norm_all)
     has_explicit_no_min = bool(re.search(r"\bno\s+minimum\s+(?:loan\s+)?amount\b", joined_all, re.I))
+    has_explicit_no_max = bool(
+        re.search(r"\bno\s+ceiling\s+on\s+maximum\s+(?:loan\s+)?amount\b|\bno\s+upper\s+(?:loan\s+)?limit\b|\bmax(?:imum)?\s*[:\-]\s*no\s+limit\b", joined_all, re.I)
+    )
 
     for ln in norm_quantum + norm_all:
         if _is_sbi_non_quantum_line(ln):
@@ -1002,7 +1201,8 @@ def _extract_sbi_loan_amount(quantum_lines: List[str], all_lines: List[str], loa
         if "surya ghar" in low_name or "solar" in low_ln:
             m_sol_3 = re.search(r"Loan\s+Amount\s*[:|]\s*Maximum\s+Loan\s+Amount\s+(?:Rs\.?|₹)\s*(\d[\d,]*(?:\.\d+)?)\s*(Lakhs?|Lacs?)?", ln, re.I)
             if m_sol_3:
-                _add_spl("solar_rooftop_up_to_3kw", _parse_indian_currency_to_inr(m_sol_3.group(1), m_sol_3.group(2) or ""), ln)
+                sol_key = "solar_rooftop_up_to_3kw" if re.search(r"\b3\s*kw\b", low_ln) else "solar_rooftop_up_to_2lakh"
+                _add_spl(sol_key, _parse_indian_currency_to_inr(m_sol_3.group(1), m_sol_3.group(2) or ""), ln)
 
         # LAMF equity vs debt sublimits
         m_eq = re.search(r"Equity\s*/\s*Hybrid\s*/\s*ETF\s*MF\s*[:\-]\s*(?:Rs\.?|₹|INR)\s*(\d[\d,]*(?:\.\d+)?)\s*(Lakhs?|Lacs?|Crores?|Cr)?", ln, re.I)
@@ -1024,13 +1224,14 @@ def _extract_sbi_loan_amount(quantum_lines: List[str], all_lines: List[str], loa
         if m_srv:
             _add_spl("business_service_sector", _parse_indian_currency_to_inr(m_srv.group(1), m_srv.group(2) or ""), ln)
 
-        # Education domestic vs abroad sublimits (strictly require Studies Abroad / Within India anchor)
-        m_dom = re.search(r"(?:studies\s+in\s+india|within\s+india|medical\s*\([^)]+\))\s*\|?\s*(?:upto|up\s*to)?\s*(?:Rs\.?|₹|INR)\s*(\d[\d,]*(?:\.\d+)?)\s*(Lakhs?|Lacs?|Crores?|Cr)?", ln, re.I)
-        if m_dom and "abroad" not in low_ln:
-            _add_spl("domestic_studies", _parse_indian_currency_to_inr(m_dom.group(1), m_dom.group(2) or ""), ln)
-        m_abr = re.search(r"(?:studies\s+abroad|study\s+abroad|global\s+ed-vantage\s+scheme)[^.|]{0,55}?(?:upto|up\s*to)\s*(?:Rs\.?|₹|INR)\s*(\d[\d,]*(?:\.\d+)?)\s*(Lakhs?|Lacs?|Crores?|Cr)?", ln, re.I)
-        if m_abr and "margin" not in low_ln:
-            _add_spl("abroad_studies", _parse_indian_currency_to_inr(m_abr.group(1), m_abr.group(2) or ""), ln)
+        # Education domestic vs abroad sublimits (strictly require Studies Abroad / Within India anchor; skip collateral tables)
+        if "collateral" not in low_ln and "select institution" not in low_ln:
+            m_dom = re.search(r"(?:studies\s+in\s+india|within\s+india|need\s+based\s+loans?|medical\s*\([^)]+\))\s*\|?\s*(?:upto|up\s*to)?\s*(?:Rs\.?|₹|INR)\s*(\d[\d,]*(?:\.\d+)?)\s*(Lakhs?|Lacs?|Crores?|Cr)?", ln, re.I)
+            if m_dom and "abroad" not in low_ln:
+                _add_spl("domestic_studies", _parse_indian_currency_to_inr(m_dom.group(1), m_dom.group(2) or ""), ln)
+            m_abr = re.search(r"(?:studies\s+abroad|study\s+abroad|global\s+ed-vantage\s+scheme)[^.|]{0,55}?(?:upto|up\s*to)\s*(?:Rs\.?|₹|INR)\s*(\d[\d,]*(?:\.\d+)?)\s*(Lakhs?|Lacs?|Crores?|Cr)?", ln, re.I)
+            if m_abr and "margin" not in low_ln:
+                _add_spl("abroad_studies", _parse_indian_currency_to_inr(m_abr.group(1), m_abr.group(2) or ""), ln)
 
     # Filter kept_lines for clean general loan_amount parsing
     kept_lines: List[str] = []
@@ -1041,7 +1242,23 @@ def _extract_sbi_loan_amount(quantum_lines: List[str], all_lines: List[str], loa
             continue
         kept_lines.append(ln)
 
-    amt = parse_loan_amount(kept_lines, all_lines=[ln for ln in norm_all if not _is_sbi_non_quantum_line(ln)]) if kept_lines else LoanAmountRange()
+    clean_all_quantum = [ln for ln in norm_all if not _is_sbi_non_quantum_line(ln)]
+    is_cross_referenced_quantum = bool(
+        re.search(r"loan\s+amount\s*:\s*study\s+in\s+india\s*:\s*as\s+per\b", joined_all, re.I)
+    )
+    amt = (
+        parse_loan_amount(kept_lines, all_lines=clean_all_quantum)
+        if (kept_lines and not is_cross_referenced_quantum)
+        else LoanAmountRange()
+    )
+    if is_cross_referenced_quantum:
+        amt.raw_text = next((ln[:300] for ln in norm_quantum + norm_all if "as per" in ln.lower() and "loan amount" in ln.lower()), None)
+        return amt
+
+    if has_explicit_no_max:
+        amt.no_upper_limit = True
+    elif "student loan" in low_name and amt.no_upper_limit is True and not has_explicit_no_max:
+        amt.no_upper_limit = None
 
     # Override/refine min & max from explicit general-limit statements so fee slabs or lower sublimits never win
     general_pool = [ln for ln in (kept_lines + norm_all) if not _is_sbi_non_quantum_line(ln)]
@@ -1051,9 +1268,13 @@ def _extract_sbi_loan_amount(quantum_lines: List[str], all_lines: List[str], loa
         for pat in (
             r"minimum\s+(?:loan\s+amount|permissible(?:\s+under\s+(?:the\s+)?scheme)?|amount)?\s*(?:is|:|\||of|[-–])*\s*(?:above|from|exceeding)?\s*(?:Rs\.?|₹|INR)\s*(\d[\d,]*(?:\.\d+)?)\s*(?:/-\s*)?(Lakhs?|Lacs?|Crores?|Cr|K)?",
             r"minimum\s*[:|\-–]\s*(?:above|from|exceeding)?\s*(?:Rs\.?|₹|INR)\s*(\d[\d,]*(?:\.\d+)?)\s*(?:/-\s*)?(Lakhs?|Lacs?|Crores?|Cr|K)?",
+            r"(?:bank\s+loans?|composite\s+loan[^:]{0,45})\s+(?:between|above)\s+(?:Rs\.?|₹|INR)\s*(\d[\d,]*(?:\.\d+)?)\s*(Lakhs?|Lacs?|Crores?|Cr)?\s+and\s+(?:upto|up\s*to)?\s*(?:Rs\.?|₹|INR)\s*\d",
         ):
             for mm in re.finditer(pat, ln, re.I):
-                if "overdraft" in ln[max(0, mm.start() - 35): mm.start()].lower():
+                ctx_before = ln[max(0, mm.start() - 35): mm.start()].lower()
+                if any(w in ctx_before for w in ("overdraft", "fee", "charge", "processing")):
+                    continue
+                if "minimum loan" not in ln.lower() and "permissible" not in ln.lower() and any(w in ln.lower() for w in ("fee", "charge", "gst", "processing")):
                     continue
                 val = _parse_indian_currency_to_inr(mm.group(1), mm.group(2) or "")
                 if val is not None and val >= 1000:
@@ -1062,7 +1283,8 @@ def _extract_sbi_loan_amount(quantum_lines: List[str], all_lines: List[str], loa
         for pat in (
             r"(?:maximum\s+(?:loan\s+amount|permissible(?:\s+under\s+(?:the\s+)?scheme)?|amount)|max\.?\s+loan\s+amount|max\.?\s+upto|maximum\s+is|overall\s+cap|maximum\s+cost\s+of\s+the\s+project[^:]{0,40}\s+is)\s*(?:is|of|:|\||[-–]|upto|up\s*to)?\s*(?:in\s+metros?\s+)?(?:Rs\.?|₹|INR)\s*(\d[\d,]*(?:\.\d+)?)\s*(?:/-\s*)?(Lakhs?|Lacs?|Crores?|Cr|K)?",
             r"maximum\s*[:|\-–]\s*(?:in\s+metros?\s+)?(?:Rs\.?|₹|INR)\s*(\d[\d,]*(?:\.\d+)?)\s*(?:/-\s*)?(Lakhs?|Lacs?|Crores?|Cr|K)?",
-            r"quantum\s+of\s+(?:the\s+)?loan\s*[:|]\s*(?:max\.?\s*)?(?:upto|up\s*to)?\s*(?:Rs\.?|₹|INR)\s*(\d[\d,]*(?:\.\d+)?)\s*(?:/-\s*)?(Lakhs?|Lacs?|Crores?|Cr|K)?",
+            r"quantum\s+of\s+(?:the\s+)?loan\s*[:|]\s*(?:max(?:imum)?\.?\s*)?(?:upto|up\s*to)?\s*(?:Rs\.?|₹|INR)\s*(\d[\d,]*(?:\.\d+)?)\s*(?:/-\s*)?(Lakhs?|Lacs?|Crores?|Cr|K)?",
+            r"(?:bank\s+loans?|composite\s+loan[^:]{0,45})\s+(?:between|above)\s+(?:Rs\.?|₹|INR)\s*\d[\d,]*(?:\.\d+)?\s*(?:Lakhs?|Lacs?|Crores?|Cr)?\s+and\s+(?:upto|up\s*to)?\s*(?:Rs\.?|₹|INR)\s*(\d[\d,]*(?:\.\d+)?)\s*(Lakhs?|Lacs?|Crores?|Cr)?",
         ):
             for mm in re.finditer(pat, ln, re.I):
                 if "within bank" in ln[max(0, mm.start() - 25): mm.end() + 25].lower() and "ceiling" in ln.lower() and "individual" not in ln.lower():
@@ -1083,25 +1305,39 @@ def _extract_sbi_loan_amount(quantum_lines: List[str], all_lines: List[str], loa
         amt.min_amount_inr = None
     if explicit_maxs and not amt.no_upper_limit:
         amt.max_amount_inr = max(explicit_maxs)
+    if amt.no_upper_limit is True:
+        amt.max_amount_inr = None
 
-    # Re-sanitize special_purpose_limits (only keep SBI-accurate limits)
+    # Re-sanitize special_purpose_limits (only keep SBI-accurate limits and deduplicate identical values)
     if extra_sub_limits:
         merged_spl: List[Dict[str, Any]] = []
         seen_keys = set()
+        seen_solar_vals = set()
         for d in extra_sub_limits:
             k = (d["purpose"], d["max_amount_inr"])
             if k not in seen_keys:
                 seen_keys.add(k)
+                if "solar" in d["purpose"]:
+                    seen_solar_vals.add(d["max_amount_inr"])
                 merged_spl.append(d)
         for d in amt.special_purpose_limits:
             k = (d.get("purpose"), d.get("max_amount_inr"))
+            if d.get("purpose") == "Solar Installation" and d.get("max_amount_inr") in seen_solar_vals:
+                continue
             if k not in seen_keys and d.get("purpose") not in {"abroad_studies", "domestic_studies"}:
                 seen_keys.add(k)
                 merged_spl.append(d)
         amt.special_purpose_limits = merged_spl
 
-    if not amt.raw_text and kept_lines:
-        amt.raw_text = " | ".join(kept_lines)[:600]
+    if not amt.raw_text or amt.raw_text.strip().lower() in {"loan", "loans"} or amt.raw_text.lower().startswith("minimum service:"):
+        best_raw = next(
+            (ln for ln in kept_lines + general_pool if re.search(r"\b(?:loan\s+amount|quantum|no\s+ceiling|maximum|minimum)\b", ln, re.I) and ("rs" in ln.lower() or "₹" in ln or "lakh" in ln.lower() or "crore" in ln.lower() or "no ceiling" in ln.lower() or "need based" in ln.lower())),
+            None,
+        )
+        if best_raw:
+            amt.raw_text = best_raw[:600]
+        elif kept_lines:
+            amt.raw_text = " | ".join(kept_lines)[:600]
     return amt
 
 
@@ -1164,7 +1400,8 @@ def _is_digital_only_sbi_journey(canon_url: str, apply_lines: List[str], feature
     )
     has_mandatory_branch = bool(
         re.search(
-            r"\b(?:visit\s+(?:the\s+|nearest\s+|any\s+)?(?:sbi\s+)?branch|nearest\s+(?:sbi\s+)?branch|apply\s+at\s+(?:any\s+|all\s+)?(?:sbi\s+)?branch(?:es)?|designated\s+(?:campus\s+)?branch|selected\s+branches|submit\s+at\s+branch|at\s+any\s+sbi\s+branch)\b",
+            r"\b(?:visit\s+(?:the\s+|your\s+|nearest\s+|any\s+)?(?:selected\s+|home\s+)?(?:sbi\s+)?branch|nearest\s+(?:sbi\s+)?branch|apply\s+at\s+(?:any\s+|all\s+)?(?:sbi\s+)?branch(?:es)?|"
+            r"designated\s+(?:campus\s+)?branch|selected\s+branches|submit\s+at\s+branch|at\s+any\s+sbi\s+branch|through\s+branches\s+only|avail\s+loan\s+from\s+branch\s+only)\b",
             cleaned,
             re.I,
         )
@@ -1173,8 +1410,8 @@ def _is_digital_only_sbi_journey(canon_url: str, apply_lines: List[str], feature
         return False
     return bool(
         re.search(
-            r"\b(?:fully\s+digital|no\s+paperwork|instant\s+pre-approved|log\s+in\s+to\s+yono|open\s+yono|tap\s+on\s+apply\s+now|"
-            r"complete\s+the\s+application|onlinesbi|digital\s+sanction|step\s*1\s*:.*yono)\b",
+            r"\b(?:fully\s+digital|no\s+paperwork|instant\s+pre-approved|log\s+in\s+to\s+yono|open\s+yono|(?:tap|click)\s+on\s+apply\s+now|"
+            r"complete\s+the\s+application|onlinesbi|digital\s+sanction|overdraft\s+limit\s+will\s+be\s+enabled|enter\s+otp\s*&\s*confirm|step\s*1\s*:.*yono)\b",
             corpus,
             re.I,
         )
@@ -1192,18 +1429,52 @@ def _extract_sbi_special_benefits(
     purpose_lines: Optional[List[str]] = None,
 ) -> Optional[List[str]]:
     candidates: List[str] = []
-    seen = set()
+
+    non_benefit_prefix_pat = re.compile(
+        r"^(?:\d+\.\s*\|\s*(?:tenor|moratorium|purpose|loan\s+amount|eligibility|pan|security|margin|disbursement|other\s+covenants)|"
+        r"scheme\s*:|portal\s*:|purpose\s*:|loan\s+amount\s*:|repayment(?:\s+(?:period|term))?\s*[:|]|term\s*:|moratorium\s*:|max\s+moratorium|"
+        r"collateral(?:\s+security)?\s*:|margin\s*:|channels?\s*:|cut-?off\s+time\s*:|emi\s+generation\b|subsidy\s*:\s*nil\b|"
+        r"eligibility\s+for\s+|study\s+in\s+india\s*:|no,\s+there\s+is\b|fishers,\s+fish\s+farmers\b)",
+        re.I,
+    )
+    non_benefit_body_pat = re.compile(
+        r"\b(?:married\s+women['’]?s\s+property\s+act|have\s+already\s+availed\s+government\s+subsidy|"
+        r"ensure\s+no\s+prior\s+solar\s+panel\s+subsidy|satisfactorily\s+serviced\s+the\s+loan|"
+        r"unit\s+should\s+run\s+and\s+managed|click\s+(?:for|here\s+for)|candidates\s+who\s+have\s+undergone\s+training|"
+        r"to\s+be\s+mandatorily\s+covered|guarantee\s+fee(?:s/premium)?(?:\s+amount)?\s+to\s+be\s+(?:borne|recovered)|"
+        r"shareholding\s+of\s+the\s+women\s+entrepreneurs|accrued\s+interest\s+during\s+the\s+moratorium|"
+        r"for\s+coverage\s+under\s+cgtmse,\s+partial\s+collateral|scores\s+between\s+\d+%|the\s+overall\s+door-to-door\s+tenor|"
+        r"interest\s+to\s+be\s+serviced\s+monthly|subsidy\s+must\s+be\s+credited\s+in\s+the|subsidy\s+can\s+be\s+claimed|"
+        r"disbursement\s+of\s+interest\s+subsidy\s+claims|discontinue\s+the\s+course|not\s+be\s+available\s+for\s+those\s+students|"
+        r"loans\s+should\s+be\s+covered\s+under\s+cgtmse.*tangible\s+collateral|covered\s+by\s+tangible\s+collateral)\b",
+        re.I,
+    )
 
     def _add(txt: Optional[str]) -> None:
         if not txt:
             return
         cleaned = _clean_text(txt)
-        if len(cleaned) < 10 or len(cleaned) > 240 or cleaned.endswith("?"):
+        cleaned = re.sub(r"^(?:features|benefits|advantages|special\s+feature)\s*[:\-]\s*", "", cleaned, flags=re.I).strip()
+        cleaned = re.sub(r"^[·•\-\*]\s*", "", cleaned).strip()
+        cleaned = cleaned.rstrip(" ;,")
+        if not cleaned or len(cleaned) < 12 or len(cleaned) > 220 or cleaned.endswith(("?", ":")):
             return
-        cleaned = re.sub(r"^(?:features|benefits|advantages)\s*[:\-]\s*", "", cleaned, flags=re.I).strip()
-        if cleaned and cleaned.lower() not in seen:
-            seen.add(cleaned.lower())
-            candidates.append(cleaned)
+        if non_benefit_prefix_pat.search(cleaned) or non_benefit_body_pat.search(cleaned):
+            return
+        if re.match(r"^(?:A:|Ans\.?)\s*\d+\s+years\b", cleaned, re.I):
+            return
+        if "|" in cleaned and len(cleaned.split("|")) >= 3:
+            return
+        low_c = cleaned.lower()
+        # Deduplicate exact and substring-redundant benefits
+        for idx_ex, existing in enumerate(candidates):
+            low_ex = existing.lower()
+            if low_c == low_ex or low_c in low_ex:
+                return
+            if low_ex in low_c and len(cleaned) <= 220:
+                candidates[idx_ex] = cleaned
+                return
+        candidates.append(cleaned)
 
     for ln in benefit_lines:
         _add(ln)
@@ -1223,15 +1494,17 @@ def _extract_sbi_special_benefits(
             _add(item)
 
     benefit_kw_pat = re.compile(
-        r"\b(?:nil\s+processing|(?:no|zero)\s+processing\s+fee|zero\s+processing|waiver\s+of\s+processing|(?:no|nil|zero)\s+pre[- ]?payment|"
-        r"(?:no|nil|zero)\s+foreclosure|(?:no|zero)\s+hidden\s+(?:cost|charge)|concession|interest\s+subvention|"
-        r"subsidy|credit\s+guarantee|(?:no|nil|zero)\s+collateral|collateral[- ]free|(?:no|nil|zero)\s+guarantor|tax\s+benefit|u/s\s*80|"
-        r"daily\s+reducing\s+balance|fully\s+digital|(?:no|zero|nil)\s+paperwork|(?:no|zero|nil)\s+branch\s+visits?|interest[- ]free\s+(?:credit\s+)?period|"
-        r"moratorium|top[- ]?up\s+facility|overdraft\s+facility|cashback|reward\s+points|complimentary|insurance\s+cover)\b",
+        r"\b(?:nil\s+processing|(?:no|zero)\s+processing\s+(?:fee|charge)s?|zero\s+processing|waiver\s+of\s+processing|"
+        r"(?:no|nil|zero)\s+pre[- ]?payment|(?:no|nil|zero)\s+foreclosure|(?:no|zero)\s+hidden\s+(?:cost|charge)|"
+        r"concession|interest\s+subvention|subsidy|(?:no|nil|zero)\s+collateral|collateral[- ]free|"
+        r"(?:no|nil|zero)\s+guarantor|tax\s+benefit|u/s\s*80|daily\s+reducing\s+balance|fully\s+digital|"
+        r"(?:no|zero|nil)\s+paperwork|(?:no|zero|nil)\s+(?:physical\s+documentation|branch\s+visits?)|"
+        r"interest[- ]free\s+(?:credit\s+)?period|overdraft\s+facility|cashback|reward\s+points|complimentary|"
+        r"optional\s+(?:sbi\s+life\s+)?insurance\s+cover)\b",
         re.I,
     )
     for ln in feature_lines + (purpose_lines or []) + repay_lines + term_lines + faq_lines:
-        if "|" in ln and len(ln) > 160:
+        if "|" in ln and len(ln) > 150:
             continue
         if re.match(r"^(?:Q\.?\s*\d+|Ans\.?\s*\d+|\d+\.\s+[A-Z])", ln) and "?" in ln:
             continue
@@ -1241,7 +1514,7 @@ def _extract_sbi_special_benefits(
             for p in parts:
                 ps = p.strip()
                 if (
-                    len(ps) >= 18
+                    len(ps) >= 14
                     and benefit_kw_pat.search(ps)
                     and ps.count("(") == ps.count(")")
                     and not re.search(r"\babove\s+rs\.?\s*7\.5\s*lakh.*collateral\s+security\b", ps, re.I)
@@ -1253,6 +1526,25 @@ def _extract_sbi_special_benefits(
 
 def _parse_sbi_age_limits(text: str, source_url: Optional[str] = None) -> AgeLimits:
     res = parse_age_limits(text, source_url=source_url)
+    if text:
+        # Handle "Min Age : 18 years & Max. Age : 70 years" where html_parser missed "Max. Age" with a period
+        m_min_dot = re.search(r"\bmin\.?\s*age\s*[:\-]?\s*(\d{2})\s*(?:years?|yrs?)", text, re.I)
+        m_max_dot = re.search(r"\bmax\.?\s*age\s*[:\-]?\s*(\d{2})\s*(?:years?|yrs?)", text, re.I)
+        if m_min_dot and res.min_age_years is None:
+            v = int(m_min_dot.group(1))
+            if 15 <= v <= 80:
+                res.min_age_years = v
+                res.data_status = "verified"
+        if m_max_dot and res.max_age_years is None:
+            v = int(m_max_dot.group(1))
+            if 20 <= v <= 90 and (res.min_age_years is None or v > res.min_age_years):
+                res.max_age_years = v
+                res.data_status = "verified"
+        if (m_min_dot or m_max_dot) and not res.raw_text:
+            res.raw_text = (m_max_dot or m_min_dot).group(0).strip()
+        if res.data_status == "verified" and not res.source_url and source_url:
+            res.source_url = source_url
+
     if res.data_status == "verified" and (res.min_age_years is not None or res.max_age_years is not None):
         return res
     if not text:
@@ -1411,6 +1703,10 @@ def parse_sbi_product_html(
                     if slab_rows:
                         fee_lines.extend(slab_rows)
                     break
+        # Also catch unnamed "% of loan amount" fee sentences inside feature/rate lists (e.g., LAP Mortgage)
+        for ln in feature_lines + rate_lines:
+            if re.search(r"\d+(?:\.\d+)?\s*%\s*of\s+(?:the\s+)?loan\s+amount[^.|]{0,80}(?:service\s+tax|gst|maximum|minimum)", ln, re.I) and ln not in fee_lines:
+                fee_lines.append(ln)
 
     for ln in fee_lines + feature_lines + elig_lines + term_lines + doc_lines + faq_lines:
         cleaned_ln = re.sub(
@@ -1419,7 +1715,13 @@ def parse_sbi_product_html(
             ln,
             flags=re.I,
         )
-        if re.search(r"\b(?:visit\s+(?:the\s+|nearest\s+|any\s+)?(?:sbi\s+)?branch|nearest\s+(?:sbi\s+)?branch|apply\s+at\s+(?:any\s+|all\s+)?(?:sbi\s+)?branch(?:es)?|designated\s+(?:campus\s+)?branch|5000\s+selected\s+branches)\b", cleaned_ln, re.I):
+        if re.search(
+            r"\b(?:visit\s+(?:the\s+|your\s+|nearest\s+|any\s+)?(?:selected\s+|home\s+)?(?:sbi\s+)?branch|nearest\s+(?:sbi\s+)?branch|"
+            r"apply\s+at\s+(?:any\s+|all\s+)?(?:sbi\s+)?branch(?:es)?|designated\s+(?:campus\s+)?branch|5000\s+selected\s+branches|"
+            r"through\s+branches\s+only|avail\s+loan\s+from\s+branch\s+only)\b",
+            cleaned_ln,
+            re.I,
+        ):
             if ln not in apply_lines:
                 apply_lines.append(ln)
 
@@ -1436,12 +1738,15 @@ def parse_sbi_product_html(
     faq_rate_lines = [
         ln
         for ln in faq_lines
-        if "%" in ln
+        if (
+            ("%" in ln and re.search(r"\b(?:interest|rate|p\.?\s*a\.?|p\.?\s*m\.?|roi|mclr|eblr|rllr)\b", ln, re.I))
+            or re.search(r"\bas\s+on\s+date\s*\(?\s*\d{1,2}[./-]\d{1,2}[./-]\d{2,4}", ln, re.I)
+        )
         and ln not in rate_lines
-        and re.search(r"\b(?:interest|rate|p\.?\s*a\.?|p\.?\s*m\.?|roi|mclr|eblr|rllr)\b", ln, re.I)
         and not re.search(r"\b(?:margin|ltv|subsidy|grant|processing\s+fee|interest\s+subvention)\b", ln, re.I)
     ]
-    interest_rate = _parse_sbi_interest_info(rate_lines + faq_rate_lines)
+    rate_conflicts: List[Dict[str, Any]] = []
+    interest_rate = _parse_sbi_interest_info(rate_lines + faq_rate_lines, conflicts_out=rate_conflicts, source_url=canon_url)
     charges_info = _parse_sbi_charges(fee_lines, all_lines)
     collateral_info = _extract_sbi_collateral_info(all_lines)
     docs_breakdown = _categorize_documents(doc_lines)
@@ -1462,8 +1767,12 @@ def parse_sbi_product_html(
         purpose_lines=purpose_lines,
     )
 
+    is_home_product = ("home" in categories) or any(k in loan_name.lower() for k in ("home", "housing", "surya ghar", "maxgain", "reverse mortgage"))
     clean_apply_links: List[str] = []
     for lnk in valid_apply_links:
+        if not is_home_product and any(tok in lnk.lower() for tok in ("homeloans.sbi", "home-loan")):
+            invalid_apply_links.append({"url": lnk, "reason": "cross_product_home_link"})
+            continue
         ok, reason = validate_sbi_application_url(lnk)
         if ok:
             if lnk not in clean_apply_links:
@@ -1555,21 +1864,48 @@ def parse_sbi_product_html(
     return rec
 
 
+def _format_cell_with_nested_tables(cell: Tag) -> str:
+    """Format a <td>/<th> cleanly, collapsing any nested slab tables (e.g. Car Loan processing-fee slabs)."""
+    nested_tables = [t for t in cell.find_all("table") if t.find_parent(["td", "th"]) == cell]
+    if not nested_tables:
+        return _clean_text(cell.get_text(" "))
+    parts: List[str] = []
+    for nt in nested_tables:
+        nt_rows = [
+            [_clean_text(c.get_text(" ")) for c in tr.find_all(["th", "td"], recursive=False)]
+            for tr in nt.find_all("tr")
+            if tr.find_parent("table") == nt
+        ]
+        nt_rows = [r for r in nt_rows if any(r)]
+        if len(nt_rows) >= 2 and len(nt_rows[0]) >= 3 and "salaried" in " ".join(nt_rows[0]).lower():
+            for r in nt_rows[1:]:
+                if len(r) >= 3 and r[0]:
+                    parts.append(f"{r[0]}: {r[1]} (Salaried) / {r[2]} (Non-Salaried)")
+        else:
+            for r in nt_rows:
+                if len(r) >= 2 and r[0]:
+                    parts.append(f"{r[0]}: {' / '.join(c for c in r[1:] if c)}")
+                elif r and r[0]:
+                    parts.append(r[0])
+    return "; ".join(parts) if parts else _clean_text(cell.get_text(" "))
+
+
 def _extract_table_grid(tbl: Tag) -> List[List[str]]:
-    """Expand an HTML <table> into a rectangular 2D string grid honoring rowspan and colspan."""
+    """Expand an HTML <table> into a rectangular 2D string grid honoring rowspan and colspan (without walking nested tables)."""
     span_map: Dict[Tuple[int, int], str] = {}
     rows: List[List[str]] = []
-    for r_idx, tr in enumerate(tbl.find_all("tr")):
+    direct_trs = [tr for tr in tbl.find_all("tr") if tr.find_parent("table") == tbl]
+    for r_idx, tr in enumerate(direct_trs):
         row: List[str] = []
         c_idx = 0
         while (r_idx, c_idx) in span_map:
             row.append(span_map.pop((r_idx, c_idx)))
             c_idx += 1
-        for cell in tr.find_all(["th", "td"]):
+        for cell in tr.find_all(["th", "td"], recursive=False):
             while (r_idx, c_idx) in span_map:
                 row.append(span_map.pop((r_idx, c_idx)))
                 c_idx += 1
-            txt = _clean_text(cell.get_text(" "))
+            txt = _format_cell_with_nested_tables(cell)
             try:
                 rs = max(1, min(30, int(cell.get("rowspan") or 1)))
             except (TypeError, ValueError):
@@ -1597,6 +1933,8 @@ def _extract_scoped_html_lines(html: str) -> Tuple[List[str], List[List[List[str
     container = _extract_sbi_scoped_container(soup)
     tables: List[List[List[str]]] = []
     for tbl in container.find_all("table"):
+        if tbl.find_parent("table") is not None:
+            continue
         rows = _extract_table_grid(tbl)
         if rows:
             tables.append(rows)
@@ -1612,7 +1950,7 @@ def _parse_sbi_effective_date(text: str) -> Optional[str]:
     if eff:
         return eff
     m_upd = re.search(
-        r"(?:last\s+updated\s+on|w\.?e\.?f\.?|as\s+on)\s*[:\-]?\s*(?:[a-z]+,\s*)?(\d{1,2}[-./]\d{1,2}[-./]\d{2,4})",
+        r"(?:last\s+updated\s+on|w\.?e\.?f\.?|with\s+effect\s+from|effective\s+(?:rate\s+)?as\s+of|as\s+of|as\s+on(?:\s+date)?)\s*[:\-(\s]*?(?:[a-z]+,\s*)?(\d{1,2}[-./]\d{1,2}[-./]\d{2,4})",
         cleaned,
         re.I,
     )
@@ -1843,7 +2181,7 @@ def parse_sbi_home_card_text(
 
     lines = [ln.strip() for ln in (text or "").splitlines() if ln.strip()]
     benchmark = "EBLR" if ("eblr" in (text or "").lower() or "external be" in (text or "").lower()) else None
-    spread_label = f"Prevailing EBLR={eblr_val:.2f}% (CIBIL-score linked)" if eblr_val is not None else None
+    spread_label = None
 
     for canon_key, display_label, label_pat in scheme_patterns:
         for ln in lines:
@@ -1927,6 +2265,25 @@ def parse_sbi_scheme_rates_html(
     )
     entries: Dict[str, SbiRateEntry] = {}
 
+    table_cell_texts = {c.strip() for tbl in tables for row in tbl for c in row if c.strip()}
+    non_table_lines = [
+        ln for ln in lines
+        if ln.strip() not in table_cell_texts and "|" not in ln and not re.search(r"\bmean\s+(?:rate|roi)\b", ln, re.I)
+    ]
+    non_table_low = " ".join(non_table_lines).lower()
+    page_benchmark: Optional[str] = None
+    if re.search(r"\beblr\b", non_table_low):
+        page_benchmark = "EBLR"
+    elif re.search(r"\brllr\b", non_table_low):
+        page_benchmark = "RLLR"
+    elif re.search(r"\bebr\b|external\s+benchmark\s+rate\*?\s*\(ebr\)", non_table_low):
+        page_benchmark = "EBR"
+    elif re.search(r"\bmclr\b", non_table_low):
+        page_benchmark = "MCLR"
+    page_rate_type: Optional[str] = None
+    if re.search(r"\bwill\s+be\s+floating\b|\bfloating\s+(?:rate|interest)\b", non_table_low) and "fixed rate" not in non_table_low:
+        page_rate_type = "Floating"
+
     def _ingest_rate_candidate(
         row_txt: str,
         rate_cells_txt: str,
@@ -1938,11 +2295,25 @@ def parse_sbi_scheme_rates_html(
         fallback_key: Optional[str] = None,
         allow_bare_decimals: bool = False,
     ) -> None:
+        if re.search(r"\bmean\s+(?:rate|roi)\b", row_txt, re.I):
+            return
         low = row_txt.lower()
         row_for_pcts = re.sub(
             r"(?:(?:\d+[- ]?(?:year|month)s?\s+)?(?:eblr|rllr|ebr|mclr))\s*[+-]\s*\d+(?:\.\d+)?%?(?:\s*(?:to|-|–)\s*\d+(?:\.\d+)?%?)?",
             "",
             rate_cells_txt,
+            flags=re.I,
+        )
+        row_for_pcts = re.sub(
+            r"(?:one|1)\s*year\s*mclr\s*(?:is|=|:)\s*\d+(?:\.\d+)?\s*%?(?:\s*\+\s*spread\s*(?:is|=|:)?\s*\d+(?:\.\d+)?\s*(?:%|bps)?\s*=?)?",
+            "",
+            row_for_pcts,
+            flags=re.I,
+        )
+        row_for_pcts = re.sub(
+            r"\bpresently\s+\d+\s*(?:year|month)s?\s*mclr\s+is\s+\d+(?:\.\d+)?\s*%?",
+            "",
+            row_for_pcts,
             flags=re.I,
         )
         # Strip loan-amount currency slabs ("Up to ₹7.50 lakh", "Above Rs. 7.50 Lakh") and concession notes
@@ -1955,23 +2326,28 @@ def parse_sbi_scheme_rates_html(
         rkey = _infer_rate_key(low, default_key=fallback_key)
         if not rkey:
             return
-        benchmark = (
+        row_bm = (
             "EBLR"
-            if "eblr" in low
-            else ("RLLR" if "rllr" in low else ("EBR" if "ebr" in low else ("MCLR" if "mclr" in low else None)))
+            if re.search(r"\beblr\b", low)
+            else ("RLLR" if re.search(r"\brllr\b", low) else ("EBR" if re.search(r"\bebr\b", low) else ("MCLR" if re.search(r"\bmclr\b", low) else None)))
         )
+        benchmark = row_bm or page_benchmark
         is_fixed = ("fixed" in low and "floating" not in low) or "with no reset" in low or "applied at the time of disbursement" in low
         is_floating = ("floating" in low or benchmark in {"EBLR", "RLLR", "EBR", "MCLR"}) and not is_fixed
-        rate_type = row_rate_type or (
+        computed_rate_type = (
             "Floating / Fixed"
             if ("fixed" in low and is_floating)
-            else ("Fixed" if is_fixed else ("Floating" if is_floating else None))
+            else ("Fixed" if is_fixed else ("Floating" if is_floating else page_rate_type))
         )
+        rate_type = row_rate_type or computed_rate_type
         spread = spread_hint
         if not spread:
             m_sp = re.search(r"(?:eblr|rllr|ebr|mclr)\s*\+\s*([^|\n]{3,30})", row_txt, re.I)
             if m_sp:
                 spread = m_sp.group(1).strip()
+        if spread and re.fullmatch(r"\d+(?:\.\d+)?", spread.strip()):
+            if float(spread.strip()) >= 25.0:
+                spread = f"{spread.strip()} bps"
 
         is_hist = bool(is_historical_page or row_historical)
         existing = entries.get(rkey)
@@ -2011,7 +2387,6 @@ def parse_sbi_scheme_rates_html(
             existing.slabs.append({"description": row_txt[:180], "min_rate_pct": min(pcts), "max_rate_pct": max(pcts)})
 
     src_low = (source_url or "").lower()
-    table_cell_texts = {c.strip() for tbl in tables for row in tbl for c in row if c.strip()}
     for tbl in tables:
         # Check table text or its immediate preceding non-table caption/heading in lines for Fixed-with-No-Reset context
         first_cell = next((c for r in tbl for c in r if c and c.strip()), "")
@@ -2065,6 +2440,8 @@ def parse_sbi_scheme_rates_html(
                     header_bm = "EBLR"
                 elif "rllr" in row_low:
                     header_bm = "RLLR"
+                elif re.search(r"\bebr\b", row_low):
+                    header_bm = "EBR"
                 elif "mclr" in row_low:
                     header_bm = "MCLR"
                 col_offset = max(0, max_cols - len(row)) if len(row) < max_cols else 0
@@ -2152,7 +2529,7 @@ def parse_sbi_scheme_rates_html(
 
     # Also inspect prose sentences outside table cells (e.g., footnotes / bullet schemes)
     for ln in lines:
-        if ln.strip() in table_cell_texts or "|" in ln:
+        if ln.strip() in table_cell_texts or "|" in ln or re.search(r"\bmean\s+(?:rate|roi)\b", ln, re.I):
             continue
         if "%" in ln and re.search(r"p\.?\s*a\.?|interest|rate|scheme", ln, re.I) and "spread" not in ln.lower():
             _ingest_rate_candidate(ln, ln, fallback_key=default_key)
@@ -2272,18 +2649,42 @@ def parse_sbi_agri_rates_pdf(pdf_bytes: bytes, source_url: Optional[str] = None)
 def parse_sbi_processing_fees_html(html: str, source_url: Optional[str] = None) -> Dict[str, Dict[str, Any]]:
     lines, tables = _extract_scoped_html_lines(html)
     fees_by_key: Dict[str, Dict[str, Any]] = {}
+    header_names = {
+        "scheme name",
+        "scheme",
+        "sr no",
+        "s. no",
+        "auto loan scheme",
+        "loan amount",
+        "particulars",
+        "name of scheme",
+    }
     for tbl in tables:
         for row in tbl:
             if len(row) < 2:
                 continue
             scheme_name = row[0].strip()
-            fee_desc = " | ".join(row[1:]).strip()
-            if not scheme_name or scheme_name.lower() in {"scheme name", "scheme", "sr no", "s. no"}:
+            if not scheme_name or scheme_name.lower() in header_names:
                 continue
-            rkey = _infer_rate_key(scheme_name) or scheme_name.lower()
+            # Deduplicate repeated colspan cells while preserving distinct multi-column PF/Max/Min values
+            distinct_vals = [c.strip() for c in dict.fromkeys(row[1:]) if c and c.strip()]
+            fee_desc = " | ".join(distinct_vals).strip()
+            if not fee_desc or fee_desc.lower().startswith("processing fee (pf)"):
+                continue
+
+            low_scheme = scheme_name.lower()
+            target_keys: List[str] = []
+            if "loans against nsc" in low_scheme and ("sbi life" in low_scheme or "surrender value" in low_scheme):
+                target_keys = ["loan against nsc/kvp", "loan against insurance"]
+            elif "home loan" in low_scheme and "top up" in low_scheme:
+                target_keys = ["home loan", "home top up loan"]
+            else:
+                inferred = _infer_rate_key(scheme_name)
+                target_keys = [inferred or low_scheme]
+
             pct_fees, fixed_fees = _split_fixed_vs_percentage_charges([fee_desc])
             gst_app, gst_note = _extract_sbi_gst_details(fee_desc)
-            fees_by_key[rkey] = {
+            payload = {
                 "scheme": scheme_name,
                 "processing_fees": fee_desc[:400],
                 "percentage_fees": pct_fees,
@@ -2292,6 +2693,8 @@ def parse_sbi_processing_fees_html(html: str, source_url: Optional[str] = None) 
                 "gst_note": gst_note,
                 "source_url": source_url,
             }
+            for rkey in target_keys:
+                fees_by_key[rkey] = payload
     return fees_by_key
 
 
@@ -2502,9 +2905,20 @@ def match_sbi_rate_entry(
     loan_name: str,
     category_tags: List[str],
     registry: SbiRateAndChargeRegistry,
+    source_urls: Optional[List[str]] = None,
 ) -> Optional[SbiRateEntry]:
     low = loan_name.lower()
+    is_sme_product = ("business" in category_tags) or any("/sme/" in u.lower() for u in (source_urls or []))
     rkey = _infer_rate_key(loan_name)
+    if rkey == "assured car loan" and rkey not in registry.scheme_rates:
+        rkey = "sbi car loan"
+    elif rkey == "jai jawan pension loan" and rkey not in registry.scheme_rates:
+        rkey = "sbi pension loan"
+
+    # Never contaminate SME commercial Loan Against Property with retail P-LAP card rates
+    if is_sme_product and rkey in {"loan against property (p-lap)", "loan against property"}:
+        return None
+
     if rkey and rkey in registry.scheme_rates:
         cand = registry.scheme_rates[rkey]
         if not cand.is_historical:
@@ -2516,6 +2930,8 @@ def match_sbi_rate_entry(
         if candidate_key == "home loan" and any(k in low for k in ("car loan", "auto loan", "loyalty car")):
             continue
         if "car loan" in candidate_key and "home loan" in low and "car" not in low:
+            continue
+        if is_sme_product and "loan against property" in candidate_key:
             continue
         if candidate_key in low or low in candidate_key:
             return entry
@@ -2547,7 +2963,12 @@ def enrich_sbi_product(
     all_conflicts: List[Dict[str, Any]],
 ) -> None:
     """Enrich an SBI LoanProductRecord with centralized EBLR/MCLR, scheme ROI, processing fees, penal charges, and Card KFS."""
-    matched_rate = match_sbi_rate_entry(record.loan_name, record.category_tags, registry)
+    for pc_conf in (record.interest_rate.conflicts or []):
+        entry = {"loan_name": record.loan_name, **pc_conf}
+        if entry not in all_conflicts:
+            all_conflicts.append(entry)
+
+    matched_rate = match_sbi_rate_entry(record.loan_name, record.category_tags, registry, source_urls=record.source_urls)
     if matched_rate and not matched_rate.is_historical:
         page_date_key = _date_sort_key(record.interest_rate.effective_date)
         table_date_key = _date_sort_key(matched_rate.effective_date)
@@ -2559,6 +2980,7 @@ def enrich_sbi_product(
         )
         had_no_page_rate = record.interest_rate.min_rate_pct is None and record.interest_rate.max_rate_pct is None
 
+        conflict: Optional[Dict[str, Any]] = None
         if matched_rate.min_rate_pct is not None:
             conflict = record_rate_conflict_if_any(
                 record=record,
@@ -2569,38 +2991,78 @@ def enrich_sbi_product(
                 table_source_url=matched_rate.source_url,
                 table_eff_date=matched_rate.effective_date,
             )
+
+        should_replace_rate = (not page_is_strictly_newer) and (
+            (table_date_key > page_date_key and matched_rate.min_rate_pct is not None)
+            or (0 < page_date_key[0] <= 2023 and matched_rate.min_rate_pct is not None)
+            or bool(conflict)
+            or had_no_page_rate
+        )
+
+        if matched_rate.min_rate_pct is not None:
             if conflict:
                 if page_is_strictly_newer:
                     conflict["resolution"] = f"kept_newer_product_page_schedule ({record.interest_rate.effective_date} > {matched_rate.effective_date})"
                     all_conflicts.append(conflict)
                 else:
+                    conflict["resolution"] = f"adopted_latest_official_rate_table ({matched_rate.effective_date or 'latest'})"
                     all_conflicts.append(conflict)
                     record.interest_rate.min_rate_pct = matched_rate.min_rate_pct
                     record.interest_rate.max_rate_pct = matched_rate.max_rate_pct
                     if matched_rate.effective_date:
                         record.interest_rate.effective_date = matched_rate.effective_date
+            elif should_replace_rate:
+                if (
+                    record.interest_rate.min_rate_pct is not None
+                    and (
+                        record.interest_rate.min_rate_pct != matched_rate.min_rate_pct
+                        or record.interest_rate.max_rate_pct != matched_rate.max_rate_pct
+                        or record.interest_rate.effective_date != matched_rate.effective_date
+                    )
+                ):
+                    sup_conf = {
+                        "loan_name": record.loan_name,
+                        "page_min_pct": record.interest_rate.min_rate_pct,
+                        "page_max_pct": record.interest_rate.max_rate_pct,
+                        "page_effective_date": record.interest_rate.effective_date,
+                        "table_min_pct": matched_rate.min_rate_pct,
+                        "table_max_pct": matched_rate.max_rate_pct,
+                        "table_effective_date": matched_rate.effective_date,
+                        "resolution": f"superseded_older_product_page_schedule ({record.interest_rate.effective_date or 'undated'} -> {matched_rate.effective_date})",
+                    }
+                    if sup_conf not in record.interest_rate.conflicts:
+                        record.interest_rate.conflicts.append(sup_conf)
+                    all_conflicts.append(sup_conf)
+                record.interest_rate.min_rate_pct = matched_rate.min_rate_pct
+                record.interest_rate.max_rate_pct = matched_rate.max_rate_pct
+                if matched_rate.effective_date:
+                    record.interest_rate.effective_date = matched_rate.effective_date
             else:
                 if record.interest_rate.min_rate_pct is None:
                     record.interest_rate.min_rate_pct = matched_rate.min_rate_pct
                 if record.interest_rate.max_rate_pct is None:
                     record.interest_rate.max_rate_pct = matched_rate.max_rate_pct
 
-        if matched_rate.rate_type and (not record.interest_rate.rate_type or (not page_is_strictly_newer and had_no_page_rate)):
+        if matched_rate.rate_type and (not record.interest_rate.rate_type or should_replace_rate):
             record.interest_rate.rate_type = matched_rate.rate_type
-        if matched_rate.benchmark and not record.interest_rate.benchmark:
+        if matched_rate.benchmark and (not record.interest_rate.benchmark or should_replace_rate):
             record.interest_rate.benchmark = matched_rate.benchmark
-        if matched_rate.spread_pct and not record.interest_rate.spread_pct:
+        bare_num_spread = bool(
+            record.interest_rate.spread_pct
+            and re.fullmatch(r"\d+(?:\.\d+)?", str(record.interest_rate.spread_pct).strip())
+        )
+        if matched_rate.spread_pct and (not record.interest_rate.spread_pct or should_replace_rate or bare_num_spread):
             record.interest_rate.spread_pct = matched_rate.spread_pct
         if matched_rate.women_concession_pct is not None and record.interest_rate.women_concession_pct is None:
             record.interest_rate.women_concession_pct = matched_rate.women_concession_pct
-        if matched_rate.effective_date and not record.interest_rate.effective_date:
+        if matched_rate.effective_date and (not record.interest_rate.effective_date or should_replace_rate):
             record.interest_rate.effective_date = matched_rate.effective_date
         if matched_rate.raw_text:
             if not record.interest_rate.raw_text:
                 record.interest_rate.raw_text = matched_rate.raw_text
-            elif had_no_page_rate and matched_rate.raw_text not in record.interest_rate.raw_text:
+            elif (had_no_page_rate or should_replace_rate) and matched_rate.raw_text not in record.interest_rate.raw_text:
                 record.interest_rate.raw_text = f"{matched_rate.raw_text} | {record.interest_rate.raw_text}"[:500]
-        if matched_rate.slabs and not record.interest_rate.rate_slabs:
+        if matched_rate.slabs and (not record.interest_rate.rate_slabs or should_replace_rate):
             record.interest_rate.rate_slabs = matched_rate.slabs
         if matched_rate.category_concessions:
             for conc in matched_rate.category_concessions:
@@ -2610,7 +3072,7 @@ def enrich_sbi_product(
             cu = sbi_canonicalize_url(matched_rate.source_url)
             if cu not in record.source_urls:
                 record.source_urls.append(cu)
-            if not page_is_strictly_newer and (had_no_page_rate or matched_rate.min_rate_pct is not None):
+            if not page_is_strictly_newer and (had_no_page_rate or should_replace_rate or matched_rate.min_rate_pct is not None):
                 record.field_sources["interest_rate"] = cu
             else:
                 record.field_sources.setdefault("interest_rate", cu)
@@ -2645,13 +3107,15 @@ def enrich_sbi_product(
     elif not record.published_effective_date:
         record.published_effective_date = registry.effective_date
 
-    # Credit Card KFS enrichment (only for actual credit card products, not general OD/Mudra/supply-chain credit lines)
+    # Credit Card KFS enrichment (only for actual consumer credit card products, not SME Micro Credit Card or general OD/Mudra lines)
     low_card_name = record.loan_name.lower()
     if (
         ("credit card" in low_card_name or "sbi card" in low_card_name or any("sbicard.com" in u.lower() for u in record.source_urls))
         and "kisan" not in low_card_name
+        and "micro credit" not in low_card_name
         and "overdraft" not in low_card_name
         and "over-draft" not in low_card_name
+        and "business" not in record.category_tags
         and registry.credit_card_kfs
     ):
         kfs = registry.credit_card_kfs
@@ -2678,15 +3142,26 @@ def enrich_sbi_product(
             record.charges.gst_note = record.charges.gst_note or kfs.get("gst_note")
         record.field_sources.setdefault("interest_rate", sbi_canonicalize_url(kfs_src))
 
-    # Processing fees match from official /processing-fees table
+    # Processing fees match from official /processing-fees table (isolate SME LAP & PAPL from retail fallbacks)
+    is_sme_product = ("business" in record.category_tags) or any("/sme/" in u.lower() for u in record.source_urls)
     fee_key = _infer_rate_key(record.loan_name)
-    matched_fee = registry.processing_fees.get(fee_key) if fee_key else None
-    if not matched_fee:
-        low_name = record.loan_name.lower()
-        for fk, fdata in registry.processing_fees.items():
-            if fk in low_name or low_name in fk:
-                matched_fee = fdata
-                break
+    if fee_key == "jai jawan pension loan" and fee_key not in registry.processing_fees:
+        fee_key = "sbi pension loan"
+    skip_fee_lookup = (
+        (is_sme_product and fee_key in {"loan against property (p-lap)", "loan against property"})
+        or (fee_key == "pre-approved personal loan" and fee_key not in registry.processing_fees)
+    )
+    matched_fee = None
+    if not skip_fee_lookup:
+        matched_fee = registry.processing_fees.get(fee_key) if fee_key else None
+        if not matched_fee and fee_key != "pre-approved personal loan":
+            low_name = record.loan_name.lower()
+            for fk, fdata in registry.processing_fees.items():
+                if is_sme_product and ("loan against property" in fk or "mortgage of immovable" in fk):
+                    continue
+                if fk in low_name or low_name in fk:
+                    matched_fee = fdata
+                    break
     if matched_fee:
         if not record.processing_fees and matched_fee.get("processing_fees"):
             record.processing_fees = matched_fee["processing_fees"]
@@ -2694,8 +3169,8 @@ def enrich_sbi_product(
         if matched_fee.get("gst_applicable") and not record.charges.gst_applicable:
             record.charges.gst_applicable = True
             record.charges.gst_note = record.charges.gst_note or matched_fee.get("gst_note")
-        if matched_fee.get("source_url"):
-            record.field_sources.setdefault("processing_fees", sbi_canonicalize_url(matched_fee["source_url"]))
+        if matched_fee.get("source_url") and record.processing_fees == matched_fee.get("processing_fees"):
+            record.field_sources["processing_fees"] = sbi_canonicalize_url(matched_fee["source_url"])
 
     # Penal & prepayment charges enrichment (strictly isolate Auto Loans charges to vehicle loans)
     if registry.penal_charges:
@@ -2718,7 +3193,7 @@ def enrich_sbi_product(
         if is_auto_loan and pc.get("auto_prepayment_charges"):
             if not record.charges.other_charges:
                 record.charges.other_charges = pc["auto_prepayment_charges"]
-            elif "pre-payment" not in record.charges.other_charges.lower() and "foreclosure" not in record.charges.other_charges.lower():
+            elif not re.search(r"pre[- ]?payment|foreclosure", record.charges.other_charges, re.I):
                 record.charges.other_charges = f"{record.charges.other_charges} | {pc['auto_prepayment_charges']}"[:380]
             if not record.repayment_tenure.foreclosure_charges and not re.search(r"nil|zero|no\s+pre", record.repayment_tenure.raw_text or "", re.I):
                 record.repayment_tenure.foreclosure_charges = pc["auto_prepayment_charges"]
@@ -2759,3 +3234,35 @@ def enrich_sbi_product(
             record.category_tags.append("disability")
 
     record.compute_missing_fields()
+    sanitize_sbi_field_sources(record)
+
+
+def sanitize_sbi_field_sources(record: LoanProductRecord) -> None:
+    """Keep field_sources strictly aligned with actually populated/verified fields on the record."""
+    if not record.description:
+        record.field_sources.pop("description", None)
+    if not record.eligibility_criteria:
+        record.field_sources.pop("eligibility_criteria", None)
+    if record.age_limits.data_status != "verified":
+        record.field_sources.pop("age_limits", None)
+    if not (
+        record.income_limits.min_monthly_income_inr
+        or record.income_limits.min_annual_income_inr
+        or record.income_limits.max_annual_income_inr
+        or record.income_limits.raw_text
+    ):
+        record.field_sources.pop("income_limits", None)
+    if record.field_status.get("loan_amount") != "verified":
+        record.field_sources.pop("loan_amount", None)
+    if record.interest_rate.min_rate_pct is None and record.interest_rate.max_rate_pct is None and not record.interest_rate.raw_text:
+        record.field_sources.pop("interest_rate", None)
+    if record.repayment_tenure.max_months is None and not record.repayment_tenure.raw_text:
+        record.field_sources.pop("repayment_tenure", None)
+    if not record.processing_fees:
+        record.field_sources.pop("processing_fees", None)
+    if not record.special_benefits:
+        record.field_sources.pop("special_benefits", None)
+    if not record.required_documents:
+        record.field_sources.pop("required_documents", None)
+    if not record.application_links:
+        record.field_sources.pop("application_links", None)

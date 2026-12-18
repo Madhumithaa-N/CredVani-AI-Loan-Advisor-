@@ -26,6 +26,7 @@ from app.scraper.sbi_config import (
 )
 from app.scraper.sbi_parser import (
     SbiRateAndChargeRegistry,
+    SbiRateEntry,
     enrich_sbi_product,
     extract_sbi_rate_card_images,
     is_sbi_waf_or_captcha,
@@ -1093,6 +1094,340 @@ def test_sbi_regression_app_status_home_separation_charges_and_benefits() -> Non
     assert plain.field_status.get("special_benefits") == "not_disclosed"
     for src_u in surya.field_sources.values():
         assert is_allowed_host(src_u, SBI_ALLOWED_HOSTS, SBI_ALLOWED_SUFFIXES)
+
+
+def test_sbi_regression_dated_faq_suppression_ebr_inheritance_and_stale_schedule_replacement() -> None:
+    """Ensure newer 15.10.2026 slabs beat 15.12.2025 FAQ schedules, EBR/Floating inherit from prose, and 2023/2025 schedules get superseded."""
+    # 1. Surya Ghar live FAQ structure: Effective Rate as of 15.10.2026 suppresses explicit As on date (15.12.2025) FAQ rates
+    surya_live_html = """
+    <html><body><main>
+      <h1>SBI Surya Ghar – Loan for Solar Roof Top</h1>
+      <p>9. | Processing Fee | NIL</p>
+      <p>7. | Tenor | Maximum 120 months including moratorium (No pre-payment penalty).</p>
+      <p>Interest Rate (Floating Interest Rate): EBLR - 2.15% Effective Rate as of 15.10.2026 date: 6.00% | EBLR + 0% - Effective Rate as of 15.10.2026– 8.15%</p>
+      <p>Q: What is the rate of interest?</p>
+      <p>A: As on date (15.12.2025), the interest rate is as follows:</p>
+      <p>(a) Upto Rs. 2.00 lacs: 5.75% p.a.</p>
+      <p>(b) Above Rs. 2.00 lacs and upto Rs. 6.00 lacs: 7.90% p.a.</p>
+    </main></body></html>
+    """
+    surya_rec = parse_sbi_product_html(
+        surya_live_html,
+        "https://sbi.co.in/web/personal-banking/loans/pm-surya-ghar-loan-for-solar-roof-top",
+        ["home", "personal"],
+        "2026-12-17T00:00:00Z",
+    )
+    assert surya_rec is not None
+    assert surya_rec.interest_rate.min_rate_pct == 6.00
+    assert surya_rec.interest_rate.max_rate_pct == 8.15
+    assert surya_rec.interest_rate.effective_date == "15.10.2026"
+    assert surya_rec.interest_rate.spread_pct == "-2.15% to 0%"
+    assert len(surya_rec.interest_rate.rate_slabs) >= 2
+    assert any("ignored_outdated_schedule" in str(c.get("resolution", "")) for c in surya_rec.interest_rate.conflicts)
+    assert surya_rec.processing_fees == "NIL"
+    assert surya_rec.charges.other_charges == "No pre-payment penalty"
+
+    # 2. Education EBR + Floating inheritance from prose + Mean ROI exclusion
+    edu_live_html = """
+    <html><body><div class="middle_inner"><div class="inner_pg_bg">
+      <p>SBI EDUCATION LOAN SCHEMES - RATE OF INTEREST (w.e.f. 15.12.2026)</p>
+      <p>The interest rates are linked to External Benchmark rate* (EBR) and will be floating for entire period of loan.</p>
+      <p>Mean Rate of Interest (Q2 FY27): 9.26%</p>
+      <table>
+        <tr><th>Name of Schemes</th><th colspan="2">Rate of Interest per Anum</th></tr>
+        <tr><th>Scheme</th><th>Girls Student</th><th>All others</th></tr>
+        <tr><td>SBI PM Vidyalaxmi Scheme</td><td>PMVL - Utkarsh</td><td>7.65%</td><td>7.65%</td></tr>
+        <tr><td>SBI Scholar Loan Scheme</td><td>List AA</td><td>7.65%</td><td>8.40%</td></tr>
+      </table>
+    </div></div></body></html>
+    """
+    edu_parsed = parse_sbi_scheme_rates_html(
+        edu_live_html,
+        source_url="https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/education-loan-scheme",
+    )
+    assert edu_parsed["entries"]["sbi pm-vidyalaxmi"].benchmark == "EBR"
+    assert edu_parsed["entries"]["sbi pm-vidyalaxmi"].rate_type == "Floating"
+    assert edu_parsed["entries"]["sbi scholar loan"].min_rate_pct == 7.65
+    assert edu_parsed["entries"]["sbi scholar loan"].max_rate_pct == 8.40
+
+    # 3. Securities rates: strip "One Year MCLR is 8.95%..." and supersede older 2023/2025 page schedules
+    sec_live_html = """
+    <html><body><div class="middle_inner"><div class="inner_pg_bg">
+      <p>Rate Of Interest (w.e.f. 15.10.2026)</p>
+      <table>
+        <tr><th>Scheme</th><th>1- year MCLR</th><th>Spread over 1 year MCLR</th><th>Effective Interest Rate</th></tr>
+        <tr><td>Loan against Mutual Fund Units</td><td>8.85%</td><td>1.25%</td><td>10.20% p.a. One Year MCLR is 8.95% + Spread is 1.25 BPS = 10.20%</td></tr>
+        <tr><td>Loan against Sovereign Gold Bond (SGB)</td><td>8.85%</td><td>2.00%</td><td>10.85%</td></tr>
+      </table>
+    </div></div></body></html>
+    """
+    sec_parsed = parse_sbi_scheme_rates_html(
+        sec_live_html,
+        source_url="https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/loan-against-securities-and-consumer-durable-loans",
+    )
+    assert sec_parsed["entries"]["loan against mutual fund"].min_rate_pct == 10.20
+    assert sec_parsed["entries"]["loan against mutual fund"].max_rate_pct == 10.20
+    assert sec_parsed["entries"]["loan against mutual fund"].spread_pct == "1.25%"
+
+    sgb_old_html = """
+    <html><body><main>
+      <h1>Loan against Sovereign Gold Bond</h1>
+      <p>Rate of Interest w.e.f. 15.08.2023: 10.95% p.a. fixed. Visit your selected branch.</p>
+    </main></body></html>
+    """
+    sgb_rec = parse_sbi_product_html(
+        sgb_old_html,
+        "https://sbi.co.in/web/personal-banking/loans/loans-against-securities/loan-against-sovereign-gold-bond",
+        ["gold", "personal"],
+        "2026-12-17T00:00:00Z",
+    )
+    assert sgb_rec is not None
+    reg = SbiRateAndChargeRegistry(scheme_rates=sec_parsed["entries"])
+    conflicts: list = []
+    enrich_sbi_product(sgb_rec, reg, conflicts)
+    assert sgb_rec.interest_rate.min_rate_pct == 10.85
+    assert sgb_rec.interest_rate.effective_date == "15.10.2026"
+    assert any("superseded_older_product_page_schedule" in str(c.get("resolution", "")) for c in conflicts)
+
+    # 4. Stand-Up India arithmetic & "with effect from" date parsing + Home Card OCR spread_pct is None
+    sui_html = """
+    <html><body><main>
+      <h1>Stand-Up India</h1>
+      <p>Rate of Interest: EBLR + 3.25% (8.90% + 3.25% = 12.15% p.a.) with effect from 15.02.2025.</p>
+      <p>Composite loan between 10 lakh and 1 Crore for setting up greenfield enterprises.</p>
+    </main></body></html>
+    """
+    sui_rec = parse_sbi_product_html(sui_html, "https://sbi.co.in/web/business/sme/sme-government-schemes/sui", ["business"], "2026-12-17T00:00:00Z")
+    assert sui_rec is not None
+    assert sui_rec.interest_rate.min_rate_pct == 12.15
+    assert sui_rec.interest_rate.max_rate_pct == 12.15
+    assert sui_rec.interest_rate.spread_pct == "3.25%"
+    assert sui_rec.interest_rate.effective_date == "15.02.2025"
+    assert sui_rec.loan_amount.min_amount_inr == 1_000_000.0
+    assert sui_rec.loan_amount.max_amount_inr == 10_000_000.0
+
+    home_card = parse_sbi_home_card_text(
+        "Home Loan (TL) | 8.00% to 9.30%\nAll Home Loans are linked to EBLR Prevailing EBLR=8.65% w.e.f. 15.12.2026",
+        source_url="https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/home-loans-interest-rates-current",
+    )
+    assert home_card["entries"]["home loan"].spread_pct is None
+
+
+def test_sbi_regression_amount_traps_age_and_application_isolation() -> None:
+    """Prevent processing fees, GST caps, margin rows, and collateral thresholds from polluting loan_amount; verify app statuses and links."""
+    # Gold loan: Rs. 1,000/- processing fee must NOT replace Rs. 5,000 minimum loan
+    mpgl_html = """
+    <html><body><main>
+      <h1>Multi Purpose Gold Loan</h1>
+      <p>Minimum Loan Amount: Rs. 5,000/- and Maximum Loan Amount: Rs. 25.00 Lakhs.</p>
+      <p>Processing Charges: 0.50% of loan amount subject to minimum Rs. 1,000/- + applicable GST.</p>
+    </main></body></html>
+    """
+    mpgl = parse_sbi_product_html(mpgl_html, "https://sbi.co.in/web/agri-rural/agriculture-banking/gold-loan/multi-purpose-gold-loan", ["gold"], "2026-12-17T00:00:00Z")
+    assert mpgl is not None
+    assert mpgl.loan_amount.min_amount_inr == 5_000.0
+    assert mpgl.loan_amount.max_amount_inr == 2_500_000.0
+
+    # LAMF: (Minimum Rs 1,000 and Maximum: Rs 10,000 +applicable GST) fee note must NOT override Rs 25,000/- min loan
+    lamf_fee_trap = """
+    <html><body><main>
+      <h1>Loan Against Mutual Fund</h1>
+      <p>Minimum Loan Amount: Rs 25,000/- and Maximum Loan: Debt/FMP MF: Rs 5 Crore.</p>
+      <p>Processing Fee: 0.50% of loan amount (Minimum Rs 1,000 and Maximum: Rs 10,000 +applicable GST).</p>
+    </main></body></html>
+    """
+    lamf_rec = parse_sbi_product_html(lamf_fee_trap, "https://sbi.co.in/web/personal-banking/loans/loans-against-securities/loan-against-mutual-fund-units", ["personal", "credit_lines"], "2026-12-17T00:00:00Z")
+    assert lamf_rec is not None
+    assert lamf_rec.loan_amount.min_amount_inr == 25_000.0
+    assert lamf_rec.loan_amount.max_amount_inr == 50_000_000.0
+
+    # PM-Vidyalaxmi: margin table rows (Up to 4 lakh | Nil; Above 4 lakh) & co-borrower 75L threshold must not leak
+    pmvl_html = """
+    <html><body><main>
+      <h1>SBI PM-Vidyalaxmi Scheme</h1>
+      <div class="tab-pane">
+        <p>Quantum of Loan: Maximum up to Rs. 7.50 Lakhs.</p>
+        <table><tr><th>Loan Limit</th><th>Margin</th></tr><tr><td>Loans upto Rs. 4.00 lakh</td><td>Nil</td></tr></table>
+        <p>Parent/guardian as co-borrower is mandatory for loans above Rs. 7.50 Lakhs and up to Rs. 75.00 Lakh.</p>
+      </div>
+    </main></body></html>
+    """
+    pmvl = parse_sbi_product_html(pmvl_html, "https://sbi.co.in/web/personal-banking/sbi-pm-vidyalaxmi", ["education"], "2026-12-17T00:00:00Z")
+    assert pmvl is not None
+    assert pmvl.loan_amount.min_amount_inr is None
+    assert pmvl.loan_amount.max_amount_inr == 750_000.0
+
+    # NSC/KVP no upper limit + branch_application_required + Home Loan Min/Max. Age dot syntax
+    nsc_html = """
+    <html><body><main>
+      <h1>Loan against NSC/KVP</h1>
+      <p>Max: No Limit. No ceiling on maximum loan amount.</p>
+      <p>Please avail loan from branch only through nearest SBI branch.</p>
+    </main></body></html>
+    """
+    nsc = parse_sbi_product_html(nsc_html, "https://sbi.co.in/web/personal-banking/loans/loans-against-securities/nsc-kvp", ["personal"], "2026-12-17T00:00:00Z")
+    assert nsc is not None
+    assert nsc.loan_amount.no_upper_limit is True
+    assert nsc.loan_amount.min_amount_inr is None
+    assert nsc.loan_amount.max_amount_inr is None
+    assert nsc.application_info.application_status == "branch_application_required"
+
+    home_age = parse_sbi_product_html(
+        "<html><body><main><h1>Home Loan</h1><p>Domestic SBI Home Loan for salaried and self-employed resident Indians with flexible repayment tenure up to 30 years. Min Age : 18 years & Max. Age : 70 years for eligible applicants.</p></main></body></html>",
+        "https://sbi.co.in/web/yono/home-loan",
+        ["home"],
+        "2026-12-17T00:00:00Z",
+    )
+    assert home_age is not None
+    assert home_age.age_limits.min_age_years == 18
+    assert home_age.age_limits.max_age_years == 70
+
+    # YONO LAMF digital click-Apply-Now -> online; NRI OD rejects homeloans.sbi; NRI Car rejects /auto-loans hub
+    yono_lamf = parse_sbi_product_html(
+        """<html><body><main><h1>Loan Against Mutual Fund (LAMF)</h1>
+        <p>Digital overdraft facility against mutual fund units with instant sanction and flexible repayment. Click on Apply Now on YONO, enter OTP & confirm; Overdraft limit will be enabled digitally.</p></main></body></html>""",
+        "https://sbi.co.in/web/yono/loan-against-mutual-fund-lamf",
+        ["personal", "credit_lines"],
+        "2026-12-17T00:00:00Z",
+    )
+    assert yono_lamf is not None
+    assert yono_lamf.application_info.application_status == "online_application_available"
+
+    nri_od = parse_sbi_product_html(
+        """<html><body><main><h1>NRI Online OD against Deposit</h1>
+        <a href="https://homeloans.sbi/">Apply Home Loan</a>
+        <p>Online overdraft facility against NRE and FCNR term deposits for Non-Resident Indians with flexible repayment tenure and zero prepayment penalty.</p></main></body></html>""",
+        "https://sbi.co.in/web/nri/loans/over-draft-against-deposits",
+        ["personal"],
+        "2026-12-17T00:00:00Z",
+    )
+    assert nri_od is not None
+    assert nri_od.application_links == []
+
+    ok_hub, reason_hub = validate_sbi_application_url("https://sbi.co.in/web/personal-banking/loans/auto-loans")
+    assert ok_hub is False and reason_hub == "irrelevant_utility_link"
+
+    ok_agri_hub, reason_agri_hub = validate_sbi_application_url("https://sbi.co.in/web/agri-rural/agriculture-banking/micro-credit")
+    assert ok_agri_hub is False and reason_agri_hub == "irrelevant_utility_link"
+    agri_hub_prod = parse_sbi_product_html(
+        "<html><body><main><h1>Micro Credit</h1><p>Micro Credit Features Eligibility loan amount interest rate repayment.</p></main></body></html>",
+        "https://sbi.co.in/web/agri-rural/agriculture-banking/micro-credit",
+        ["agriculture"],
+        "2026-12-17T00:00:00Z",
+    )
+    assert agri_hub_prod is None
+
+
+def test_sbi_regression_nested_processing_fees_and_cross_product_isolation() -> None:
+    """Nested Car Loan fee table expands cleanly via rowspan, placeholders get rejected, and SME/PAPL/Micro Credit stay isolated."""
+    pf_html = """
+    <html><body><div class="middle_inner"><div class="inner_pg_bg">
+      <table>
+        <tr><th>Auto Loan Scheme</th><th colspan="3">Processing Fee</th></tr>
+        <tr>
+          <td>SBI CAR LOAN (For New Vehicle)</td>
+          <td rowspan="4" colspan="3">
+            <table>
+              <tr><th>Loan Amount</th><th>Processing Fee (Salaried customers incl. Pensioners)</th><th>Processing Fee (Non-Salaried customers)</th></tr>
+              <tr><td>Up to ₹ 5 Lakh</td><td>₹ 500/- + GST</td><td>₹ 750/- + GST</td></tr>
+              <tr><td>Above ₹ 10 Lacs</td><td>₹ 1500/- + GST</td><td>₹ 2000/- + GST</td></tr>
+            </table>
+          </td>
+        </tr>
+        <tr><td>SBI NRI - CAR LOAN SCHEME (For New Vehicle)</td></tr>
+        <tr><td>SBI LOYALTY CAR LOAN SCHEME (For Home Loan Borrowers)</td></tr>
+        <tr><td>SBI GREEN CAR (Electric Vehicle)</td></tr>
+        <tr><td>Assured Car Loan</td><td colspan="3">NIL</td></tr>
+        <tr><td>Auto Loan Scheme</td><td>Processing Fee (PF)</td><td>Maximum PF</td><td>Minimum PF</td></tr>
+      </table>
+      <table>
+        <tr><th>Scheme Name</th><th>Processing Fees</th></tr>
+        <tr><td>Loan against Mortgage of Immovable Property</td><td>1.01% of the Loan amount ; Max Rs 50933</td></tr>
+        <tr><td>Xpress Credit</td><td>1.50% of the loan amount with a minimum of Rs 1000 + GST</td></tr>
+      </table>
+    </div></div></body></html>
+    """
+    fees = parse_sbi_processing_fees_html(pf_html, source_url="https://sbi.co.in/web/interest-rates/interest-rates/processing-fees")
+    assert "Salaried" in fees["sbi car loan"]["processing_fees"]
+    assert "Salaried" in fees["loyalty car loan"]["processing_fees"]
+    assert "Salaried" in fees["green car loan"]["processing_fees"]
+    assert fees["assured car loan"]["processing_fees"] == "NIL"
+    assert "auto loan scheme" not in fees
+
+    reg = SbiRateAndChargeRegistry(
+        scheme_rates={
+            "loan against property (p-lap)": SbiRateEntry(
+                product_key="loan against property (p-lap)",
+                min_rate_pct=9.70,
+                max_rate_pct=11.25,
+                rate_type="Floating",
+                benchmark="EBLR",
+                effective_date="15.12.2026",
+                source_url="https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/home-loans-interest-rates-current",
+            ),
+            "xpress credit": SbiRateEntry(
+                product_key="xpress credit",
+                min_rate_pct=10.25,
+                max_rate_pct=15.25,
+                rate_type="Floating",
+                benchmark="MCLR",
+                source_url="https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/personal-loans-schemes",
+            ),
+        },
+        processing_fees=fees,
+        credit_card_kfs={
+            "min_rate_pct": 33.0,
+            "max_rate_pct": 45.0,
+            "fees_raw": "Annual Fees on SBI Credit Card",
+            "interest_free_period_raw": "20-50 days",
+        },
+        penal_charges={
+            "auto_prepayment_charges": "Pre-payment penalty @ 1% + GST",
+            "auto_gst_applicable": True,
+        },
+    )
+
+    sme_lap = parse_sbi_product_html(
+        "<html><body><main><h1>Loan Against Property</h1><p>Commercial SME mortgage facility for MSME enterprises against immovable commercial or residential property with flexible repayment tenure.</p></main></body></html>",
+        "https://sbi.co.in/web/business/sme/sme-loans/loan-against-property",
+        ["business", "lap"],
+        "2026-12-17T00:00:00Z",
+    )
+    papl = parse_sbi_product_html(
+        "<html><body><main><h1>Pre Approved Personal Loan</h1><p>Pre-approved instant personal loan on YONO for eligible SBI salary and savings account holders. Avail low loan processing fee. Click here to view interest rate.</p></main></body></html>",
+        "https://sbi.co.in/web/yono/pre-approved-personal-loan",
+        ["personal"],
+        "2026-12-17T00:00:00Z",
+    )
+    micro_cc = parse_sbi_product_html(
+        "<html><body><main><h1>Micro Credit Card</h1><p>Working capital Mudra card up to Rs. 5 Lakhs for micro businesses and small enterprises under CGTMSE guarantee coverage.</p></main></body></html>",
+        "https://sbi.co.in/web/business/micro-credit-card",
+        ["business", "credit_lines"],
+        "2026-12-17T00:00:00Z",
+    )
+    yono_car = parse_sbi_product_html(
+        "<html><body><main><h1>Car loan</h1><p>New car loan for purchasing passenger cars with convenient repayment tenure and eligibility. No prepayment charges for floating select scheme.</p></main></body></html>",
+        "https://sbi.co.in/web/yono/car-loan",
+        ["vehicle"],
+        "2026-12-17T00:00:00Z",
+    )
+    assert sme_lap and papl and micro_cc and yono_car
+    enrich_sbi_product(sme_lap, reg, [])
+    enrich_sbi_product(papl, reg, [])
+    enrich_sbi_product(micro_cc, reg, [])
+    enrich_sbi_product(yono_car, reg, [])
+
+    # SME LAP & PAPL & SME Micro Credit Card stay free of retail contamination; yono_car has no duplicate prepayment contradiction
+    assert sme_lap.interest_rate.min_rate_pct is None
+    assert sme_lap.processing_fees is None
+    assert papl.processing_fees is None
+    assert "processing_fees" not in papl.field_sources
+    assert papl.charges.gst_applicable is not True
+    assert micro_cc.interest_rate.min_rate_pct is None
+    assert micro_cc.processing_fees is None
+    assert yono_car.charges.other_charges and "No prepayment charges" in yono_car.charges.other_charges
+    assert "1%" not in yono_car.charges.other_charges
+
 
 
 

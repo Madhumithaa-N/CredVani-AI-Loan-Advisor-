@@ -1,8 +1,10 @@
 import crypto from 'node:crypto';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
-import express, { Request, Response, NextFunction } from 'express';
+import express from 'express';
+import type { Request, Response, NextFunction } from 'express';
 import { SignJWT, jwtVerify } from 'jose';
 import { GoogleGenAI } from '@google/genai';
 
@@ -52,7 +54,12 @@ const LOAN_CATEGORIES = [
   { category_id: 8, category_slug: 'credit_line', category_name: 'Credit Cards / Credit Lines', description: 'Revolving UPI-linked credit lines and hybrid flexi overdraft accounts.', icon: 'CreditCard', status: 'active' },
   { category_id: 9, category_slug: 'women', category_name: 'Women-Focused Loans', description: 'Stand-Up India, Mahila Udyam, and discounted housing credit for women.', icon: 'HeartHandshake', status: 'active' },
   { category_id: 10, category_slug: 'disability', category_name: 'Loans for Persons with Disabilities', description: 'NHFDC Divyangjan Swavalamban & assistive-equipment concessional loans.', icon: 'Accessibility', status: 'active' },
+  { category_id: 11, category_slug: 'agriculture', category_name: 'Agriculture / KCC Loans', description: 'Kisan Credit Card, crop cultivation, dairy, tractor, and allied agri-credit schemes.', icon: 'Sprout', status: 'active' },
 ];
+
+const CATEGORY_ID_MAP: Record<string, number> = Object.fromEntries(
+  LOAN_CATEGORIES.map((c) => [c.category_slug, c.category_id])
+);
 
 const LOAN_PRODUCTS = [
   { loan_id: 1, category_id: 2, category_slug: 'home', lender_name: 'State Bank of India (SBI)', loan_name: 'SBI Regular Repo-Linked Home Loan', interest_rate: 8.40, minimum_amount: 300000, maximum_amount: 50000000, maximum_tenure: 360, eligibility_criteria: 'CIBIL 700+, age 18–70, salaried or 2yr ITR', processing_fee: '0.35% (Max ₹10,000)', official_source_url: 'https://homeloans.sbi/', last_verified_at: new Date().toISOString() },
@@ -67,6 +74,154 @@ const LOAN_PRODUCTS = [
   { loan_id: 10, category_id: 9, category_slug: 'women', lender_name: 'Stand-Up India / SBI', loan_name: 'Stand-Up India & Stree Shakti Loan', interest_rate: 8.25, minimum_amount: 1000000, maximum_amount: 10000000, maximum_tenure: 84, eligibility_criteria: '≥51% women-owned enterprise or woman co-applicant', processing_fee: 'Nil under priority', official_source_url: 'https://www.standupmitra.in/', last_verified_at: new Date().toISOString() },
   { loan_id: 11, category_id: 10, category_slug: 'disability', lender_name: 'NHFDC (Divyangjan)', loan_name: 'Divyangjan Swavalamban Yojana', interest_rate: 5.00, minimum_amount: 50000, maximum_amount: 5000000, maximum_tenure: 120, eligibility_criteria: '40%+ UDID disability certificate (1% women rebate)', processing_fee: 'Nil (Zero fee)', official_source_url: 'https://www.nhfdc.nic.in/', last_verified_at: new Date().toISOString() },
 ];
+
+interface CachedSnapshotBankStatus {
+  bank_code: string;
+  bank_name: string;
+  generated_at: string | null;
+  total_products: number;
+  synced_products: number;
+  snapshot_file: string;
+}
+
+const SNAPSHOT_FILES = [
+  { bank_code: 'sbi', default_name: 'State Bank of India', filename: 'sbi_loans.json' },
+  { bank_code: 'canarabank', default_name: 'Canara Bank', filename: 'canarabank_loans.json' },
+  { bank_code: 'icici', default_name: 'ICICI Bank', filename: 'icici_loans.json' },
+] as const;
+
+let cachedSnapshotProducts: typeof LOAN_PRODUCTS | null = null;
+let cachedSnapshotMtimeKey = '';
+let cachedSnapshotBankStatuses: CachedSnapshotBankStatus[] = [];
+
+function getCachedLoanCatalog(): { products: typeof LOAN_PRODUCTS; banks: CachedSnapshotBankStatus[] } {
+  const dataDir = path.resolve(__dirname, 'backend', 'data');
+  const mtimeParts: string[] = [];
+  for (const spec of SNAPSHOT_FILES) {
+    const filePath = path.resolve(dataDir, spec.filename);
+    if (!filePath.startsWith(dataDir + path.sep)) continue;
+    try {
+      const stat = fs.statSync(filePath);
+      mtimeParts.push(`${spec.filename}:${stat.mtimeMs}`);
+    } catch {
+      mtimeParts.push(`${spec.filename}:missing`);
+    }
+  }
+  const mtimeKey = mtimeParts.join('|');
+  if (cachedSnapshotProducts && cachedSnapshotMtimeKey === mtimeKey) {
+    return { products: cachedSnapshotProducts, banks: cachedSnapshotBankStatuses };
+  }
+
+  const loaded: typeof LOAN_PRODUCTS = [];
+  const bankStatuses: CachedSnapshotBankStatus[] = [];
+  let nextId = 100;
+
+  for (const spec of SNAPSHOT_FILES) {
+    const filePath = path.resolve(dataDir, spec.filename);
+    if (!filePath.startsWith(dataDir + path.sep) || !fs.existsSync(filePath)) continue;
+    try {
+      const raw = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+      const items = Array.isArray(raw?.products) ? raw.products : [];
+      let syncedCount = 0;
+      for (const item of items) {
+        const minRate = item?.interest_rate?.min_rate_pct;
+        const maxAmt = item?.loan_amount?.max_amount_inr;
+        const slug = String(item?.primary_category || '');
+        const srcUrl = Array.isArray(item?.source_urls) ? item.source_urls[0] : '';
+        if (
+          typeof minRate !== 'number' ||
+          minRate <= 0 ||
+          minRate > 48 ||
+          typeof maxAmt !== 'number' ||
+          maxAmt <= 0 ||
+          !CATEGORY_ID_MAP[slug] ||
+          typeof srcUrl !== 'string' ||
+          !/^https?:\/\//i.test(srcUrl)
+        ) {
+          continue;
+        }
+        const elig = Array.isArray(item?.eligibility_criteria) && item.eligibility_criteria.length > 0
+          ? item.eligibility_criteria.join('; ').slice(0, 600)
+          : `Published on official ${raw?.bank || spec.default_name} portal`;
+        const fee = String(item?.processing_fees || item?.charges?.processing_fees || 'Refer official portal').slice(0, 120);
+        loaded.push({
+          loan_id: nextId++,
+          category_id: CATEGORY_ID_MAP[slug],
+          category_slug: slug,
+          lender_name: String(item?.bank_name || raw?.bank || spec.default_name).slice(0, 150),
+          loan_name: String(item?.loan_name || '').slice(0, 180),
+          interest_rate: minRate,
+          minimum_amount: typeof item?.loan_amount?.min_amount_inr === 'number' && item.loan_amount.min_amount_inr >= 0 ? item.loan_amount.min_amount_inr : 0,
+          maximum_amount: maxAmt,
+          maximum_tenure: typeof item?.repayment_tenure?.max_months === 'number' && item.repayment_tenure.max_months > 0 ? item.repayment_tenure.max_months : 0,
+          eligibility_criteria: elig,
+          processing_fee: fee,
+          official_source_url: srcUrl.slice(0, 500),
+          last_verified_at: String(item?.verified_at || raw?.generated_at || new Date().toISOString()),
+        });
+        syncedCount++;
+      }
+      bankStatuses.push({
+        bank_code: spec.bank_code,
+        bank_name: String(raw?.bank || spec.default_name),
+        generated_at: raw?.generated_at || null,
+        total_products: items.length,
+        synced_products: syncedCount,
+        snapshot_file: spec.filename,
+      });
+    } catch {
+      // Skip unreadable snapshot gracefully without crashing server
+    }
+  }
+
+  cachedSnapshotProducts = loaded.length > 0 ? loaded : LOAN_PRODUCTS;
+  cachedSnapshotBankStatuses = bankStatuses;
+  cachedSnapshotMtimeKey = mtimeKey;
+  return { products: cachedSnapshotProducts, banks: cachedSnapshotBankStatuses };
+}
+
+function buildPreviewLoanContext(message: string): string {
+  const low = message.toLowerCase();
+  const { products } = getCachedLoanCatalog();
+  const categoryHints: Record<string, string[]> = {
+    home: ['home', 'housing', 'flat', 'house', 'top-up', 'top up'],
+    personal: ['personal', 'xpress', 'instant'],
+    education: ['education', 'student', 'study', 'abroad', 'vidya'],
+    vehicle: ['vehicle', 'car', 'auto', 'bike', 'ev'],
+    business: ['business', 'msme', 'mudra', 'cgtmse', 'sme'],
+    gold: ['gold', 'jewel', 'swarna'],
+    lap: ['loan against property', 'lap', 'property'],
+    credit_line: ['credit card', 'credit line', 'overdraft'],
+    women: ['women', 'mahila', 'stree', 'stand-up', 'asmita'],
+    disability: ['disab', 'divyang', 'nhfdc'],
+    agriculture: ['agri', 'kcc', 'kisan', 'crop', 'tractor'],
+  };
+  const cats = Object.entries(categoryHints)
+    .filter(([, keys]) => keys.some((k) => low.includes(k)))
+    .map(([slug]) => slug);
+
+  let matches = products.filter((p) => {
+    const catOk = cats.length === 0 || cats.includes(p.category_slug);
+    const bankOk =
+      (!low.includes('sbi') || p.lender_name.toLowerCase().includes('state bank')) &&
+      (!low.includes('canara') || p.lender_name.toLowerCase().includes('canara')) &&
+      (!low.includes('icici') || p.lender_name.toLowerCase().includes('icici'));
+    return catOk && bankOk;
+  });
+  if (matches.length === 0) matches = products;
+  const top = matches
+    .slice()
+    .sort((a, b) => a.interest_rate - b.interest_rate)
+    .slice(0, 8);
+  if (top.length === 0) return '';
+  return [
+    'Pre-updated cached bank loan catalog (read-only; never trigger live scraping):',
+    ...top.map(
+      (p) =>
+        `- [${p.category_slug}] ${p.lender_name} — ${p.loan_name}: ROI ${p.interest_rate}% p.a., Amount ₹${p.minimum_amount.toLocaleString('en-IN')}–₹${p.maximum_amount.toLocaleString('en-IN')}, Tenure ${p.maximum_tenure ? `${p.maximum_tenure}m` : 'scheme norms'}, Fee: ${p.processing_fee}, Source: ${p.official_source_url}`
+    ),
+  ].join('\n');
+}
 
 // In-memory runtime store when FASTAPI_BACKEND_URL (with MSSQL CredVaniAI_DB) is not active
 interface StoredUser {
@@ -268,15 +423,30 @@ async function createServer() {
       res.json(LOAN_CATEGORIES);
     });
 
+    app.get('/api/loans/sync-status', (_req, res) => {
+      const { banks } = getCachedLoanCatalog();
+      res.json({
+        scheduler: {
+          enabled: false,
+          running: false,
+          interval_minutes: 180,
+          mode: 'cached-snapshots-read-only',
+        },
+        banks,
+      });
+    });
+
     app.get('/api/loans', (req, res) => {
       const cat = typeof req.query.category === 'string' ? req.query.category : null;
-      const list = cat ? LOAN_PRODUCTS.filter((p) => p.category_slug === cat) : LOAN_PRODUCTS;
+      const { products } = getCachedLoanCatalog();
+      const list = cat ? products.filter((p) => p.category_slug === cat) : products;
       res.json(list);
     });
 
     app.get('/api/loans/:loanId', (req, res) => {
       const id = Number(req.params.loanId);
-      const found = LOAN_PRODUCTS.find((p) => p.loan_id === id);
+      const { products } = getCachedLoanCatalog();
+      const found = products.find((p) => p.loan_id === id);
       if (!found) return res.status(404).json({ detail: { code: 'LOAN_NOT_FOUND', message: 'Loan not found.' } });
       res.json(found);
     });
@@ -618,13 +788,17 @@ async function createServer() {
         timestamp: new Date().toISOString(),
       });
 
+      const previewLoanContext = buildPreviewLoanContext(message);
       const systemInstruction = [
         `You are CredVani AI, an Indian financial and loan advisory assistant.`,
         `Respond STRICTLY and ENTIRELY in ${targetLanguageName} using natural, everyday regional phrasing.`,
         `NEVER mix unnecessary English sentences or include English translations below your answer.`,
-        `Only keep unavoidable official bank names (SBI, HDFC, ICICI, Axis, Bank of Baroda, NABARD, NHFDC), official URLs, and standard identifiers (EMI, CIBIL, KCC, MSME, FOIR, APR, RBI, UDID).`,
+        `Only keep unavoidable official bank names (SBI, Canara Bank, HDFC, ICICI, Axis, Bank of Baroda, NABARD, NHFDC), official URLs, and standard identifiers (EMI, CIBIL, KCC, MSME, FOIR, APR, RBI, UDID).`,
         `Cover interest rates, eligibility criteria, processing fees, repayment tenure, and Indian government schemes (PMAY, MUDRA, CGTMSE, Stand-Up India, KCC, NHFDC Divyangjan) clearly and concisely in 4-6 bullet points or short sentences.`,
-      ].join(' ');
+        previewLoanContext,
+      ]
+        .filter(Boolean)
+        .join('\n\n');
 
       try {
         const ai = new GoogleGenAI({

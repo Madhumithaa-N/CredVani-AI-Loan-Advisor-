@@ -30,6 +30,7 @@ LOAN_CATEGORIES_SEED = [
     {"category_slug": "credit_line", "category_name": "Credit Cards / Credit Lines", "description": "Revolving UPI-linked credit lines and low-APR hybrid overdraft facilities.", "icon": "CreditCard"},
     {"category_slug": "women", "category_name": "Women-Focused Loans", "description": "Mahila Samman, Stand-Up India, and Mudra concessions with lower spreads for women borrowers.", "icon": "HeartHandshake"},
     {"category_slug": "disability", "category_name": "Loans for Persons with Disabilities", "description": "NHFDC Divyangjan Swavalamban & assistive-device concessional schemes at 4%–6% p.a.", "icon": "Accessibility"},
+    {"category_slug": "agriculture", "category_name": "Agriculture / KCC Loans", "description": "Kisan Credit Card, crop cultivation, dairy, tractor, and allied agri-credit schemes.", "icon": "Sprout"},
 ]
 
 LOAN_PRODUCTS_SEED = [

@@ -53,6 +53,25 @@ def _resolve_bank_url_policy(
                 path_aliases=SBI_CANONICAL_PATH_ALIASES,
             ),
         )
+    if "icici" in low:
+        from app.scraper.icici_config import (
+            ICICI_ALLOWED_HOSTS,
+            ICICI_ALLOWED_SUFFIXES,
+            ICICI_BASE_URL,
+            ICICI_CANONICAL_HOSTS,
+            ICICI_CANONICAL_PATH_ALIASES,
+        )
+
+        return (
+            ICICI_ALLOWED_HOSTS,
+            allowed_suffixes if allowed_suffixes is not None else ICICI_ALLOWED_SUFFIXES,
+            lambda u: canonicalize_url(
+                u,
+                base_url=ICICI_BASE_URL,
+                canonical_hosts=ICICI_CANONICAL_HOSTS,
+                path_aliases=ICICI_CANONICAL_PATH_ALIASES,
+            ),
+        )
     return None, allowed_suffixes, canonicalize_url
 
 

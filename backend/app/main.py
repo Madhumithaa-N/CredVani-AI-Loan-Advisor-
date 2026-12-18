@@ -5,6 +5,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import get_settings
 from app.db.database import Base, SessionLocal, engine, ensure_database_exists
 from app.routers import auth, chat, languages, loans, users
+from app.services.loan_sync import hydrate_db_from_existing_snapshots
+from app.services.scheduler import (
+    get_next_scheduled_run_at,
+    start_loan_sync_scheduler,
+    stop_loan_sync_scheduler,
+)
 from app.services.seed import seed_initial_data
 
 settings = get_settings()
@@ -14,12 +20,25 @@ settings = get_settings()
 async def lifespan(_: FastAPI):
     ensure_database_exists()
     Base.metadata.create_all(bind=engine)
+    if settings.ENABLE_LOAN_SYNC_SCHEDULER:
+        start_loan_sync_scheduler(
+            interval_minutes=settings.LOAN_SYNC_INTERVAL_MINUTES,
+            run_on_startup=settings.LOAN_SYNC_RUN_ON_STARTUP,
+        )
     db = SessionLocal()
     try:
         seed_initial_data(db)
+        if settings.LOAN_SYNC_HYDRATE_JSON_ON_STARTUP:
+            hydrate_db_from_existing_snapshots(
+                db,
+                next_scheduled_run_at=get_next_scheduled_run_at(),
+            )
     finally:
         db.close()
-    yield
+    try:
+        yield
+    finally:
+        stop_loan_sync_scheduler()
 
 
 app = FastAPI(
