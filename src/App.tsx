@@ -12,7 +12,7 @@ import { UserDashboard } from './components/UserDashboard';
 import { VoiceAiAdvisor } from './components/VoiceAiAdvisor';
 import { LoanTypeCards } from './components/LoanTypeCards';
 import { AiEligibilityGuidance } from './components/AiEligibilityGuidance';
-import { LoanComparison } from './components/LoanComparison';
+import { LoanDataExplorer } from './components/LoanDataExplorer';
 import { EmiCalculator } from './components/EmiCalculator';
 import { DocumentChecklist } from './components/DocumentChecklist';
 import { ApplicationGuidance } from './components/ApplicationGuidance';
@@ -148,9 +148,17 @@ function CredVaniAppShell() {
           onAskAiWithContext={handleAskAi}
         />
 
-        <LoanComparison
+        <LoanDataExplorer
           currentLanguage={language}
-          onAskAiToCompare={(banks) => handleAskAi(banks.join(' vs '))}
+          onCalculateEmi={({ category, amount, rate, tenureYears }) => {
+            setEligibilityCategory(category);
+            setDocumentCategory(category);
+            setEmiAmount(amount);
+            setEmiRate(rate);
+            setEmiTenureYears(tenureYears);
+            scrollToSection('emi-section');
+          }}
+          onAskAi={(prompt) => handleAskAi(prompt)}
         />
 
         <EmiCalculator

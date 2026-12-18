@@ -191,6 +191,83 @@ export async function fetchLoans(category?: string): Promise<LoanProductApiItem[
   return apiRequest<LoanProductApiItem[]>(`/api/loans${q}`, { method: 'GET' }, false);
 }
 
+export interface CatalogLoanRow {
+  product_id: string;
+  bank_code: string;
+  bank_name: string;
+  loan_name: string;
+  primary_category: string;
+  category_tags: string[];
+  min_rate_pct: number | null;
+  max_rate_pct: number | null;
+  rate_type: string | null;
+  benchmark: string | null;
+  effective_date: string | null;
+  min_amount_inr: number | null;
+  max_amount_inr: number | null;
+  min_months: number | null;
+  max_months: number | null;
+  processing_fees: string | null;
+  eligibility_criteria: string[];
+  required_documents: string[];
+  special_benefits: string[];
+  collateral_required: boolean | null;
+  data_completeness_status: string;
+  strict_db_sync_eligible: boolean;
+  missing_fields: string[];
+  source_url: string | null;
+  verified_at: string | null;
+}
+
+export interface CatalogBankSummary {
+  bank_code: string;
+  bank_name: string;
+  total: number;
+  sync_eligible: number;
+  with_rate: number;
+  generated_at: string | null;
+}
+
+export interface CatalogResponse {
+  summary: {
+    total_products: number;
+    sync_eligible_count: number;
+    with_rate_count: number;
+    banks: CatalogBankSummary[];
+  };
+  products: CatalogLoanRow[];
+}
+
+export async function fetchLoanCatalog(): Promise<CatalogResponse> {
+  return apiRequest<CatalogResponse>('/api/loans/catalog', { method: 'GET' }, false);
+}
+
+export interface TranslatedLoanDetails {
+  loan_name: string;
+  processing_fees: string | null;
+  eligibility_criteria: string[];
+  required_documents: string[];
+  translated: boolean;
+}
+
+export async function translateLoanDetails(payload: {
+  language: Language;
+  product_id: string;
+  loan_name: string;
+  processing_fees: string | null;
+  eligibility_criteria: string[];
+  required_documents: string[];
+}): Promise<TranslatedLoanDetails> {
+  return apiRequest<TranslatedLoanDetails>(
+    '/api/loans/translate',
+    {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    },
+    false
+  );
+}
+
 export async function registerUser(payload: {
   full_name: string;
   email: string;

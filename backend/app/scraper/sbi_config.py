@@ -100,7 +100,6 @@ SBI_RATE_PAGE_URLS: Dict[str, str] = {
 SBI_CHARGE_PAGE_URLS: Dict[str, str] = {
     "processing_fees": f"{SBI_PORTAL_BASE_URL}/web/interest-rates/interest-rates/processing-fees",
     "penal_charges": f"{SBI_PORTAL_BASE_URL}/web/interest-rates/interest-rates/penal-interest-other-charges",
-    "home_processing_fee_pdf": "https://homeloans.sbi/downloads/Processing-Fee-Card-Rates.pdf",
 }
 
 # Global header/footer/policy/non-loan URL fragments repeated on every SBI Liferay page

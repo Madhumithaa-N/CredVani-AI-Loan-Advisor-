@@ -180,6 +180,146 @@ function getCachedLoanCatalog(): { products: typeof LOAN_PRODUCTS; banks: Cached
   return { products: cachedSnapshotProducts, banks: cachedSnapshotBankStatuses };
 }
 
+interface CatalogLoanRow {
+  product_id: string;
+  bank_code: string;
+  bank_name: string;
+  loan_name: string;
+  primary_category: string;
+  category_tags: string[];
+  min_rate_pct: number | null;
+  max_rate_pct: number | null;
+  rate_type: string | null;
+  benchmark: string | null;
+  effective_date: string | null;
+  min_amount_inr: number | null;
+  max_amount_inr: number | null;
+  min_months: number | null;
+  max_months: number | null;
+  processing_fees: string | null;
+  eligibility_criteria: string[];
+  required_documents: string[];
+  special_benefits: string[];
+  collateral_required: boolean | null;
+  data_completeness_status: string;
+  strict_db_sync_eligible: boolean;
+  missing_fields: string[];
+  source_url: string | null;
+  verified_at: string | null;
+}
+
+let cachedFullCatalog: { rows: CatalogLoanRow[]; summary: any; mtimeKey: string } | null = null;
+
+function getFullStructuredCatalog() {
+  const dataDir = path.resolve(__dirname, 'backend', 'data');
+  const mtimeParts: string[] = [];
+  for (const spec of SNAPSHOT_FILES) {
+    const filePath = path.resolve(dataDir, spec.filename);
+    if (!filePath.startsWith(dataDir + path.sep)) continue;
+    try {
+      mtimeParts.push(`${spec.filename}:${fs.statSync(filePath).mtimeMs}`);
+    } catch {
+      mtimeParts.push(`${spec.filename}:missing`);
+    }
+  }
+  const mtimeKey = mtimeParts.join('|');
+  if (cachedFullCatalog && cachedFullCatalog.mtimeKey === mtimeKey) {
+    return cachedFullCatalog;
+  }
+
+  const rows: CatalogLoanRow[] = [];
+  const bankSummaries: {
+    bank_code: string;
+    bank_name: string;
+    total: number;
+    sync_eligible: number;
+    with_rate: number;
+    generated_at: string | null;
+  }[] = [];
+
+  for (const spec of SNAPSHOT_FILES) {
+    const filePath = path.resolve(dataDir, spec.filename);
+    if (!filePath.startsWith(dataDir + path.sep) || !fs.existsSync(filePath)) continue;
+    try {
+      const raw = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+      const items = Array.isArray(raw?.products) ? raw.products : [];
+      let syncEligible = 0;
+      let withRate = 0;
+      for (const item of items) {
+        const minRate = typeof item?.interest_rate?.min_rate_pct === 'number' ? item.interest_rate.min_rate_pct : null;
+        const maxRate = typeof item?.interest_rate?.max_rate_pct === 'number' ? item.interest_rate.max_rate_pct : null;
+        const isEligible = Boolean(item?.strict_db_sync_eligible);
+        if (isEligible) syncEligible++;
+        if (minRate !== null && minRate > 0) withRate++;
+
+        const feeRaw = item?.processing_fees || item?.charges?.processing_fees || null;
+        const srcUrl =
+          Array.isArray(item?.source_urls) && typeof item.source_urls[0] === 'string' && /^https?:\/\//i.test(item.source_urls[0])
+            ? item.source_urls[0]
+            : null;
+
+        rows.push({
+          product_id: String(item?.product_id || `${spec.bank_code}-${rows.length + 1}`),
+          bank_code: spec.bank_code,
+          bank_name: String(item?.bank_name || raw?.bank || spec.default_name),
+          loan_name: String(item?.loan_name || 'Untitled Scheme'),
+          primary_category: String(item?.primary_category || 'personal'),
+          category_tags: Array.isArray(item?.category_tags) ? item.category_tags.map(String) : [],
+          min_rate_pct: minRate,
+          max_rate_pct: maxRate,
+          rate_type: typeof item?.interest_rate?.rate_type === 'string' ? item.interest_rate.rate_type : null,
+          benchmark: typeof item?.interest_rate?.benchmark === 'string' ? item.interest_rate.benchmark : null,
+          effective_date: typeof (item?.published_effective_date || item?.interest_rate?.effective_date) === 'string'
+            ? String(item?.published_effective_date || item?.interest_rate?.effective_date)
+            : null,
+          min_amount_inr: typeof item?.loan_amount?.min_amount_inr === 'number' ? item.loan_amount.min_amount_inr : null,
+          max_amount_inr: typeof item?.loan_amount?.max_amount_inr === 'number' ? item.loan_amount.max_amount_inr : null,
+          min_months: typeof item?.repayment_tenure?.min_months === 'number' ? item.repayment_tenure.min_months : null,
+          max_months: typeof item?.repayment_tenure?.max_months === 'number' ? item.repayment_tenure.max_months : null,
+          processing_fees: typeof feeRaw === 'string' && feeRaw.trim() ? feeRaw.trim().slice(0, 180) : null,
+          eligibility_criteria: Array.isArray(item?.eligibility_criteria)
+            ? item.eligibility_criteria.map(String).filter((s: string) => s.trim()).slice(0, 8)
+            : [],
+          required_documents: Array.isArray(item?.required_documents)
+            ? item.required_documents.map(String).filter((s: string) => s.trim()).slice(0, 16)
+            : [],
+          special_benefits: Array.isArray(item?.special_benefits)
+            ? item.special_benefits.map(String).filter((s: string) => s.trim()).slice(0, 8)
+            : [],
+          collateral_required:
+            typeof item?.collateral_requirements?.is_collateral_required === 'boolean'
+              ? item.collateral_requirements.is_collateral_required
+              : null,
+          data_completeness_status: String(item?.data_completeness_status || (isEligible ? 'complete' : 'partial')),
+          strict_db_sync_eligible: isEligible,
+          missing_fields: Array.isArray(item?.missing_fields) ? item.missing_fields.map(String) : [],
+          source_url: srcUrl,
+          verified_at: typeof item?.verified_at === 'string' ? item.verified_at : (raw?.generated_at || null),
+        });
+      }
+      bankSummaries.push({
+        bank_code: spec.bank_code,
+        bank_name: String(raw?.bank || spec.default_name),
+        total: items.length,
+        sync_eligible: syncEligible,
+        with_rate: withRate,
+        generated_at: raw?.generated_at || null,
+      });
+    } catch {
+      // Skip unreadable snapshot gracefully
+    }
+  }
+
+  const summary = {
+    total_products: rows.length,
+    sync_eligible_count: rows.filter((r) => r.strict_db_sync_eligible).length,
+    with_rate_count: rows.filter((r) => r.min_rate_pct !== null && r.min_rate_pct > 0).length,
+    banks: bankSummaries,
+  };
+  cachedFullCatalog = { rows, summary, mtimeKey };
+  return cachedFullCatalog;
+}
+
 function buildPreviewLoanContext(message: string): string {
   const low = message.toLowerCase();
   const { products } = getCachedLoanCatalog();
@@ -441,6 +581,124 @@ async function createServer() {
       const { products } = getCachedLoanCatalog();
       const list = cat ? products.filter((p) => p.category_slug === cat) : products;
       res.json(list);
+    });
+
+    app.get('/api/loans/catalog', (req, res) => {
+      const data = getFullStructuredCatalog();
+      res.json({
+        summary: data.summary,
+        products: data.rows,
+      });
+    });
+
+    const loanTranslationCache = new Map<string, {
+      loan_name: string;
+      processing_fees: string | null;
+      eligibility_criteria: string[];
+      required_documents: string[];
+    }>();
+
+    app.post('/api/loans/translate', async (req, res) => {
+      const language = String(req.body?.language || 'en');
+      const productId = String(req.body?.product_id || '');
+      const loanName = String(req.body?.loan_name || '').trim();
+      const processingFees = typeof req.body?.processing_fees === 'string' ? req.body.processing_fees : null;
+      const eligibility = Array.isArray(req.body?.eligibility_criteria)
+        ? req.body.eligibility_criteria.map(String).slice(0, 6)
+        : [];
+      const documents = Array.isArray(req.body?.required_documents)
+        ? req.body.required_documents.map(String).slice(0, 8)
+        : [];
+
+      if (language === 'en' || !LANGUAGE_NAME_MAP[language]) {
+        return res.json({
+          loan_name: loanName,
+          processing_fees: processingFees,
+          eligibility_criteria: eligibility,
+          required_documents: documents,
+          translated: false,
+        });
+      }
+
+      const cacheKey = `${language}:${productId || digestToken(JSON.stringify({ loanName, processingFees, eligibility, documents }))}`;
+      const cached = loanTranslationCache.get(cacheKey);
+      if (cached) {
+        return res.json({ ...cached, translated: true });
+      }
+
+      const apiKey = process.env.GEMINI_API_KEY;
+      if (!apiKey) {
+        return res.json({
+          loan_name: loanName,
+          processing_fees: processingFees,
+          eligibility_criteria: eligibility,
+          required_documents: documents,
+          translated: false,
+        });
+      }
+
+      try {
+        const ai = new GoogleGenAI({
+          apiKey,
+          httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+        });
+        const targetLang = LANGUAGE_NAME_MAP[language];
+        const prompt = [
+          `Translate the following JSON values accurately and naturally into ${targetLang}.`,
+          `Keep official bank acronyms (SBI, ICICI, HDFC, EMI, CIBIL, ITR, PAN, GST, MSME, KCC, UDID, EBLR, MCLR, RLLR, ₹, %) unchanged.`,
+          `Return ONLY valid minified JSON with the exact keys: loan_name, processing_fees, eligibility_criteria, required_documents.`,
+          JSON.stringify({
+            loan_name: loanName,
+            processing_fees: processingFees,
+            eligibility_criteria: eligibility,
+            required_documents: documents,
+          }),
+        ].join('\n');
+
+        let response;
+        try {
+          response = await ai.models.generateContent({
+            model: 'gemini-4-hydrogen',
+            contents: prompt,
+            config: { responseMimeType: 'application/json' },
+          });
+        } catch (primaryErr: any) {
+          const msgStr = String(primaryErr?.message || '');
+          if (msgStr.includes('503') || msgStr.includes('UNAVAILABLE')) {
+            response = await ai.models.generateContent({
+              model: 'gemini-3.1-flash-lite',
+              contents: prompt,
+              config: { responseMimeType: 'application/json' },
+            });
+          } else {
+            throw primaryErr;
+          }
+        }
+        const parsed = JSON.parse((response.text || '{}').trim());
+        const result = {
+          loan_name: typeof parsed.loan_name === 'string' && parsed.loan_name.trim() ? parsed.loan_name.trim() : loanName,
+          processing_fees:
+            typeof parsed.processing_fees === 'string' && parsed.processing_fees.trim()
+              ? parsed.processing_fees.trim()
+              : processingFees,
+          eligibility_criteria: Array.isArray(parsed.eligibility_criteria) && parsed.eligibility_criteria.length > 0
+            ? parsed.eligibility_criteria.map(String)
+            : eligibility,
+          required_documents: Array.isArray(parsed.required_documents) && parsed.required_documents.length > 0
+            ? parsed.required_documents.map(String)
+            : documents,
+        };
+        loanTranslationCache.set(cacheKey, result);
+        return res.json({ ...result, translated: true });
+      } catch {
+        return res.json({
+          loan_name: loanName,
+          processing_fees: processingFees,
+          eligibility_criteria: eligibility,
+          required_documents: documents,
+          translated: false,
+        });
+      }
     });
 
     app.get('/api/loans/:loanId', (req, res) => {
