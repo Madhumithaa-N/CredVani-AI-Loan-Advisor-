@@ -2,7 +2,6 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Language } from '../types';
 import { useAuthLanguage } from '../contexts/AuthLanguageContext';
-import { Sparkles, ShieldCheck, Globe } from 'lucide-react';
 
 interface FooterProps {
   currentLanguage?: Language;
@@ -15,81 +14,80 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateSection }) => {
   const { language, supportedLanguages, setLanguage } = useAuthLanguage();
 
   return (
-    <footer className="bg-[#000000] border-t border-white/15 text-zinc-400 text-xs py-10">
+    <footer className="bg-[#F1F5F9]/70 border-t border-slate-200 text-slate-600 text-xs py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-white/15">
-          {/* Brand Col */}
-          <div className="md:col-span-2 space-y-2.5">
-            <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-[#161616] border border-white/20 flex items-center justify-center text-teal-400 font-bold">
-                <Sparkles className="w-4 h-4" />
-              </div>
-              <span className="font-extrabold text-base text-white tracking-tight">
-                {t('brandName')}
-              </span>
-              <span className="text-[10px] font-mono font-bold text-teal-400 bg-teal-500/10 px-1.5 py-0.5 rounded border border-teal-400/30">
-                {t('heroBadge')}
-              </span>
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-slate-200">
+          {/* Brand Column */}
+          <div className="md:col-span-5 space-y-3">
+            <div className="font-display font-bold text-xl text-[#0F2942] tracking-tight">
+              {t('brandName')}
             </div>
-            <p className="text-zinc-400 text-xs leading-relaxed max-w-md">
+            <p className="text-slate-600 text-sm leading-relaxed max-w-md">
               {t('heroSubtext')}
             </p>
-            <div className="flex items-center gap-1.5 text-[11px] text-teal-400 pt-0.5 font-mono">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>{t('zeroCibilNote')}</span>
+            <div className="text-xs text-slate-500 pt-1">
+              {t('heroBadge')}
+              <span aria-hidden="true" className="mx-2 text-slate-300">·</span>
+              {t('zeroCibilNote')}
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div className="space-y-2">
-            <div className="font-mono font-bold text-white uppercase tracking-wider text-[11px]">
+          {/* Navigation Mirror */}
+          <div className="md:col-span-3 space-y-3">
+            <div className="font-semibold text-[#0F2942] text-xs">
               {t('ctaExploreLoans')}
             </div>
-            <ul className="space-y-1.5 text-xs text-zinc-400">
+            <ul className="space-y-2 text-xs text-slate-600">
               <li>
                 <button
+                  type="button"
                   onClick={() => onNavigateSection('loans-section')}
-                  className="hover:text-teal-400 transition-colors cursor-pointer"
+                  className="hover:text-[#0F2942] hover:underline transition-colors cursor-pointer"
                 >
                   {t('navLoans')}
                 </button>
               </li>
               <li>
                 <button
+                  type="button"
                   onClick={() => onNavigateSection('eligibility-section')}
-                  className="hover:text-teal-400 transition-colors cursor-pointer"
+                  className="hover:text-[#0F2942] hover:underline transition-colors cursor-pointer"
                 >
                   {t('navEligibility')}
                 </button>
               </li>
               <li>
                 <button
+                  type="button"
                   onClick={() => onNavigateSection('compare-section')}
-                  className="hover:text-teal-400 transition-colors cursor-pointer"
+                  className="hover:text-[#0F2942] hover:underline transition-colors cursor-pointer"
                 >
                   {t('navCompare')}
                 </button>
               </li>
               <li>
                 <button
+                  type="button"
                   onClick={() => onNavigateSection('emi-section')}
-                  className="hover:text-teal-400 transition-colors cursor-pointer"
+                  className="hover:text-[#0F2942] hover:underline transition-colors cursor-pointer"
                 >
                   {t('navEmi')}
                 </button>
               </li>
               <li>
                 <button
+                  type="button"
                   onClick={() => onNavigateSection('documents-section')}
-                  className="hover:text-teal-400 transition-colors cursor-pointer"
+                  className="hover:text-[#0F2942] hover:underline transition-colors cursor-pointer"
                 >
                   {t('navDocuments')}
                 </button>
               </li>
               <li>
                 <button
+                  type="button"
                   onClick={() => onNavigateSection('roadmap-section')}
-                  className="hover:text-teal-400 transition-colors cursor-pointer"
+                  className="hover:text-[#0F2942] hover:underline transition-colors cursor-pointer"
                 >
                   {t('navRoadmap')}
                 </button>
@@ -97,38 +95,37 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateSection }) => {
             </ul>
           </div>
 
-          {/* All 14 Languages Selector */}
-          <div className="space-y-2">
-            <div className="font-mono font-bold text-white uppercase tracking-wider text-[11px] flex items-center gap-1.5">
-              <Globe className="w-3.5 h-3.5 text-teal-400" />
-              <span>{t('navLanguage')} (14)</span>
+          {/* 14 Indian Languages */}
+          <div className="md:col-span-4 space-y-3">
+            <div className="font-semibold text-[#0F2942] text-xs">
+              {t('navLanguage')} (14)
             </div>
-            <div className="grid grid-cols-2 gap-1 text-xs">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-1.5 text-xs">
               {supportedLanguages.map((langOpt) => (
                 <button
                   key={langOpt.code}
+                  type="button"
                   onClick={() => setLanguage(langOpt.code)}
-                  className={`text-start flex items-center gap-1 py-1 px-2 rounded-lg cursor-pointer transition-colors ${
+                  className={`text-start py-1 transition-colors cursor-pointer truncate ${
                     langOpt.code === language
-                      ? 'bg-[#0f0f0f] text-teal-400 border border-white/15 font-bold'
-                      : 'text-zinc-400 hover:text-white hover:bg-[#0f0f0f]/60 border border-transparent'
+                      ? 'text-[#0F2942] font-semibold underline underline-offset-4'
+                      : 'text-slate-600 hover:text-[#0F2942]'
                   }`}
                 >
-                  <span className="truncate">{langOpt.nativeName}</span>
+                  {langOpt.nativeName}
                 </button>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Disclaimer Text */}
-        <div className="pt-5 text-[11px] text-zinc-500 leading-relaxed space-y-2">
-          <p>{t('footerDisclaimer')}</p>
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/15 text-zinc-500 font-mono">
+        {/* Disclaimer & Copyright */}
+        <div className="pt-6 text-xs text-slate-500 leading-relaxed space-y-3">
+          <p className="max-w-4xl">{t('footerDisclaimer')}</p>
+          <div className="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-slate-500">
             <div>
               © {new Date().getFullYear()} {t('brandName')}. {t('allRightsReserved')}
             </div>
-            <div className="text-teal-400">{t('heroStat2Value')}</div>
           </div>
         </div>
       </div>

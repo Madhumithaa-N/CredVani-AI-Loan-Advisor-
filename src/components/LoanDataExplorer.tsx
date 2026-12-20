@@ -11,10 +11,10 @@ import {
   ChevronUp,
   Download,
   ExternalLink,
+  MessageSquare,
   RotateCcw,
   Scale,
   Search,
-  Sparkles,
   X,
 } from 'lucide-react';
 import {
@@ -123,12 +123,12 @@ function formatRate(minRate: number | null, maxRate: number | null): string {
 
 function statusDisplay(row: CatalogLoanRow, s: CatalogUiStrings): { label: string; className: string } {
   if (row.strict_db_sync_eligible) {
-    return { label: s.statusSyncReady, className: 'text-emerald-400' };
+    return { label: s.statusSyncReady, className: 'text-[#047857]' };
   }
   if (row.min_rate_pct !== null || row.max_amount_inr !== null) {
-    return { label: s.statusPartial, className: 'text-amber-400' };
+    return { label: s.statusPartial, className: 'text-[#B45309]' };
   }
-  return { label: s.statusIncomplete, className: 'text-zinc-500' };
+  return { label: s.statusIncomplete, className: 'text-slate-500' };
 }
 
 function csvEscape(val: unknown): string {
@@ -459,12 +459,12 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
 
   const renderSortIcon = (field: SortField) => {
     if (sortField !== field) {
-      return <ArrowUpDown className="w-3 h-3 text-zinc-600 shrink-0" />;
+      return <ArrowUpDown className="w-3 h-3 text-slate-400 shrink-0" />;
     }
     return sortDir === 'asc' ? (
-      <ArrowUp className="w-3 h-3 text-teal-400 shrink-0" />
+      <ArrowUp className="w-3 h-3 text-[#0F2942] shrink-0" />
     ) : (
-      <ArrowDown className="w-3 h-3 text-teal-400 shrink-0" />
+      <ArrowDown className="w-3 h-3 text-[#0F2942] shrink-0" />
     );
   };
 
@@ -481,43 +481,43 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
   return (
     <section
       id="compare-section"
-      className="py-12 sm:py-16 bg-[#000000] border-b border-white/15 scroll-mt-16 text-white"
+      className="py-16 sm:py-20 bg-white border-b border-slate-200 scroll-mt-16 text-[#111827]"
     >
       <div id="catalog-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading & Real Summary Strip */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div className="max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight [text-wrap:balance]">
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#0F2942] tracking-tight [text-wrap:balance]">
               {s.title}
             </h2>
-            <p className="mt-1.5 text-zinc-400 text-xs sm:text-sm leading-relaxed">
+            <p className="mt-2 text-slate-600 text-sm sm:text-base leading-relaxed">
               {s.subtitle}
             </p>
           </div>
 
           {summary && (
-            <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/15 border border-white/15 rounded-xl bg-[#0f0f0f] overflow-hidden shrink-0">
-              <div className="px-4 py-3">
-                <div className="text-[11px] text-zinc-400">{s.kpiExtracted}</div>
-                <div className="mt-0.5 text-lg font-bold font-mono tabular-nums text-white">
+            <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 border-t border-b border-slate-200 shrink-0">
+              <div className="px-4 py-3 sm:ps-0">
+                <div className="text-xs text-slate-500">{s.kpiExtracted}</div>
+                <div className="mt-0.5 font-display text-2xl font-semibold tabular-nums text-[#0F2942]">
                   {summary.total_products}
                 </div>
               </div>
               <div className="px-4 py-3">
-                <div className="text-[11px] text-zinc-400">{s.kpiSyncReady}</div>
-                <div className="mt-0.5 text-lg font-bold font-mono tabular-nums text-emerald-400">
+                <div className="text-xs text-slate-500">{s.kpiSyncReady}</div>
+                <div className="mt-0.5 font-display text-2xl font-semibold tabular-nums text-[#047857]">
                   {summary.sync_eligible_count}
                 </div>
               </div>
               <div className="px-4 py-3">
-                <div className="text-[11px] text-zinc-400">{s.kpiWithRate}</div>
-                <div className="mt-0.5 text-lg font-bold font-mono tabular-nums text-amber-400">
+                <div className="text-xs text-slate-500">{s.kpiWithRate}</div>
+                <div className="mt-0.5 font-display text-2xl font-semibold tabular-nums text-[#B45309]">
                   {summary.with_rate_count}
                 </div>
               </div>
-              <div className="px-4 py-3">
-                <div className="text-[11px] text-zinc-400">{s.kpiBanks}</div>
-                <div className="mt-0.5 text-lg font-bold font-mono tabular-nums text-teal-400">
+              <div className="px-4 py-3 sm:pe-0">
+                <div className="text-xs text-slate-500">{s.kpiBanks}</div>
+                <div className="mt-0.5 font-display text-2xl font-semibold tabular-nums text-[#0F766E]">
                   {summary.banks.length}
                 </div>
               </div>
@@ -526,10 +526,10 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
         </div>
 
         {/* Filter & Export Toolbar */}
-        <div className="flex flex-col gap-3 mb-4">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-            {/* Segmented Bank Tabs */}
-            <div className="flex items-center gap-1 p-1 bg-[#0f0f0f] border border-white/15 rounded-lg overflow-x-auto max-w-full">
+        <div className="flex flex-col gap-4 mb-5">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 border-b border-slate-200">
+            {/* Clean Wrapping Underline Bank Tabs */}
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2" role="tablist">
               {bankTabs.map((tab) => {
                 const count =
                   tab.id === 'all'
@@ -540,18 +540,20 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                   <button
                     key={tab.id}
                     type="button"
+                    role="tab"
+                    aria-selected={active}
                     onClick={() => setBankFilter(tab.id)}
-                    className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
+                    className={`pb-3 text-sm font-medium border-b-2 -mb-px transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2942] ${
                       active
-                        ? 'bg-white text-black'
-                        : 'text-zinc-400 hover:text-white'
+                        ? 'border-[#0F2942] text-[#0F2942] font-semibold'
+                        : 'border-transparent text-slate-500 hover:text-[#111827] hover:border-slate-300'
                     }`}
                   >
                     {tab.label}
                     {typeof count === 'number' && (
                       <span
-                        className={`ms-1.5 font-mono tabular-nums ${
-                          active ? 'text-black/70' : 'text-zinc-500'
+                        className={`ms-1.5 text-xs tabular-nums ${
+                          active ? 'text-[#0F766E]' : 'text-slate-400'
                         }`}
                       >
                         {count}
@@ -568,18 +570,18 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                 type="button"
                 onClick={exportCsv}
                 disabled={filteredAndSorted.length === 0}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0f0f0f] hover:bg-white/10 disabled:opacity-40 border border-white/15 text-xs font-semibold text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 disabled:opacity-40 border border-slate-300 text-xs font-semibold text-[#0F2942] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2942]"
               >
-                <Download className="w-3.5 h-3.5 text-teal-400" />
+                <Download className="w-3.5 h-3.5 text-[#0F766E]" />
                 <span>{s.exportCsv}</span>
               </button>
               <button
                 type="button"
                 onClick={exportJson}
                 disabled={filteredAndSorted.length === 0}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0f0f0f] hover:bg-white/10 disabled:opacity-40 border border-white/15 text-xs font-semibold text-zinc-300 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 disabled:opacity-40 border border-slate-300 text-xs font-medium text-slate-700 hover:text-[#111827] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2942]"
               >
-                <Download className="w-3.5 h-3.5 text-zinc-400" />
+                <Download className="w-3.5 h-3.5 text-slate-500" />
                 <span>{s.exportJson}</span>
               </button>
             </div>
@@ -588,13 +590,13 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
             {/* Search */}
             <div className="relative flex-1 min-w-0">
-              <Search className="w-4 h-4 text-zinc-500 absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-slate-400 absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={s.searchPlaceholder}
-                className="w-full ps-9 pe-3 py-2 rounded-lg bg-[#0f0f0f] border border-white/15 text-xs sm:text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full ps-9 pe-3 py-2 rounded-lg bg-white border border-slate-300 text-xs sm:text-sm text-[#111827] placeholder:text-slate-400 focus:outline-none focus:border-[#0F2942] focus:ring-2 focus:ring-[#0F2942]/10"
               />
             </div>
 
@@ -603,25 +605,23 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
               value={bankFilter}
               onChange={(e) => setBankFilter(e.target.value)}
               aria-label={s.allBanks}
-              className="px-3 py-2 rounded-lg bg-[#0f0f0f] border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer shrink-0 max-w-full sm:max-w-[230px]"
+              className="px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs sm:text-sm text-[#111827] focus:outline-none focus:border-[#0F2942] focus:ring-2 focus:ring-[#0F2942]/10 cursor-pointer shrink-0 max-w-full sm:max-w-[230px]"
             >
-              <option value="all" className="bg-[#0f0f0f] text-white">
-                {s.allBanks}
-              </option>
-              <optgroup label={s.extractedGroupLabel} className="bg-[#0f0f0f] text-zinc-400">
-                <option value="sbi" className="bg-[#0f0f0f] text-white">
+              <option value="all">{s.allBanks}</option>
+              <optgroup label={s.extractedGroupLabel}>
+                <option value="sbi">
                   {s.bankSbi} ({summary?.banks.find((b) => b.bank_code === 'sbi')?.total ?? 85})
                 </option>
-                <option value="canarabank" className="bg-[#0f0f0f] text-white">
+                <option value="canarabank">
                   {s.bankCanara} ({summary?.banks.find((b) => b.bank_code === 'canarabank')?.total ?? 51})
                 </option>
-                <option value="icici" className="bg-[#0f0f0f] text-white">
+                <option value="icici">
                   {s.bankIcici} ({summary?.banks.find((b) => b.bank_code === 'icici')?.total ?? 134})
                 </option>
               </optgroup>
-              <optgroup label={s.otherBanksGroupLabel} className="bg-[#0f0f0f] text-zinc-400">
+              <optgroup label={s.otherBanksGroupLabel}>
                 {OTHER_BANKS.map((bank) => (
-                  <option key={bank.id} value={bank.id} className="bg-[#0f0f0f] text-white">
+                  <option key={bank.id} value={bank.id}>
                     {bank.bankName}
                   </option>
                 ))}
@@ -633,10 +633,10 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value as 'all' | LoanCategory)}
               aria-label={s.allCategories}
-              className="px-3 py-2 rounded-lg bg-[#0f0f0f] border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer shrink-0"
+              className="px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs sm:text-sm text-[#111827] focus:outline-none focus:border-[#0F2942] focus:ring-2 focus:ring-[#0F2942]/10 cursor-pointer shrink-0"
             >
               {CATEGORY_ORDER.map((slug) => (
-                <option key={slug} value={slug} className="bg-[#0f0f0f] text-white">
+                <option key={slug} value={slug}>
                   {slug === 'all' ? s.allCategories : s.categories[slug]}
                 </option>
               ))}
@@ -647,10 +647,10 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
               type="button"
               onClick={() => setSyncOnly((v) => !v)}
               aria-pressed={syncOnly}
-              className={`px-3.5 py-2 rounded-lg border text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
+              className={`px-3.5 py-2 rounded-lg border text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2942] ${
                 syncOnly
-                  ? 'bg-emerald-500/15 border-emerald-400/50 text-emerald-300'
-                  : 'bg-[#0f0f0f] border-white/15 text-zinc-300 hover:text-white hover:bg-white/5'
+                  ? 'bg-emerald-50 border-emerald-300 text-[#047857]'
+                  : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'
               }`}
             >
               {syncOnly ? s.showingSyncOnly : s.syncReadyOnly}
@@ -660,7 +660,7 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-zinc-400 hover:text-white whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:text-[#0F2942] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>{s.reset}</span>
@@ -671,7 +671,7 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
 
         {/* Selected Schemes Comparison Action Bar */}
         {selectedRows.length > 0 && (
-          <div className="mb-3 px-4 py-3 rounded-xl border border-teal-500/40 bg-[#0d1917] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="mb-3 px-4 py-3 rounded-xl border border-[#0F2942]/20 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2 min-w-0">
               {selectedRows.map((row) => {
                 const dossier = getRowDossier(row);
@@ -680,20 +680,20 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                 return (
                   <span
                     key={row.product_id}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-black/50 border border-white/15 text-xs text-zinc-200 max-w-full"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs text-slate-700 max-w-full"
                   >
-                    <span className="font-semibold text-white truncate max-w-[160px]" title={dossier.loanName}>
+                    <span className="font-semibold text-[#0F2942] truncate max-w-[160px]" title={dossier.loanName}>
                       {dossier.loanName}
                     </span>
-                    <span className="text-zinc-500 hidden md:inline">·</span>
-                    <span className="text-zinc-400 hidden md:inline whitespace-nowrap">
+                    <span className="text-slate-300 hidden md:inline">·</span>
+                    <span className="text-slate-500 hidden md:inline whitespace-nowrap">
                       {localBank} · {localCat}
                     </span>
                     <button
                       type="button"
                       onClick={() => toggleSelectRow(row.product_id)}
                       aria-label={s.clearSelection}
-                      className="ms-1 text-zinc-400 hover:text-white cursor-pointer"
+                      className="ms-1 text-slate-400 hover:text-[#111827] cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -706,7 +706,7 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
               <button
                 type="button"
                 onClick={() => setCompareModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-zinc-200 text-black text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0F2942] hover:bg-[#173A5C] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2942]"
               >
                 <Scale className="w-3.5 h-3.5" />
                 <span>
@@ -716,7 +716,7 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedIds([])}
-                className="px-3 py-2 rounded-lg border border-white/15 bg-black/40 hover:bg-white/10 text-xs font-medium text-zinc-300 hover:text-white whitespace-nowrap shrink-0 cursor-pointer"
+                className="px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {s.clearSelection}
               </button>
@@ -725,19 +725,19 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
         )}
 
         {/* Data Table Container */}
-        <div className="rounded-xl border border-white/15 bg-[#0f0f0f] overflow-hidden">
+        <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
           {selectedReferenceBank ? (
             <div className="p-6 sm:p-8">
-              <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-5 border-b border-white/10">
+              <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-5 border-b border-slate-200">
                 <div className="max-w-2xl">
-                  <div className="flex items-center gap-2 text-xs text-teal-400 font-medium mb-1">
+                  <div className="flex items-center gap-2 text-xs text-[#0F766E] font-medium mb-1">
                     <Building2 className="w-4 h-4 shrink-0" />
                     <span>{selectedReferenceBank.bankType}</span>
                   </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-white">
+                  <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#0F2942]">
                     {s.notExtractedTitle(selectedReferenceBank.bankName)}
                   </h3>
-                  <p className="mt-1.5 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                  <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
                     {s.notExtractedSubtitle}
                   </p>
                 </div>
@@ -749,15 +749,15 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                         `${selectedReferenceBank.bankName}: ${s.colRate}, ${s.colFee}, ${s.eligibilityTitle}, ${s.documentsTitle}`
                       )
                     }
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-zinc-200 text-black text-xs font-bold whitespace-nowrap cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0F2942] hover:bg-[#173A5C] text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
                   >
-                    <Sparkles className="w-3.5 h-3.5" />
+                    <MessageSquare className="w-3.5 h-3.5" />
                     <span>{s.askAiAboutBank(selectedReferenceBank.bankName)}</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setBankFilter('all')}
-                    className="px-3.5 py-2 rounded-lg bg-[#161616] hover:bg-white/10 border border-white/15 text-xs font-semibold text-zinc-200 whitespace-nowrap cursor-pointer"
+                    className="px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-xs font-medium text-slate-700 whitespace-nowrap cursor-pointer transition-colors"
                   >
                     {s.showAllBanks}
                   </button>
@@ -765,74 +765,74 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-5 text-xs">
-                <div className="p-4 rounded-lg bg-[#141414] border border-white/10">
-                  <div className="text-zinc-500">{s.colRate}</div>
-                  <div className="mt-1 text-base font-bold font-mono tabular-nums text-amber-400">
+                <div className="p-4 rounded-lg bg-[#F8F9FA] border border-slate-200">
+                  <div className="text-slate-500">{s.colRate}</div>
+                  <div className="mt-1 text-base font-semibold tabular-nums text-[#B45309]">
                     {selectedReferenceBank.interestRateRange}
                   </div>
                 </div>
-                <div className="p-4 rounded-lg bg-[#141414] border border-white/10">
-                  <div className="text-zinc-500">{REF_BANK_LABELS[currentLanguage]?.minCibil || REF_BANK_LABELS.en.minCibil}</div>
-                  <div className="mt-1 text-base font-bold font-mono tabular-nums text-emerald-400">
+                <div className="p-4 rounded-lg bg-[#F8F9FA] border border-slate-200">
+                  <div className="text-slate-500">{REF_BANK_LABELS[currentLanguage]?.minCibil || REF_BANK_LABELS.en.minCibil}</div>
+                  <div className="mt-1 text-base font-semibold tabular-nums text-[#047857]">
                     {selectedReferenceBank.minCibil}+
                   </div>
                 </div>
-                <div className="p-4 rounded-lg bg-[#141414] border border-white/10">
-                  <div className="text-zinc-500">{s.colFee}</div>
-                  <div className="mt-1 text-sm font-semibold text-zinc-100">
+                <div className="p-4 rounded-lg bg-[#F8F9FA] border border-slate-200">
+                  <div className="text-slate-500">{s.colFee}</div>
+                  <div className="mt-1 text-sm font-semibold text-[#0F2942]">
                     {selectedReferenceBank.processingFee}
                   </div>
                 </div>
-                <div className="p-4 rounded-lg bg-[#141414] border border-white/10">
-                  <div className="text-zinc-500">{REF_BANK_LABELS[currentLanguage]?.approvalSpeed || REF_BANK_LABELS.en.approvalSpeed}</div>
-                  <div className="mt-1 text-sm font-semibold text-zinc-100">
+                <div className="p-4 rounded-lg bg-[#F8F9FA] border border-slate-200">
+                  <div className="text-slate-500">{REF_BANK_LABELS[currentLanguage]?.approvalSpeed || REF_BANK_LABELS.en.approvalSpeed}</div>
+                  <div className="mt-1 text-sm font-semibold text-[#0F2942]">
                     {selectedReferenceBank.approvalSpeed}
                   </div>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 text-xs">
-                <div className="p-4 rounded-lg bg-[#141414] border border-white/10">
-                  <div className="text-zinc-500 mb-1">{REF_BANK_LABELS[currentLanguage]?.prepayment || REF_BANK_LABELS.en.prepayment}</div>
-                  <div className="text-zinc-200">{selectedReferenceBank.prepaymentCharges}</div>
+                <div className="p-4 rounded-lg bg-[#F8F9FA] border border-slate-200">
+                  <div className="text-slate-500 mb-1">{REF_BANK_LABELS[currentLanguage]?.prepayment || REF_BANK_LABELS.en.prepayment}</div>
+                  <div className="text-slate-700">{selectedReferenceBank.prepaymentCharges}</div>
                 </div>
-                <div className="p-4 rounded-lg bg-[#141414] border border-white/10">
-                  <div className="text-zinc-500 mb-1">{REF_BANK_LABELS[currentLanguage]?.highlight || REF_BANK_LABELS.en.highlight}</div>
-                  <div className="text-zinc-200">{selectedReferenceBank.specialFeature}</div>
+                <div className="p-4 rounded-lg bg-[#F8F9FA] border border-slate-200">
+                  <div className="text-slate-500 mb-1">{REF_BANK_LABELS[currentLanguage]?.highlight || REF_BANK_LABELS.en.highlight}</div>
+                  <div className="text-slate-700">{selectedReferenceBank.specialFeature}</div>
                 </div>
               </div>
             </div>
           ) : error ? (
             <div className="p-10 text-center">
-              <p className="text-sm text-red-300 mb-3">{error}</p>
+              <p className="text-sm text-[#B91C1C] mb-3">{error}</p>
               <button
                 type="button"
                 onClick={loadCatalog}
-                className="px-4 py-2 rounded-lg bg-white text-black text-xs font-bold hover:bg-zinc-200 cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-[#0F2942] text-white text-xs font-semibold hover:bg-[#173A5C] cursor-pointer transition-colors"
               >
                 {s.retry}
               </button>
             </div>
           ) : loading ? (
-            <div className="divide-y divide-white/10">
+            <div className="divide-y divide-slate-200">
               {Array.from({ length: 8 }).map((_, idx) => (
-                <div key={idx} className="px-4 py-3.5 flex items-center gap-4 animate-pulse">
-                  <div className="h-4 bg-white/10 rounded w-1/3" />
-                  <div className="h-4 bg-white/10 rounded w-20 ms-auto" />
-                  <div className="h-4 bg-white/10 rounded w-24" />
-                  <div className="h-4 bg-white/10 rounded w-20" />
-                  <div className="h-4 bg-white/10 rounded w-16" />
+                <div key={idx} className="px-4 py-3.5 flex items-center gap-4">
+                  <div className="h-4 bg-slate-200 rounded w-1/3" />
+                  <div className="h-4 bg-slate-200 rounded w-20 ms-auto" />
+                  <div className="h-4 bg-slate-200 rounded w-24" />
+                  <div className="h-4 bg-slate-200 rounded w-20" />
+                  <div className="h-4 bg-slate-200 rounded w-16" />
                 </div>
               ))}
             </div>
           ) : filteredAndSorted.length === 0 ? (
             <div className="p-12 text-center">
-              <p className="text-sm font-medium text-white">{s.emptyTitle}</p>
-              <p className="text-xs text-zinc-400 mt-1">{s.emptySubtitle}</p>
+              <p className="text-sm font-semibold text-[#0F2942]">{s.emptyTitle}</p>
+              <p className="text-xs text-slate-500 mt-1">{s.emptySubtitle}</p>
               <button
                 type="button"
                 onClick={resetFilters}
-                className="mt-4 px-4 py-2 rounded-lg bg-white text-black text-xs font-bold hover:bg-zinc-200 cursor-pointer"
+                className="mt-4 px-4 py-2 rounded-lg bg-[#0F2942] text-white text-xs font-semibold hover:bg-[#173A5C] cursor-pointer transition-colors"
               >
                 {s.resetFilters}
               </button>
@@ -841,7 +841,7 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
             <div className="overflow-x-auto">
               <table className="w-full text-start border-collapse text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-b border-white/15 bg-[#161616] text-zinc-400 text-[11px] font-medium tracking-wide">
+                  <tr className="border-b border-slate-200 bg-slate-50 text-slate-600 text-xs font-medium">
                     <th className="py-3 ps-4 pe-2 w-10 text-center">
                       <span className="sr-only">{s.compareSelected}</span>
                     </th>
@@ -849,7 +849,7 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                       <button
                         type="button"
                         onClick={() => handleSort('loan_name')}
-                        className="inline-flex items-center gap-1.5 hover:text-white cursor-pointer"
+                        className="inline-flex items-center gap-1.5 hover:text-[#0F2942] cursor-pointer"
                       >
                         <span>{s.colScheme}</span>
                         {renderSortIcon('loan_name')}
@@ -859,7 +859,7 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                       <button
                         type="button"
                         onClick={() => handleSort('min_rate_pct')}
-                        className="inline-flex items-center gap-1.5 hover:text-white cursor-pointer ms-auto"
+                        className="inline-flex items-center gap-1.5 hover:text-[#0F2942] cursor-pointer ms-auto"
                       >
                         <span>{s.colRate}</span>
                         {renderSortIcon('min_rate_pct')}
@@ -869,7 +869,7 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                       <button
                         type="button"
                         onClick={() => handleSort('max_amount_inr')}
-                        className="inline-flex items-center gap-1.5 hover:text-white cursor-pointer ms-auto"
+                        className="inline-flex items-center gap-1.5 hover:text-[#0F2942] cursor-pointer ms-auto"
                       >
                         <span>{s.colMaxAmt}</span>
                         {renderSortIcon('max_amount_inr')}
@@ -879,7 +879,7 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                       <button
                         type="button"
                         onClick={() => handleSort('max_months')}
-                        className="inline-flex items-center gap-1.5 hover:text-white cursor-pointer ms-auto"
+                        className="inline-flex items-center gap-1.5 hover:text-[#0F2942] cursor-pointer ms-auto"
                       >
                         <span>{s.colTenure}</span>
                         {renderSortIcon('max_months')}
@@ -892,7 +892,7 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                     <th className="py-3 ps-3 pe-4 text-end whitespace-nowrap">{s.colDetails}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/10">
+                <tbody className="divide-y divide-slate-200">
                   {pageRows.map((row) => {
                     const isExpanded = expandedId === row.product_id;
                     const isSelected = selectedIds.includes(row.product_id);
@@ -909,10 +909,10 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                           onClick={() => setExpandedId(isExpanded ? null : row.product_id)}
                           className={`cursor-pointer transition-colors ${
                             isSelected
-                              ? 'bg-teal-500/[0.08]'
+                              ? 'bg-slate-100/80'
                               : isExpanded
-                              ? 'bg-white/[0.06]'
-                              : 'hover:bg-white/[0.035]'
+                              ? 'bg-slate-50'
+                              : 'hover:bg-slate-50/70'
                           }`}
                         >
                           <td
@@ -925,20 +925,20 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                               disabled={selectionDisabled}
                               onChange={() => toggleSelectRow(row.product_id)}
                               aria-label={`${s.compareSelected}: ${dossier.loanName}`}
-                              className="mt-0.5 w-4 h-4 rounded border-white/25 bg-[#161616] accent-teal-400 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                              className="mt-0.5 w-4 h-4 rounded border-slate-300 accent-[#0F2942] cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2942]"
                             />
                           </td>
                           <td className="py-3 ps-2 pe-3">
-                            <div className="font-semibold text-white leading-snug">
+                            <div className="font-semibold text-[#0F2942] leading-snug">
                               {dossier.loanName}
                             </div>
-                            <div className="mt-0.5 text-[11px] text-zinc-400 flex items-center gap-1.5 flex-wrap">
+                            <div className="mt-0.5 text-xs text-slate-500 flex items-center gap-1.5 flex-wrap">
                               <span>{localBank}</span>
-                              <span aria-hidden="true" className="text-zinc-600">·</span>
+                              <span aria-hidden="true" className="text-slate-300">·</span>
                               <span>{localCat}</span>
                               {localRateType && (
                                 <>
-                                  <span aria-hidden="true" className="text-zinc-600">·</span>
+                                  <span aria-hidden="true" className="text-slate-300">·</span>
                                   <span>{localRateType}</span>
                                 </>
                               )}
@@ -946,26 +946,26 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                           </td>
 
                           <td className="py-3 px-3 text-end whitespace-nowrap align-top">
-                            <div className="font-mono tabular-nums font-semibold text-amber-400">
+                            <div className="tabular-nums font-semibold text-[#B45309]">
                               {formatRate(row.min_rate_pct, row.max_rate_pct)}
                             </div>
                             {row.benchmark && (
-                              <div className="text-[11px] text-zinc-500 mt-0.5 truncate max-w-[140px] ms-auto">
+                              <div className="text-xs text-slate-500 mt-0.5 truncate max-w-[140px] ms-auto">
                                 {row.benchmark}
                               </div>
                             )}
                           </td>
 
-                          <td className="py-3 px-3 text-end whitespace-nowrap align-top font-mono tabular-nums text-zinc-200">
+                          <td className="py-3 px-3 text-end whitespace-nowrap align-top tabular-nums text-slate-700">
                             {formatInrCompact(row.max_amount_inr)}
                           </td>
 
-                          <td className="py-3 px-3 text-end whitespace-nowrap align-top font-mono tabular-nums text-zinc-300">
+                          <td className="py-3 px-3 text-end whitespace-nowrap align-top tabular-nums text-slate-700">
                             {formatTenure(row.max_months, s)}
                           </td>
 
                           <td
-                            className="py-3 px-3 hidden xl:table-cell align-top text-xs text-zinc-400 max-w-[200px] truncate"
+                            className="py-3 px-3 hidden xl:table-cell align-top text-xs text-slate-600 max-w-[200px] truncate"
                             title={dossier.feeText !== '—' ? dossier.feeText : undefined}
                           >
                             {dossier.feeText}
@@ -985,7 +985,7 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                                   onClick={(e) => e.stopPropagation()}
                                   aria-label={s.openSourceTitle}
                                   title={s.openSourceTitle}
-                                  className="p-1 rounded text-zinc-400 hover:text-teal-400 transition-colors"
+                                  className="p-1 rounded text-slate-400 hover:text-[#0F766E] transition-colors"
                                 >
                                   <ExternalLink className="w-3.5 h-3.5" />
                                 </a>
@@ -997,7 +997,7 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                                   setExpandedId(isExpanded ? null : row.product_id);
                                 }}
                                 aria-label={s.colDetails}
-                                className="p-1 rounded text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                                className="p-1 rounded text-slate-400 hover:text-[#0F2942] transition-colors cursor-pointer"
                               >
                                 {isExpanded ? (
                                   <ChevronUp className="w-4 h-4" />
@@ -1010,24 +1010,24 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                         </tr>
 
                         {isExpanded && (
-                          <tr className="bg-[#090909]">
-                            <td colSpan={8} className="px-4 sm:px-6 py-5 border-t border-white/10">
+                          <tr className="bg-[#F8F9FA]">
+                            <td colSpan={8} className="px-4 sm:px-6 py-5 border-t border-slate-200">
                               {dossier.isTranslating && (
-                                <div className="mb-3 text-[11px] text-teal-400">
+                                <div className="mb-3 text-xs text-[#0F766E]">
                                   {s.translatingNote}
                                 </div>
                               )}
                               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
                                 <div>
-                                  <div className="font-semibold text-zinc-200 mb-2 flex items-center gap-2 flex-wrap">
+                                  <div className="font-semibold text-[#0F2942] mb-2 flex items-center gap-2 flex-wrap">
                                     <span>{s.eligibilityTitle}</span>
                                     {dossier.usingDefaultElig && (
-                                      <span className="text-[11px] font-normal text-zinc-500">
+                                      <span className="text-xs font-normal text-slate-500">
                                         · {s.defaultNote}
                                       </span>
                                     )}
                                   </div>
-                                  <ul className="space-y-1.5 text-zinc-300 leading-relaxed list-disc ps-4">
+                                  <ul className="space-y-1.5 text-slate-700 leading-relaxed list-disc ps-4">
                                     {dossier.eligibility.slice(0, 6).map((item, i) => (
                                       <li key={i}>{item}</li>
                                     ))}
@@ -1035,17 +1035,17 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                                 </div>
 
                                 <div>
-                                  <div className="font-semibold text-zinc-200 mb-2 flex items-center gap-2 flex-wrap">
+                                  <div className="font-semibold text-[#0F2942] mb-2 flex items-center gap-2 flex-wrap">
                                     <span>
                                       {s.documentsTitle} ({dossier.documents.length})
                                     </span>
                                     {dossier.usingDefaultDocs && (
-                                      <span className="text-[11px] font-normal text-zinc-500">
+                                      <span className="text-xs font-normal text-slate-500">
                                         · {s.defaultNote}
                                       </span>
                                     )}
                                   </div>
-                                  <ul className="space-y-1.5 text-zinc-300 leading-relaxed list-disc ps-4">
+                                  <ul className="space-y-1.5 text-slate-700 leading-relaxed list-disc ps-4">
                                     {dossier.documents.slice(0, 8).map((doc, i) => (
                                       <li key={i}>{doc}</li>
                                     ))}
@@ -1054,22 +1054,22 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
 
                                 <div className="space-y-3">
                                   <div>
-                                    <div className="font-semibold text-zinc-200 mb-1.5">
+                                    <div className="font-semibold text-[#0F2942] mb-1.5">
                                       {s.metadataTitle}
                                     </div>
-                                    <dl className="space-y-1.5 text-zinc-400">
+                                    <dl className="space-y-1.5 text-slate-600">
                                       <div className="flex justify-between gap-2">
-                                        <dt className="text-zinc-500">{s.colFee}</dt>
+                                        <dt className="text-slate-500">{s.colFee}</dt>
                                         <dd
-                                          className="text-end text-zinc-300 truncate max-w-[180px]"
+                                          className="text-end text-slate-800 truncate max-w-[180px]"
                                           title={dossier.feeText !== '—' ? dossier.feeText : undefined}
                                         >
                                           {dossier.feeText}
                                         </dd>
                                       </div>
                                       <div className="flex justify-between gap-2">
-                                        <dt className="text-zinc-500">{s.collateralLabel}</dt>
-                                        <dd className="text-zinc-300">
+                                        <dt className="text-slate-500">{s.collateralLabel}</dt>
+                                        <dd className="text-slate-800">
                                           {row.collateral_required === null
                                             ? '—'
                                             : row.collateral_required
@@ -1078,8 +1078,8 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                                         </dd>
                                       </div>
                                       <div className="flex justify-between gap-2">
-                                        <dt className="text-zinc-500">{s.missingFieldsLabel}</dt>
-                                        <dd className="text-zinc-300 font-mono tabular-nums">
+                                        <dt className="text-slate-500">{s.missingFieldsLabel}</dt>
+                                        <dd className="text-slate-800 tabular-nums">
                                           {row.missing_fields.length === 0
                                             ? s.none
                                             : row.missing_fields.length}
@@ -1087,8 +1087,8 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                                       </div>
                                       {row.verified_at && (
                                         <div className="flex justify-between gap-2">
-                                          <dt className="text-zinc-500">{s.lastVerifiedLabel}</dt>
-                                          <dd className="text-zinc-300 font-mono tabular-nums">
+                                          <dt className="text-slate-500">{s.lastVerifiedLabel}</dt>
+                                          <dd className="text-slate-800 tabular-nums">
                                             {new Date(row.verified_at).toLocaleDateString('en-IN')}
                                           </dd>
                                         </div>
@@ -1096,7 +1096,7 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                                     </dl>
                                   </div>
 
-                                  <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-white/10">
+                                  <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-200">
                                     {row.min_rate_pct && row.min_rate_pct > 0 && (
                                       <button
                                         type="button"
@@ -1112,7 +1112,7 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                                               : 5,
                                           })
                                         }
-                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-zinc-200 text-black font-semibold text-xs transition-colors cursor-pointer"
+                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0F2942] hover:bg-[#173A5C] text-white font-semibold text-xs transition-colors cursor-pointer"
                                       >
                                         <Calculator className="w-3.5 h-3.5" />
                                         <span>{s.calculateEmi}</span>
@@ -1125,9 +1125,9 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                                           `${localBank} — ${dossier.loanName}: ${s.eligibilityTitle}, ${s.colRate}, ${s.colFee}`
                                         )
                                       }
-                                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#161616] hover:bg-white/10 border border-white/15 text-zinc-200 font-semibold text-xs transition-colors cursor-pointer"
+                                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-medium text-xs transition-colors cursor-pointer"
                                     >
-                                      <Sparkles className="w-3.5 h-3.5 text-teal-400" />
+                                      <MessageSquare className="w-3.5 h-3.5 text-[#0F766E]" />
                                       <span>{s.askAi}</span>
                                     </button>
                                   </div>
@@ -1146,8 +1146,8 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
 
           {/* Pagination Bar */}
           {!loading && !error && filteredAndSorted.length > 0 && (
-            <div className="px-4 py-3 border-t border-white/15 bg-[#121212] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-zinc-400">
-              <div className="font-mono tabular-nums">
+            <div className="px-4 py-3 border-t border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-600">
+              <div className="tabular-nums">
                 {s.showingRange(
                   startIdx + 1,
                   Math.min(startIdx + pageSize, filteredAndSorted.length),
@@ -1160,10 +1160,10 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                   value={pageSize}
                   onChange={(e) => setPageSize(Number(e.target.value))}
                   aria-label="Rows per page"
-                  className="px-2 py-1 rounded bg-[#0f0f0f] border border-white/15 text-xs text-zinc-200 focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer"
+                  className="px-2 py-1 rounded bg-white border border-slate-300 text-xs text-slate-700 focus:outline-none focus:border-[#0F2942] cursor-pointer"
                 >
                   {[15, 30, 50].map((n) => (
-                    <option key={n} value={n} className="bg-[#0f0f0f]">
+                    <option key={n} value={n}>
                       {s.rowsPerPage(n)}
                     </option>
                   ))}
@@ -1175,11 +1175,11 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                     disabled={safePage <= 1}
                     onClick={() => setPage((p) => Math.max(1, p - 1))}
                     aria-label="Previous page"
-                    className="p-1.5 rounded bg-[#0f0f0f] border border-white/15 text-zinc-300 hover:bg-white/10 disabled:opacity-40 cursor-pointer"
+                    className="p-1.5 rounded bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 disabled:opacity-40 cursor-pointer"
                   >
                     <ChevronLeft className="w-3.5 h-3.5" />
                   </button>
-                  <span className="px-2 font-mono tabular-nums text-zinc-300">
+                  <span className="px-2 tabular-nums text-slate-700">
                     {safePage} / {totalPages}
                   </span>
                   <button
@@ -1187,7 +1187,7 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                     disabled={safePage >= totalPages}
                     onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                     aria-label="Next page"
-                    className="p-1.5 rounded bg-[#0f0f0f] border border-white/15 text-zinc-300 hover:bg-white/10 disabled:opacity-40 cursor-pointer"
+                    className="p-1.5 rounded bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 disabled:opacity-40 cursor-pointer"
                   >
                     <ChevronRight className="w-3.5 h-3.5" />
                   </button>
@@ -1201,23 +1201,23 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
       {/* Category-Aware Side-by-Side Loan Comparison Modal */}
       {compareModalOpen && selectedRows.length > 0 && (
         <div
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="loan-compare-modal-title"
           onClick={() => setCompareModalOpen(false)}
         >
           <div
-            className="w-full max-w-6xl max-h-[90vh] flex flex-col rounded-2xl border border-white/15 bg-[#0f0f0f] text-white overflow-hidden"
+            className="w-full max-w-6xl max-h-[90vh] flex flex-col rounded-xl border border-slate-200 bg-white text-[#111827] shadow-xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="px-5 sm:px-6 py-4 border-b border-white/15 bg-[#141414] flex items-center justify-between gap-3 shrink-0">
+            <div className="px-5 sm:px-6 py-4 border-b border-slate-200 bg-[#F8F9FA] flex items-center justify-between gap-3 shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
-                <Scale className="w-5 h-5 text-teal-400 shrink-0" />
+                <Scale className="w-5 h-5 text-[#0F2942] shrink-0" />
                 <h3
                   id="loan-compare-modal-title"
-                  className="text-base sm:text-lg font-bold text-white truncate"
+                  className="font-display text-lg sm:text-xl font-semibold text-[#0F2942] truncate"
                 >
                   {s.compareModalTitle}
                 </h3>
@@ -1226,7 +1226,7 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                 type="button"
                 onClick={() => setCompareModalOpen(false)}
                 aria-label={s.closeLabel}
-                className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-[#111827] hover:bg-slate-200/70 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1257,16 +1257,16 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                   return (
                     <div
                       key={row.product_id}
-                      className="rounded-xl border border-white/15 bg-[#141414] p-4 sm:p-5 flex flex-col gap-4"
+                      className="rounded-xl border border-slate-200 bg-[#F8F9FA] p-4 sm:p-5 flex flex-col gap-4"
                     >
                       {/* Scheme Identity + Category */}
-                      <div className="border-b border-white/10 pb-3">
-                        <div className="text-[11px] font-medium text-teal-400 flex items-center gap-1.5 flex-wrap">
+                      <div className="border-b border-slate-200 pb-3">
+                        <div className="text-xs font-medium text-[#0F766E] flex items-center gap-1.5 flex-wrap">
                           <span>{localCat}</span>
-                          <span aria-hidden="true" className="text-zinc-600">·</span>
-                          <span className="text-zinc-300">{localBank}</span>
+                          <span aria-hidden="true" className="text-slate-300">·</span>
+                          <span className="text-slate-600">{localBank}</span>
                         </div>
-                        <h4 className="mt-1 text-sm sm:text-base font-bold text-white leading-snug">
+                        <h4 className="mt-1 text-sm sm:text-base font-semibold text-[#0F2942] leading-snug">
                           {dossier.loanName}
                         </h4>
                       </div>
@@ -1274,31 +1274,31 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                       {/* Key Metrics */}
                       <dl className="grid grid-cols-2 gap-x-3 gap-y-3 text-xs">
                         <div>
-                          <dt className="text-zinc-500">{s.colRate}</dt>
-                          <dd className="mt-0.5 font-mono tabular-nums font-bold text-amber-400">
+                          <dt className="text-slate-500">{s.colRate}</dt>
+                          <dd className="mt-0.5 tabular-nums font-semibold text-[#B45309]">
                             {formatRate(row.min_rate_pct, row.max_rate_pct)}
                           </dd>
                           {isLowestRate && (
-                            <div className="mt-0.5 text-[11px] font-medium text-emerald-400">
+                            <div className="mt-0.5 text-xs font-medium text-[#047857]">
                               {s.lowestRateLabel}
                             </div>
                           )}
                         </div>
                         <div>
-                          <dt className="text-zinc-500">{s.colMaxAmt}</dt>
-                          <dd className="mt-0.5 font-mono tabular-nums font-semibold text-white">
+                          <dt className="text-slate-500">{s.colMaxAmt}</dt>
+                          <dd className="mt-0.5 tabular-nums font-semibold text-[#0F2942]">
                             {formatInrCompact(row.max_amount_inr)}
                           </dd>
                         </div>
                         <div>
-                          <dt className="text-zinc-500">{s.colTenure}</dt>
-                          <dd className="mt-0.5 font-mono tabular-nums text-zinc-200">
+                          <dt className="text-slate-500">{s.colTenure}</dt>
+                          <dd className="mt-0.5 tabular-nums text-slate-700">
                             {formatTenure(row.max_months, s)}
                           </dd>
                         </div>
                         <div>
-                          <dt className="text-zinc-500">{s.collateralLabel}</dt>
-                          <dd className="mt-0.5 text-zinc-200">
+                          <dt className="text-slate-500">{s.collateralLabel}</dt>
+                          <dd className="mt-0.5 text-slate-700">
                             {row.collateral_required === null
                               ? '—'
                               : row.collateral_required
@@ -1307,32 +1307,32 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                           </dd>
                         </div>
                         <div>
-                          <dt className="text-zinc-500">{s.rateTypeLabel}</dt>
-                          <dd className="mt-0.5 text-zinc-200">{localRateType || '—'}</dd>
+                          <dt className="text-slate-500">{s.rateTypeLabel}</dt>
+                          <dd className="mt-0.5 text-slate-700">{localRateType || '—'}</dd>
                         </div>
                         <div>
-                          <dt className="text-zinc-500">{s.benchmarkLabel}</dt>
-                          <dd className="mt-0.5 text-zinc-200 break-words">
+                          <dt className="text-slate-500">{s.benchmarkLabel}</dt>
+                          <dd className="mt-0.5 text-slate-700 break-words">
                             {row.benchmark || '—'}
                           </dd>
                         </div>
                         <div className="col-span-2">
-                          <dt className="text-zinc-500">{s.colFee}</dt>
-                          <dd className="mt-0.5 text-zinc-200 leading-relaxed">{dossier.feeText}</dd>
+                          <dt className="text-slate-500">{s.colFee}</dt>
+                          <dd className="mt-0.5 text-slate-700 leading-relaxed">{dossier.feeText}</dd>
                         </div>
                       </dl>
 
                       {/* Eligibility */}
-                      <div className="border-t border-white/10 pt-3 text-xs">
-                        <div className="font-semibold text-zinc-200 mb-1.5 flex items-center gap-1.5 flex-wrap">
+                      <div className="border-t border-slate-200 pt-3 text-xs">
+                        <div className="font-semibold text-[#0F2942] mb-1.5 flex items-center gap-1.5 flex-wrap">
                           <span>{s.eligibilityTitle}</span>
                           {dossier.usingDefaultElig && (
-                            <span className="text-[11px] font-normal text-zinc-500">
+                            <span className="text-xs font-normal text-slate-500">
                               · {s.defaultNote}
                             </span>
                           )}
                         </div>
-                        <ul className="space-y-1 text-zinc-300 leading-relaxed list-disc ps-4">
+                        <ul className="space-y-1 text-slate-700 leading-relaxed list-disc ps-4">
                           {dossier.eligibility.slice(0, 4).map((item, i) => (
                             <li key={i}>{item}</li>
                           ))}
@@ -1340,16 +1340,16 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                       </div>
 
                       {/* Required Documents */}
-                      <div className="border-t border-white/10 pt-3 text-xs">
-                        <div className="font-semibold text-zinc-200 mb-1.5 flex items-center gap-1.5 flex-wrap">
+                      <div className="border-t border-slate-200 pt-3 text-xs">
+                        <div className="font-semibold text-[#0F2942] mb-1.5 flex items-center gap-1.5 flex-wrap">
                           <span>{s.documentsTitle}</span>
                           {dossier.usingDefaultDocs && (
-                            <span className="text-[11px] font-normal text-zinc-500">
+                            <span className="text-xs font-normal text-slate-500">
                               · {s.defaultNote}
                             </span>
                           )}
                         </div>
-                        <ul className="space-y-1 text-zinc-300 leading-relaxed list-disc ps-4">
+                        <ul className="space-y-1 text-slate-700 leading-relaxed list-disc ps-4">
                           {dossier.documents.slice(0, 5).map((doc, i) => (
                             <li key={i}>{doc}</li>
                           ))}
@@ -1357,7 +1357,7 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                       </div>
 
                       {/* Card Footer */}
-                      <div className="mt-auto pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+                      <div className="mt-auto pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
                         {row.min_rate_pct && row.min_rate_pct > 0 ? (
                           <button
                             type="button"
@@ -1374,7 +1374,7 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                                   : 5,
                               });
                             }}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-zinc-200 text-black text-xs font-semibold whitespace-nowrap cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0F2942] hover:bg-[#173A5C] text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
                           >
                             <Calculator className="w-3.5 h-3.5" />
                             <span>{s.calculateEmi}</span>
@@ -1388,7 +1388,7 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                             target="_blank"
                             rel="noopener noreferrer"
                             title={s.openSourceTitle}
-                            className="inline-flex items-center gap-1 text-xs text-zinc-400 hover:text-teal-400 whitespace-nowrap"
+                            className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-[#0F766E] whitespace-nowrap"
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
                           </a>
@@ -1401,7 +1401,7 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
             </div>
 
             {/* Modal Footer */}
-            <div className="px-5 sm:px-6 py-4 border-t border-white/15 bg-[#141414] flex flex-wrap items-center justify-between gap-3 shrink-0">
+            <div className="px-5 sm:px-6 py-4 border-t border-slate-200 bg-[#F8F9FA] flex flex-wrap items-center justify-between gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => {
@@ -1417,15 +1417,15 @@ export const LoanDataExplorer: React.FC<LoanDataExplorerProps> = ({
                   setCompareModalOpen(false);
                   onAskAi(`${s.compareModalTitle}: ${summaryText}`);
                 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white hover:bg-zinc-200 text-black text-xs sm:text-sm font-bold whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0F2942] hover:bg-[#173A5C] text-white text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer transition-colors"
               >
-                <Sparkles className="w-4 h-4" />
+                <MessageSquare className="w-4 h-4" />
                 <span>{s.askAiCompare}</span>
               </button>
               <button
                 type="button"
                 onClick={() => setCompareModalOpen(false)}
-                className="px-4 py-2 rounded-lg border border-white/15 bg-[#0f0f0f] hover:bg-white/10 text-xs sm:text-sm font-medium text-zinc-200 whitespace-nowrap cursor-pointer"
+                className="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 whitespace-nowrap cursor-pointer transition-colors"
               >
                 {s.closeLabel}
               </button>

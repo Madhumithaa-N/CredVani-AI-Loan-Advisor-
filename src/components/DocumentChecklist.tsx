@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Language, LoanCategory, EmploymentType } from '../types';
 import { DOCUMENT_CHECKLIST_ITEMS } from '../data/loanData';
-import { FileCheck2, CheckSquare, Square, Copy, Check, Sparkles } from 'lucide-react';
+import { CheckSquare, Square, Copy, Check, ArrowRight } from 'lucide-react';
 
 interface DocumentChecklistProps {
   currentLanguage?: Language;
@@ -93,112 +93,110 @@ export const DocumentChecklist: React.FC<DocumentChecklistProps> = ({
   return (
     <section
       id="documents-section"
-      className="py-12 sm:py-16 bg-[#000000] border-b border-white/15 scroll-mt-16 text-white"
+      className="py-16 sm:py-20 bg-white border-b border-slate-200 scroll-mt-16 text-[#111827]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
-          <div>
-            <div className="flex items-center gap-1.5 text-xs font-mono font-bold tracking-wider text-teal-400 uppercase mb-1.5">
-              <FileCheck2 className="w-3.5 h-3.5 text-teal-400" />
-              <span>{t('navDocuments')}</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              {t('docTitle')}
-            </h2>
-            <p className="mt-1 text-zinc-400 text-xs sm:text-sm max-w-2xl">
-              {t('docSubtitle')}
-            </p>
-          </div>
+        <div className="max-w-2xl mb-8">
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#0F2942] tracking-tight">
+            {t('docTitle')}
+          </h2>
+          <p className="mt-2 text-slate-600 text-sm sm:text-base leading-relaxed">
+            {t('docSubtitle')}
+          </p>
+        </div>
 
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full">
-            {LOAN_TABS.map((loan) => (
+        {/* Clean Wrapping Underline Loan Tabs */}
+        <div
+          className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-slate-200 mb-7"
+          role="tablist"
+          aria-label={t('docTitle')}
+        >
+          {LOAN_TABS.map((loan) => {
+            const isActive = selectedLoan === loan.id;
+            return (
               <button
                 key={loan.id}
                 type="button"
+                role="tab"
+                aria-selected={isActive}
                 onClick={() => setSelectedLoan(loan.id)}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors cursor-pointer shrink-0 ${
-                  selectedLoan === loan.id
-                    ? 'bg-white text-black border-white font-bold shadow-sm'
-                    : 'bg-[#0f0f0f] text-zinc-400 border-white/15 hover:bg-[#161616] hover:text-white'
+                className={`pb-3 text-sm font-medium border-b-2 -mb-px transition-colors cursor-pointer whitespace-nowrap ${
+                  isActive
+                    ? 'border-[#0F2942] text-[#0F2942] font-semibold'
+                    : 'border-transparent text-slate-500 hover:text-[#111827] hover:border-slate-300'
                 }`}
               >
                 {loan.label}
               </button>
-            ))}
-          </div>
+            );
+          })}
         </div>
 
         {/* 10 Profile Selector */}
-        <div className="mb-6">
-          <div className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-400 mb-2">
+        <div className="mb-7">
+          <div className="text-xs font-medium text-slate-500 mb-2.5">
             {t('selectEmploymentLabel')}
           </div>
-          <div
-            className="flex flex-wrap gap-1.5 p-2 bg-[#0f0f0f] border border-white/15 rounded-xl"
-            style={{ boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.12)' }}
-          >
+          <div className="flex flex-wrap gap-2">
             {EMPLOYMENT_LIST.map((emp) => (
               <button
                 key={emp.id}
                 type="button"
                 onClick={() => setProfile(emp.id)}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+                className={`px-3.5 py-1.5 text-xs font-medium rounded-md border transition-colors cursor-pointer ${
                   profile === emp.id
-                    ? 'bg-white text-black font-bold shadow-sm'
-                    : 'bg-[#161616] text-zinc-300 hover:bg-[#222222] hover:text-white border border-white/10'
+                    ? 'bg-[#0F2942] text-white border-[#0F2942]'
+                    : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400 hover:bg-slate-50'
                 }`}
               >
-                [ {emp.label} ]
+                {emp.label}
               </button>
             ))}
           </div>
         </div>
 
         {/* Progress Bar & Actions */}
-        <div
-          className="mb-6 p-4 rounded-xl bg-[#0f0f0f] border border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-          style={{ boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.12)' }}
-        >
+        <div className="mb-6 py-4 border-t border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex-1 max-w-md">
-            <div className="flex justify-between text-xs font-semibold text-zinc-300 mb-1.5">
+            <div className="flex justify-between text-xs font-medium text-slate-700 mb-2">
               <span>{t('checklistProgress')}</span>
               <span
-                className={`font-mono font-bold ${
-                  progressPct === 100 ? 'text-emerald-400' : 'text-teal-400'
+                className={`font-semibold tabular-nums ${
+                  progressPct === 100 ? 'text-[#047857]' : 'text-[#0F2942]'
                 }`}
               >
                 {completedCount} / {applicableDocs.length} ({progressPct}%)
               </span>
             </div>
-            <div className="w-full h-2.5 bg-[#1a1a1a] border border-white/10 rounded-full overflow-hidden">
+            <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
               <div
                 className={`h-full transition-all duration-300 rounded-full ${
-                  progressPct === 100 ? 'bg-emerald-400' : 'bg-teal-400'
+                  progressPct === 100 ? 'bg-[#047857]' : 'bg-[#0F2942]'
                 }`}
                 style={{ width: `${progressPct}%` }}
               />
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={handleMarkAll}
-              className="px-3 py-1.5 text-xs font-semibold bg-[#161616] hover:bg-[#222222] text-zinc-200 rounded-lg border border-white/15 transition-colors cursor-pointer"
+              className="text-xs font-medium text-slate-700 hover:text-[#0F2942] underline decoration-slate-300 underline-offset-4 cursor-pointer"
             >
               {t('markAllReady')}
             </button>
             <button
               type="button"
               onClick={handleReset}
-              className="px-3 py-1.5 text-xs font-semibold bg-[#161616] hover:bg-[#222222] text-zinc-200 rounded-lg border border-white/15 transition-colors cursor-pointer"
+              className="text-xs font-medium text-slate-500 hover:text-[#0F2942] cursor-pointer"
             >
               {t('resetBtn')}
             </button>
             <button
               type="button"
               onClick={handleCopyChecklist}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-white hover:bg-zinc-200 text-black rounded-lg transition-all shadow-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold bg-[#0F2942] hover:bg-[#173A5C] text-white rounded-md transition-colors cursor-pointer"
             >
               {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? t('copiedText') : t('copyDossier')}</span>
@@ -206,44 +204,39 @@ export const DocumentChecklist: React.FC<DocumentChecklistProps> = ({
           </div>
         </div>
 
-        {/* Checklist Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        {/* Open Two-Column Checklist Ledger */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10">
           {applicableDocs.map((doc) => {
             const isChecked = checkedDocIds.includes(doc.id);
             return (
               <div
                 key={doc.id}
                 onClick={() => toggleCheck(doc.id)}
-                className={`p-4 rounded-xl border transition-all cursor-pointer flex items-start gap-3 select-none ${
-                  isChecked
-                    ? 'bg-teal-500/10 border-teal-400/40'
-                    : 'bg-[#0f0f0f] border-white/15 hover:border-white/30 hover:bg-[#141414]'
-                }`}
-                style={{ boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.1)' }}
+                className="py-4 border-b border-slate-200 transition-colors cursor-pointer flex items-start gap-3.5 select-none group"
               >
                 <div className="mt-0.5 shrink-0">
                   {isChecked ? (
-                    <CheckSquare className="w-5 h-5 text-teal-400" />
+                    <CheckSquare className="w-5 h-5 text-[#047857]" />
                   ) : (
-                    <Square className="w-5 h-5 text-zinc-500" />
+                    <Square className="w-5 h-5 text-slate-300 group-hover:text-slate-500 transition-colors" />
                   )}
                 </div>
 
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-start justify-between gap-3">
                     <h4
-                      className={`text-xs sm:text-sm font-bold truncate ${
-                        isChecked ? 'text-teal-200 line-through opacity-75' : 'text-white'
+                      className={`text-sm font-semibold leading-snug ${
+                        isChecked ? 'text-slate-400 line-through' : 'text-[#0F2942]'
                       }`}
                     >
                       {doc.nameKey}
                     </h4>
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#161616] text-zinc-300 border border-white/15 shrink-0">
+                    <span className="text-xs text-slate-400 shrink-0 capitalize">
                       {doc.category}
                     </span>
                   </div>
 
-                  <p className="mt-1 text-xs text-zinc-400 leading-relaxed">
+                  <p className={`mt-1 text-xs leading-relaxed ${isChecked ? 'text-slate-400' : 'text-slate-600'}`}>
                     {doc.descKey}
                   </p>
                 </div>
@@ -253,22 +246,17 @@ export const DocumentChecklist: React.FC<DocumentChecklistProps> = ({
         </div>
 
         {/* AI Verify CTA */}
-        <div
-          className="mt-6 p-4 rounded-xl bg-[#0f0f0f] border border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
-          style={{ boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.12)' }}
-        >
-          <div className="flex items-center gap-2 text-zinc-300">
-            <Sparkles className="w-4 h-4 text-teal-400 shrink-0" />
-            <span>{t('docSubtitle')}</span>
-          </div>
+        <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p className="text-sm text-slate-500">{t('zeroCibilNote')}</p>
           <button
             type="button"
             onClick={() =>
               onAskAiDocQuestion(`${selectedLoan.toUpperCase()} (${profile}): ${t('askAiDocsBtn')}`)
             }
-            className="font-bold text-teal-400 hover:text-teal-300 transition-colors cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F2942] hover:text-[#0F766E] transition-colors cursor-pointer shrink-0"
           >
-            {t('askAiDocsBtn')} →
+            <span>{t('askAiDocsBtn')}</span>
+            <ArrowRight className="w-4 h-4" />
           </button>
         </div>
       </div>

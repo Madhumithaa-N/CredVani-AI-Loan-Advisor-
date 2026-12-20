@@ -2,21 +2,10 @@ import React, { useState, useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Language, LoanCategory, EmploymentType } from '../types';
 import {
-  Sparkles,
   AlertTriangle,
   CheckCircle2,
   ArrowRight,
   Calculator,
-  UserCheck,
-  Building,
-  Briefcase,
-  Laptop,
-  Landmark,
-  Wheat,
-  GraduationCap,
-  HeartHandshake,
-  Home,
-  Layers,
 } from 'lucide-react';
 
 interface AiEligibilityGuidanceProps {
@@ -50,21 +39,17 @@ export const AiEligibilityGuidance: React.FC<AiEligibilityGuidanceProps> = ({
     }
   }, [preSelectedLoanCategory]);
 
-  const EMPLOYMENT_OPTIONS: {
-    id: EmploymentType;
-    label: string;
-    icon: React.ReactNode;
-  }[] = [
-    { id: 'salaried', label: t('salaried'), icon: <UserCheck className="w-3.5 h-3.5" /> },
-    { id: 'self_employed', label: t('selfEmployed'), icon: <Briefcase className="w-3.5 h-3.5" /> },
-    { id: 'business', label: t('businessOwner'), icon: <Building className="w-3.5 h-3.5" /> },
-    { id: 'freelancer', label: t('freelancer'), icon: <Laptop className="w-3.5 h-3.5" /> },
-    { id: 'gov_psu', label: t('govPsu'), icon: <Landmark className="w-3.5 h-3.5" /> },
-    { id: 'farmer', label: t('farmer'), icon: <Wheat className="w-3.5 h-3.5" /> },
-    { id: 'student', label: t('student'), icon: <GraduationCap className="w-3.5 h-3.5" /> },
-    { id: 'retired', label: t('retired'), icon: <HeartHandshake className="w-3.5 h-3.5" /> },
-    { id: 'homemaker', label: t('homemaker'), icon: <Home className="w-3.5 h-3.5" /> },
-    { id: 'other', label: t('other'), icon: <Layers className="w-3.5 h-3.5" /> },
+  const EMPLOYMENT_OPTIONS: { id: EmploymentType; label: string }[] = [
+    { id: 'salaried', label: t('salaried') },
+    { id: 'self_employed', label: t('selfEmployed') },
+    { id: 'business', label: t('businessOwner') },
+    { id: 'freelancer', label: t('freelancer') },
+    { id: 'gov_psu', label: t('govPsu') },
+    { id: 'farmer', label: t('farmer') },
+    { id: 'student', label: t('student') },
+    { id: 'retired', label: t('retired') },
+    { id: 'homemaker', label: t('homemaker') },
+    { id: 'other', label: t('other') },
   ];
 
   let maxAllowedFoirPct = 50;
@@ -138,37 +123,26 @@ export const AiEligibilityGuidance: React.FC<AiEligibilityGuidanceProps> = ({
   return (
     <section
       id="eligibility-section"
-      className="py-12 sm:py-16 bg-[#000000] border-b border-white/15 scroll-mt-16 text-white"
+      className="py-14 sm:py-18 bg-[#F8F9FA] border-b border-slate-200 scroll-mt-16 text-[#111827]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mb-8">
-          <div className="flex items-center gap-1.5 text-xs font-mono font-bold tracking-wider text-teal-400 uppercase mb-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-teal-400" />
-            <span>{t('zeroCibilNote')}</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+        <div className="max-w-2xl mb-10">
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#0F2942] tracking-tight">
             {t('eligibilityTitle')}
           </h2>
-          <p className="mt-1 text-zinc-400 text-xs sm:text-sm">
+          <p className="mt-2 text-slate-600 text-sm sm:text-base leading-relaxed">
             {t('eligibilitySubtitle')}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Left Column: Interactive Inputs */}
-          <div
-            className="lg:col-span-7 bg-[#0f0f0f] border border-white/15 rounded-[16px] p-5 sm:p-7 space-y-5"
-            style={{ boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.15)' }}
-          >
-            {/* Employment Type Segmented Selector */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left Column: Open Inputs */}
+          <div className="lg:col-span-7 space-y-7">
             <div>
-              <div className="flex items-center justify-between mb-2">
-                <label className="block text-xs font-mono font-bold uppercase tracking-wider text-zinc-400">
-                  {t('selectEmploymentLabel')}
-                </label>
-              </div>
-
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+              <label className="block text-xs font-semibold text-slate-700 mb-2.5">
+                {t('selectEmploymentLabel')}
+              </label>
+              <div className="flex flex-wrap gap-2">
                 {EMPLOYMENT_OPTIONS.map((item) => {
                   const isSelected = employmentType === item.id;
                   return (
@@ -176,127 +150,117 @@ export const AiEligibilityGuidance: React.FC<AiEligibilityGuidanceProps> = ({
                       key={item.id}
                       type="button"
                       onClick={() => setEmploymentType(item.id)}
-                      className={`p-2.5 rounded-lg border transition-all text-start cursor-pointer flex flex-col justify-between min-h-[54px] ${
+                      className={`px-3 py-1.5 rounded-md border text-xs font-medium transition-colors cursor-pointer ${
                         isSelected
-                          ? 'bg-white text-black border-white font-bold shadow-md'
-                          : 'bg-[#161616] border-white/10 text-zinc-300 hover:bg-white/10 hover:border-white/25'
+                          ? 'bg-[#0F2942] text-white border-[#0F2942]'
+                          : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-50'
                       }`}
                     >
-                      <div className="flex items-center justify-between w-full">
-                        <span className={isSelected ? 'text-black' : 'text-zinc-400'}>
-                          {item.icon}
-                        </span>
-                        {isSelected && <CheckCircle2 className="w-3.5 h-3.5 text-teal-600" />}
-                      </div>
-                      <div className="mt-1 text-xs font-bold leading-tight truncate">
-                        [ {item.label} ]
-                      </div>
+                      {item.label}
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            {/* Monthly Income Slider */}
-            <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label htmlFor={incomeInputId} className="text-xs sm:text-sm font-semibold text-zinc-300">
-                  {t('monthlyIncome')}
-                </label>
-                <div className="text-base font-bold text-teal-400 font-mono">
-                  ₹{monthlyIncome.toLocaleString('en-IN')}
-                </div>
-              </div>
-              <input
-                id={incomeInputId}
-                type="range"
-                min="10000"
-                max="500000"
-                step="5000"
-                value={monthlyIncome}
-                onChange={(e) => setMonthlyIncome(Number(e.target.value))}
-                className="w-full h-2 bg-[#222222] rounded-lg appearance-none cursor-pointer accent-teal-400"
-              />
-            </div>
-
-            {/* Existing EMIs Slider */}
-            <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label htmlFor={existingEmiInputId} className="text-xs sm:text-sm font-semibold text-zinc-300">
-                  {t('existingEmis')}
-                </label>
-                <div className="text-base font-bold text-white font-mono">
-                  ₹{existingEmis.toLocaleString('en-IN')}
-                </div>
-              </div>
-              <input
-                id={existingEmiInputId}
-                type="range"
-                min="0"
-                max="200000"
-                step="2000"
-                value={existingEmis}
-                onChange={(e) => setExistingEmis(Number(e.target.value))}
-                className="w-full h-2 bg-[#222222] rounded-lg appearance-none cursor-pointer accent-teal-400"
-              />
-            </div>
-
-            {/* CIBIL Score & Target Tenure Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="space-y-5 pt-2 border-t border-slate-100">
               <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label htmlFor={cibilInputId} className="text-xs sm:text-sm font-semibold text-zinc-300">
-                    {t('cibilScore')}
+                <div className="flex items-center justify-between mb-2">
+                  <label htmlFor={incomeInputId} className="text-sm font-medium text-slate-700">
+                    {t('monthlyIncome')}
                   </label>
-                  <span
-                    className={`text-sm font-extrabold font-mono ${
-                      cibilScore >= 750
-                        ? 'text-emerald-400'
-                        : cibilScore >= 680
-                        ? 'text-amber-400'
-                        : 'text-red-400'
-                    }`}
-                  >
-                    {cibilScore}
-                  </span>
+                  <div className="text-base font-semibold text-[#0F2942] tabular-nums">
+                    ₹{monthlyIncome.toLocaleString('en-IN')}
+                  </div>
                 </div>
                 <input
-                  id={cibilInputId}
+                  id={incomeInputId}
                   type="range"
-                  min="550"
-                  max="850"
-                  step="10"
-                  value={cibilScore}
-                  onChange={(e) => setCibilScore(Number(e.target.value))}
-                  className="w-full h-2 bg-[#222222] rounded-lg appearance-none cursor-pointer accent-teal-400"
+                  min="10000"
+                  max="500000"
+                  step="5000"
+                  value={monthlyIncome}
+                  onChange={(e) => setMonthlyIncome(Number(e.target.value))}
+                  className="w-full cursor-pointer"
                 />
               </div>
 
               <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label htmlFor={tenureInputId} className="text-xs sm:text-sm font-semibold text-zinc-300">
-                    {t('desiredTenure')}
+                <div className="flex items-center justify-between mb-2">
+                  <label htmlFor={existingEmiInputId} className="text-sm font-medium text-slate-700">
+                    {t('existingEmis')}
                   </label>
-                  <span className="text-sm font-bold text-white font-mono">
-                    {tenureYears} {t('years')}
-                  </span>
+                  <div className="text-base font-semibold text-[#111827] tabular-nums">
+                    ₹{existingEmis.toLocaleString('en-IN')}
+                  </div>
                 </div>
                 <input
-                  id={tenureInputId}
+                  id={existingEmiInputId}
                   type="range"
-                  min="1"
-                  max="30"
-                  step="1"
-                  value={tenureYears}
-                  onChange={(e) => setTenureYears(Number(e.target.value))}
-                  className="w-full h-2 bg-[#222222] rounded-lg appearance-none cursor-pointer accent-teal-400"
+                  min="0"
+                  max="200000"
+                  step="2000"
+                  value={existingEmis}
+                  onChange={(e) => setExistingEmis(Number(e.target.value))}
+                  className="w-full cursor-pointer"
                 />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <label htmlFor={cibilInputId} className="text-sm font-medium text-slate-700">
+                      {t('cibilScore')}
+                    </label>
+                    <span
+                      className={`text-sm font-semibold tabular-nums ${
+                        cibilScore >= 750
+                          ? 'text-[#047857]'
+                          : cibilScore >= 680
+                          ? 'text-[#B45309]'
+                          : 'text-[#B91C1C]'
+                      }`}
+                    >
+                      {cibilScore}
+                    </span>
+                  </div>
+                  <input
+                    id={cibilInputId}
+                    type="range"
+                    min="550"
+                    max="850"
+                    step="10"
+                    value={cibilScore}
+                    onChange={(e) => setCibilScore(Number(e.target.value))}
+                    className="w-full cursor-pointer"
+                  />
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <label htmlFor={tenureInputId} className="text-sm font-medium text-slate-700">
+                      {t('desiredTenure')}
+                    </label>
+                    <span className="text-sm font-semibold text-[#111827] tabular-nums">
+                      {tenureYears} {t('years')}
+                    </span>
+                  </div>
+                  <input
+                    id={tenureInputId}
+                    type="range"
+                    min="1"
+                    max="30"
+                    step="1"
+                    value={tenureYears}
+                    onChange={(e) => setTenureYears(Number(e.target.value))}
+                    className="w-full cursor-pointer"
+                  />
+                </div>
               </div>
             </div>
 
-            {/* Target Loan Type Selector */}
-            <div>
-              <label className="block text-xs font-mono font-bold uppercase tracking-wider text-zinc-400 mb-2">
+            <div className="pt-4 border-t border-slate-100">
+              <label className="block text-xs font-semibold text-slate-700 mb-2.5">
                 {t('desiredLoanType')}
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -305,16 +269,16 @@ export const AiEligibilityGuidance: React.FC<AiEligibilityGuidanceProps> = ({
                     key={item.id}
                     type="button"
                     onClick={() => setLoanCategory(item.id)}
-                    className={`py-2 px-3 rounded-lg border text-start transition-all cursor-pointer ${
+                    className={`py-2 px-3 rounded-md border text-start transition-colors cursor-pointer ${
                       loanCategory === item.id
-                        ? 'bg-white text-black border-white font-bold'
-                        : 'bg-[#161616] border-white/10 text-zinc-300 hover:bg-white/10'
+                        ? 'bg-[#0F2942] text-white border-[#0F2942]'
+                        : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300'
                     }`}
                   >
-                    <div className="text-xs font-semibold truncate">{item.label}</div>
+                    <div className="text-xs font-medium truncate">{item.label}</div>
                     <div
-                      className={`text-[10px] font-mono ${
-                        loanCategory === item.id ? 'text-zinc-600' : 'text-zinc-500'
+                      className={`text-xs tabular-nums mt-0.5 ${
+                        loanCategory === item.id ? 'text-slate-200' : 'text-slate-500'
                       }`}
                     >
                       {item.rate}
@@ -325,113 +289,102 @@ export const AiEligibilityGuidance: React.FC<AiEligibilityGuidanceProps> = ({
             </div>
           </div>
 
-          {/* Right Column: Result Card */}
-          <div className="lg:col-span-5 space-y-4">
-            <div
-              className="bg-[#0f0f0f] border border-white/15 rounded-[16px] p-5 sm:p-6 relative overflow-hidden"
-              style={{ boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.15)' }}
-            >
-              <div className="flex items-center justify-between pb-3 border-b border-white/10">
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-400">
-                  {t('eligibilityScore')}
+          {/* Right Column: Estimate Summary */}
+          <div className="lg:col-span-5 bg-white border border-slate-200 border-t-2 border-t-[#0F2942] rounded-b-xl p-6 sm:p-7">
+            <div className="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
+              <span className="text-xs font-semibold text-slate-600">
+                {t('eligibilityScore')}
+              </span>
+              <span
+                className={`inline-flex items-center gap-1.5 text-xs font-semibold ${
+                  verdict === 'high'
+                    ? 'text-[#047857]'
+                    : verdict === 'moderate'
+                    ? 'text-[#B45309]'
+                    : 'text-[#B91C1C]'
+                }`}
+              >
+                {verdict === 'high' ? (
+                  <CheckCircle2 className="w-4 h-4" />
+                ) : (
+                  <AlertTriangle className="w-4 h-4" />
+                )}
+                <span>
+                  {verdict === 'high'
+                    ? t('aiVerdictHigh')
+                    : verdict === 'moderate'
+                    ? t('aiVerdictModerate')
+                    : t('aiVerdictLow')}
                 </span>
-                <span
-                  className={`inline-flex items-center gap-1.5 text-xs font-mono font-bold ${
-                    verdict === 'high'
-                      ? 'text-emerald-400'
-                      : verdict === 'moderate'
-                      ? 'text-amber-400'
-                      : 'text-red-400'
+              </span>
+            </div>
+
+            <div className="py-6 border-b border-slate-100">
+              <div className="text-xs text-slate-500">
+                {t('maxEligibleAmount')}
+              </div>
+              <div className="mt-1.5 flex flex-wrap items-baseline gap-2.5">
+                <span className="font-display text-3xl sm:text-4xl font-semibold text-[#0F2942] tabular-nums tracking-tight">
+                  ₹{(finalMaxLoan / 100000).toFixed(2)} L
+                </span>
+                <span className="text-xs text-slate-500 tabular-nums">
+                  ₹{finalMaxLoan.toLocaleString('en-IN')}
+                </span>
+              </div>
+              <p className="mt-2 text-xs text-slate-500">
+                FOIR {maxAllowedFoirPct}% · {selectedProfileLabel} · {selectedLoanLabel}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 py-4 border-b border-slate-100 text-sm">
+              <div>
+                <div className="text-xs text-slate-500">{t('estimatedMonthlyEmi')}</div>
+                <div className="text-base font-semibold text-[#0F766E] tabular-nums mt-0.5">
+                  ₹{safeMonthlyEmiCapacity.toLocaleString('en-IN')}
+                </div>
+              </div>
+              <div>
+                <div className="text-xs text-slate-500">{t('foirRatio')}</div>
+                <div
+                  className={`text-base font-semibold tabular-nums mt-0.5 ${
+                    currentFoir <= 40
+                      ? 'text-[#047857]'
+                      : currentFoir <= 50
+                      ? 'text-[#B45309]'
+                      : 'text-[#B91C1C]'
                   }`}
                 >
-                  {verdict === 'high' && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />}
-                  {verdict === 'moderate' && <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />}
-                  {verdict === 'low' && <AlertTriangle className="w-3.5 h-3.5 text-red-400" />}
-                  <span>
-                    {verdict === 'high'
-                      ? t('aiVerdictHigh')
-                      : verdict === 'moderate'
-                      ? t('aiVerdictModerate')
-                      : t('aiVerdictLow')}
-                  </span>
-                </span>
-              </div>
-
-              <div className="py-4 border-b border-white/10">
-                <div className="text-xs text-zinc-400 font-medium">
-                  {t('maxEligibleAmount')}
-                </div>
-                <div className="mt-1 flex items-baseline gap-2">
-                  <span className="text-3xl sm:text-4xl font-black text-white tracking-tight font-mono">
-                    ₹{(finalMaxLoan / 100000).toFixed(2)} L
-                  </span>
-                  <span className="text-xs text-zinc-500 font-mono">
-                    (₹{finalMaxLoan.toLocaleString('en-IN')})
-                  </span>
-                </div>
-                <p className="mt-1 text-[11px] text-zinc-400 font-mono">
-                  FOIR {maxAllowedFoirPct}% · [ {selectedProfileLabel} ]
-                </p>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3 py-3 border-b border-white/10 text-xs">
-                <div>
-                  <div className="text-zinc-500">{t('estimatedMonthlyEmi')}</div>
-                  <div className="text-sm font-bold text-teal-400 font-mono mt-0.5">
-                    ₹{safeMonthlyEmiCapacity.toLocaleString('en-IN')}
-                  </div>
-                </div>
-                <div>
-                  <div className="text-zinc-500">{t('foirRatio')}</div>
-                  <div className="mt-0.5 font-mono">
-                    <span
-                      className={`text-sm font-bold ${
-                        currentFoir <= 40
-                          ? 'text-emerald-400'
-                          : currentFoir <= 50
-                          ? 'text-amber-400'
-                          : 'text-red-400'
-                      }`}
-                    >
-                      {currentFoir}%
-                    </span>
-                  </div>
+                  {currentFoir}%
                 </div>
               </div>
+            </div>
 
-              <div className="mt-4 pt-1">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-white mb-2">
-                  <Sparkles className="w-3.5 h-3.5 text-teal-400" />
-                  <span>{t('aiTipTitle')}</span>
-                </div>
-                <p className="text-xs text-zinc-300 leading-relaxed">
-                  {t('eligibilitySubtitle')}
-                </p>
-              </div>
+            <p className="mt-4 text-xs text-slate-500 leading-relaxed">
+              {t('zeroCibilNote')}
+            </p>
 
-              <div className="mt-6 pt-4 border-t border-white/10 flex flex-col sm:flex-row gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => onNavigateToEmi(finalMaxLoan, tenureYears)}
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white hover:bg-zinc-200 active:scale-95 text-black text-xs font-bold transition-all cursor-pointer"
-                >
-                  <Calculator className="w-4 h-4" />
-                  <span>{t('calcLimitEmiBtn')}</span>
-                </button>
+            <div className="mt-6 flex flex-col sm:flex-row gap-2.5">
+              <button
+                type="button"
+                onClick={() => onNavigateToEmi(finalMaxLoan, tenureYears)}
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#0F2942] hover:bg-[#173A5C] text-white text-xs font-semibold transition-colors cursor-pointer"
+              >
+                <Calculator className="w-4 h-4" />
+                <span>{t('calcLimitEmiBtn')}</span>
+              </button>
 
-                <button
-                  type="button"
-                  onClick={() =>
-                    onAskAiWithContext(
-                      `${selectedLoanLabel} (${selectedProfileLabel}): ₹${monthlyIncome}/mo, EMI ₹${existingEmis}, CIBIL ${cibilScore}`
-                    )
-                  }
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-[#161616] hover:bg-white/10 text-white text-xs font-bold transition-colors cursor-pointer border border-white/15"
-                >
-                  <span>{t('ctaAskAi')}</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-zinc-400" />
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  onAskAiWithContext(
+                    `${selectedLoanLabel} (${selectedProfileLabel}): ₹${monthlyIncome}/mo, EMI ₹${existingEmis}, CIBIL ${cibilScore}`
+                  )
+                }
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-md bg-white hover:bg-slate-50 text-[#0F2942] text-xs font-semibold transition-colors cursor-pointer border border-slate-300"
+              >
+                <span>{t('ctaAskAi')}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
             </div>
           </div>
         </div>

@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Language } from '../types';
-import { Calculator, TrendingDown, Calendar, Zap, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 interface EmiCalculatorProps {
   currentLanguage?: Language;
@@ -134,32 +134,27 @@ export const EmiCalculator: React.FC<EmiCalculatorProps> = ({
   return (
     <section
       id="emi-section"
-      className="py-12 sm:py-16 bg-[#000000] border-b border-white/15 scroll-mt-16 text-white"
+      className="py-14 sm:py-18 bg-[#F8F9FA] border-b border-slate-200 scroll-mt-16 text-[#111827]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mb-8">
-          <div className="flex items-center gap-1.5 text-xs font-mono font-bold tracking-wider text-teal-400 uppercase mb-1.5">
-            <Calculator className="w-3.5 h-3.5 text-teal-400" />
-            <span>{t('navEmi')}</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+        <div className="max-w-2xl mb-10">
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#0F2942] tracking-tight">
             {t('emiTitle')}
           </h2>
-          <p className="mt-1 text-zinc-400 text-xs sm:text-sm">{t('emiSubtitle')}</p>
+          <p className="mt-2 text-slate-600 text-sm sm:text-base leading-relaxed">
+            {t('emiSubtitle')}
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Sliders & Controls */}
-          <div
-            className="lg:col-span-7 bg-[#0f0f0f] border border-white/15 rounded-[16px] p-5 sm:p-7 space-y-5"
-            style={{ boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.15)' }}
-          >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Controls */}
+          <div className="lg:col-span-7 space-y-6">
             <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label htmlFor={loanAmountInputId} className="text-xs sm:text-sm font-semibold text-zinc-300">
+              <div className="flex items-center justify-between mb-2">
+                <label htmlFor={loanAmountInputId} className="text-sm font-medium text-slate-700">
                   {t('loanAmountLabel')}
                 </label>
-                <div className="text-base font-bold text-teal-400 font-mono">
+                <div className="text-base font-semibold text-[#0F2942] tabular-nums">
                   {formatIndianCurrency(loanAmount)}
                 </div>
               </div>
@@ -171,18 +166,18 @@ export const EmiCalculator: React.FC<EmiCalculatorProps> = ({
                 step="50000"
                 value={loanAmount}
                 onChange={(e) => setLoanAmount(Number(e.target.value))}
-                className="w-full h-2 bg-[#222222] rounded-lg appearance-none cursor-pointer accent-teal-400"
+                className="w-full cursor-pointer"
               />
             </div>
 
             <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label htmlFor={interestRateInputId} className="text-xs sm:text-sm font-semibold text-zinc-300">
+              <div className="flex items-center justify-between mb-2">
+                <label htmlFor={interestRateInputId} className="text-sm font-medium text-slate-700">
                   {t('interestRateSliderLabel')}
                 </label>
-                <div className="text-base font-bold text-amber-400 font-mono">
+                <div className="text-base font-semibold text-[#0F2942] tabular-nums">
                   {interestRate}%{' '}
-                  <span className="text-xs font-normal text-zinc-500">{t('pAnn')}</span>
+                  <span className="text-xs font-normal text-slate-500">{t('pAnn')}</span>
                 </div>
               </div>
               <input
@@ -193,32 +188,38 @@ export const EmiCalculator: React.FC<EmiCalculatorProps> = ({
                 step="0.05"
                 value={interestRate}
                 onChange={(e) => setInterestRate(Number(e.target.value))}
-                className="w-full h-2 bg-[#222222] rounded-lg appearance-none cursor-pointer accent-amber-400"
+                className="w-full cursor-pointer"
               />
             </div>
 
             <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label htmlFor={tenureInputId} className="text-xs sm:text-sm font-semibold text-zinc-300">
+              <div className="flex items-center justify-between mb-2">
+                <label htmlFor={tenureInputId} className="text-sm font-medium text-slate-700">
                   {t('tenureSliderLabel')}
                 </label>
-                <div className="flex items-center gap-2">
-                  <div className="text-base font-bold text-white font-mono">
+                <div className="flex items-center gap-3">
+                  <div className="text-base font-semibold text-[#0F2942] tabular-nums">
                     {tenureYears} {tenureType === 'years' ? t('years') : t('months')}
                   </div>
-                  <div className="flex items-center p-0.5 bg-[#181818] border border-white/15 rounded-lg text-xs">
+                  <div className="flex items-center p-0.5 bg-slate-100 rounded-md text-xs">
                     <button
+                      type="button"
                       onClick={() => setTenureType('years')}
-                      className={`px-2 py-0.5 rounded cursor-pointer font-mono ${
-                        tenureType === 'years' ? 'bg-white text-black font-bold' : 'text-zinc-400'
+                      className={`px-2.5 py-1 rounded cursor-pointer font-medium transition-colors ${
+                        tenureType === 'years'
+                          ? 'bg-white text-[#0F2942] shadow-xs font-semibold'
+                          : 'text-slate-600'
                       }`}
                     >
                       {t('years')}
                     </button>
                     <button
+                      type="button"
                       onClick={() => setTenureType('months')}
-                      className={`px-2 py-0.5 rounded cursor-pointer font-mono ${
-                        tenureType === 'months' ? 'bg-white text-black font-bold' : 'text-zinc-400'
+                      className={`px-2.5 py-1 rounded cursor-pointer font-medium transition-colors ${
+                        tenureType === 'months'
+                          ? 'bg-white text-[#0F2942] shadow-xs font-semibold'
+                          : 'text-slate-600'
                       }`}
                     >
                       {t('months')}
@@ -233,18 +234,15 @@ export const EmiCalculator: React.FC<EmiCalculatorProps> = ({
                 max={tenureType === 'years' ? 30 : 360}
                 value={tenureYears}
                 onChange={(e) => setTenureYears(Number(e.target.value))}
-                className="w-full h-2 bg-[#222222] rounded-lg appearance-none cursor-pointer accent-teal-400"
+                className="w-full cursor-pointer"
               />
             </div>
 
-            {/* Prepayment Booster */}
-            <div className="pt-3 border-t border-white/10">
-              <div className="flex items-center justify-between mb-1.5">
-                <div className="flex items-center gap-1.5">
-                  <Zap className="w-3.5 h-3.5 text-amber-400" />
-                  <span className="text-xs font-bold text-amber-300">{t('prepaymentTip')}</span>
-                </div>
-                <span className="text-xs font-mono font-bold text-amber-400">
+            {/* Optional Monthly Prepayment */}
+            <div className="pt-5 border-t border-slate-200">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-sm font-medium text-slate-700">{t('prepaymentTip')}</span>
+                <span className="text-sm tabular-nums font-semibold text-[#0F766E]">
                   +₹{extraPrepaymentMonthly.toLocaleString('en-IN')}
                 </span>
               </div>
@@ -255,17 +253,14 @@ export const EmiCalculator: React.FC<EmiCalculatorProps> = ({
                 step="500"
                 value={extraPrepaymentMonthly}
                 onChange={(e) => setExtraPrepaymentMonthly(Number(e.target.value))}
-                className="w-full h-1.5 bg-[#222222] rounded-lg appearance-none cursor-pointer accent-amber-400"
+                className="w-full cursor-pointer"
               />
               {extraPrepaymentMonthly > 0 && calculation.savedMonthsWithPrepayment > 0 && (
-                <div className="mt-2.5 p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <TrendingDown className="w-4 h-4 text-amber-400 shrink-0" />
-                    <span>
-                      {(calculation.savedMonthsWithPrepayment / 12).toFixed(1)} {t('years')}
-                    </span>
-                  </div>
-                  <strong className="font-mono text-emerald-400">
+                <div className="mt-3 flex items-center justify-between text-xs text-slate-700 bg-emerald-50 border border-emerald-200 rounded-md px-3.5 py-2.5">
+                  <span>
+                    {(calculation.savedMonthsWithPrepayment / 12).toFixed(1)} {t('years')}
+                  </span>
+                  <strong className="tabular-nums text-[#047857]">
                     -₹{(calculation.savedInterestWithPrepayment / 100000).toFixed(2)} L
                   </strong>
                 </div>
@@ -273,127 +268,116 @@ export const EmiCalculator: React.FC<EmiCalculatorProps> = ({
             </div>
           </div>
 
-          {/* Results Card */}
-          <div
-            className="lg:col-span-5 bg-[#0f0f0f] border border-white/15 rounded-[16px] p-5 sm:p-7 space-y-5"
-            style={{ boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.15)' }}
-          >
+          {/* Summary Column */}
+          <div className="lg:col-span-5 bg-white border border-slate-200 border-t-2 border-t-[#0F2942] rounded-b-xl p-6 sm:p-7 space-y-5">
             <div>
-              <span className="text-[11px] font-mono font-bold text-zinc-400 uppercase tracking-wider block">
+              <span className="text-xs font-medium text-slate-500 block">
                 {t('monthlyEmiLabel')}
               </span>
-              <div className="text-3xl sm:text-4xl font-extrabold text-teal-400 font-mono tracking-tight mt-0.5">
+              <div className="font-display text-3xl sm:text-4xl font-semibold text-[#0F2942] tabular-nums tracking-tight mt-1">
                 ₹{calculation.monthlyEmi.toLocaleString('en-IN')}
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-white/10">
-              <div className="bg-[#161616] p-3 rounded-xl border border-white/10">
-                <span className="text-[10px] font-mono text-zinc-500 block uppercase font-semibold">
-                  {t('principalAmountLabel')}
-                </span>
-                <span className="text-sm font-bold text-white font-mono">
+            <div className="grid grid-cols-2 gap-4 pt-4 border-t border-slate-200 text-xs">
+              <div>
+                <span className="text-slate-500 block">{t('principalAmountLabel')}</span>
+                <span className="text-base font-semibold text-[#0F2942] tabular-nums block mt-0.5">
                   {formatIndianCurrency(loanAmount)}
                 </span>
-                <span className="text-[10px] font-mono text-teal-400 font-semibold block mt-0.5">
+                <span className="text-xs tabular-nums text-slate-500">
                   {calculation.principalPct}%
                 </span>
               </div>
 
-              <div className="bg-[#161616] p-3 rounded-xl border border-white/10">
-                <span className="text-[10px] font-mono text-zinc-500 block uppercase font-semibold">
-                  {t('totalInterestLabel')}
-                </span>
-                <span className="text-sm font-bold text-amber-400 font-mono">
+              <div>
+                <span className="text-slate-500 block">{t('totalInterestLabel')}</span>
+                <span className="text-base font-semibold text-[#B45309] tabular-nums block mt-0.5">
                   {formatIndianCurrency(calculation.totalInterest)}
                 </span>
-                <span className="text-[10px] font-mono text-amber-400 font-semibold block mt-0.5">
+                <span className="text-xs tabular-nums text-slate-500">
                   {calculation.interestPct}%
                 </span>
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-[#161616] border border-white/10 flex items-center justify-between">
-              <div>
-                <span className="text-[11px] text-zinc-400 block">{t('totalPayableLabel')}</span>
-                <span className="text-base font-bold text-white font-mono">
-                  {formatIndianCurrency(calculation.totalPayable)}
-                </span>
-              </div>
-              <div className="text-end text-[11px] font-mono text-zinc-400">
-                {tenureYears} {tenureType === 'years' ? t('years') : t('months')}
-              </div>
+            <div className="pt-4 border-t border-slate-200 flex items-center justify-between text-sm">
+              <span className="text-slate-600">{t('totalPayableLabel')}</span>
+              <span className="font-semibold text-[#0F2942] tabular-nums">
+                {formatIndianCurrency(calculation.totalPayable)}
+              </span>
             </div>
 
             <div>
-              <div className="text-xs font-semibold text-zinc-300 mb-1.5">
+              <div className="text-xs font-medium text-slate-600 mb-2">
                 {t('principalVsInterest')}
               </div>
-              <div className="h-3 w-full rounded-full bg-[#1a1a1a] flex overflow-hidden border border-white/10">
-                <div style={{ width: `${calculation.principalPct}%` }} className="bg-teal-400 transition-all duration-300" />
-                <div style={{ width: `${calculation.interestPct}%` }} className="bg-amber-400 transition-all duration-300" />
+              <div className="h-2.5 w-full rounded-sm bg-slate-200 flex overflow-hidden">
+                <div
+                  style={{ width: `${calculation.principalPct}%` }}
+                  className="bg-[#0F2942] transition-all duration-300"
+                />
+                <div
+                  style={{ width: `${calculation.interestPct}%` }}
+                  className="bg-[#D97706] transition-all duration-300"
+                />
               </div>
-              <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400 mt-1.5">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-teal-400" />
-                  <span>{t('principalAmountLabel')}: {calculation.principalPct}%</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-amber-400" />
-                  <span>{t('totalInterestLabel')}: {calculation.interestPct}%</span>
-                </div>
+              <div className="flex items-center justify-between text-xs text-slate-600 mt-2">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-xs bg-[#0F2942]" />
+                  <span>{t('principalAmountLabel')}</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-xs bg-[#D97706]" />
+                  <span>{t('totalInterestLabel')}</span>
+                </span>
               </div>
             </div>
 
             <button
+              type="button"
               onClick={() =>
                 onAskAiLoanQuestion(
                   `${t('loanAmountLabel')}: ₹${(loanAmount / 100000).toFixed(1)}L, ${interestRate}%`
                 )
               }
-              className="w-full flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-white hover:bg-zinc-200 text-black font-bold text-xs transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-md bg-[#0F2942] hover:bg-[#173A5C] text-white font-semibold text-xs transition-colors cursor-pointer"
             >
-              <Sparkles className="w-3.5 h-3.5" />
               <span>{t('ctaAskAi')}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
 
-        {/* Amortization Preview */}
-        <div
-          className="mt-8 p-5 rounded-[16px] bg-[#0f0f0f] border border-white/15"
-          style={{ boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.12)' }}
-        >
-          <div className="flex items-center justify-between mb-3">
-            <h3 className="text-sm font-bold text-white flex items-center gap-1.5">
-              <Calendar className="w-4 h-4 text-teal-400" />
-              <span>{t('amortizationTitle')}</span>
-            </h3>
-          </div>
+        {/* Amortization Schedule Table */}
+        <div className="mt-10 pt-8 border-t border-slate-200">
+          <h3 className="text-base font-semibold text-[#0F2942] mb-4">
+            {t('amortizationTitle')}
+          </h3>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-start text-xs border-collapse font-mono">
+          <div className="overflow-x-auto border-t border-b border-slate-200">
+            <table className="w-full text-start text-sm border-collapse">
               <thead>
-                <tr className="border-b border-white/15 bg-[#161616] text-zinc-400 text-[10px] uppercase">
-                  <th className="py-2.5 px-3">{t('colYear')}</th>
-                  <th className="py-2.5 px-3">{t('colOpening')}</th>
-                  <th className="py-2.5 px-3 text-teal-400">{t('colPrincipal')}</th>
-                  <th className="py-2.5 px-3 text-amber-400">{t('colInterest')}</th>
-                  <th className="py-2.5 px-3">{t('colClosing')}</th>
+                <tr className="border-b border-slate-200 text-slate-500 text-xs font-medium">
+                  <th className="py-3 pe-4 text-start">{t('colYear')}</th>
+                  <th className="py-3 px-4 text-end">{t('colOpening')}</th>
+                  <th className="py-3 px-4 text-end">{t('colPrincipal')}</th>
+                  <th className="py-3 px-4 text-end">{t('colInterest')}</th>
+                  <th className="py-3 ps-4 text-end">{t('colClosing')}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/10 text-zinc-300">
+              <tbody className="divide-y divide-slate-200 tabular-nums text-slate-700">
                 {amortizationPreview.map((row) => (
-                  <tr key={row.year} className="hover:bg-white/[0.04]">
-                    <td className="py-2.5 px-3 font-bold text-white">{row.year}</td>
-                    <td className="py-2.5 px-3">₹{row.openingBalance.toLocaleString('en-IN')}</td>
-                    <td className="py-2.5 px-3 text-teal-400 font-semibold">
+                  <tr key={row.year} className="hover:bg-slate-50/80 transition-colors">
+                    <td className="py-3 px-4 font-semibold text-[#0F2942] text-start">{row.year}</td>
+                    <td className="py-3 px-4 text-end">₹{row.openingBalance.toLocaleString('en-IN')}</td>
+                    <td className="py-3 px-4 text-end text-[#0F766E] font-medium">
                       ₹{row.principalPaid.toLocaleString('en-IN')}
                     </td>
-                    <td className="py-2.5 px-3 text-amber-400 font-semibold">
+                    <td className="py-3 px-4 text-end text-[#B45309] font-medium">
                       ₹{row.interestPaid.toLocaleString('en-IN')}
                     </td>
-                    <td className="py-2.5 px-3 font-semibold text-white">
+                    <td className="py-3 px-4 text-end font-semibold text-[#0F2942]">
                       ₹{row.closingBalance.toLocaleString('en-IN')}
                     </td>
                   </tr>

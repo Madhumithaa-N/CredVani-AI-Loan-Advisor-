@@ -106,7 +106,7 @@ function CredVaniAppShell() {
   };
 
   return (
-    <div className="min-h-screen bg-[#000000] text-white flex flex-col selection:bg-white selection:text-black">
+    <div className="min-h-screen bg-[#F8F9FA] text-[#111827] flex flex-col selection:bg-[#0F2942] selection:text-white">
       <Navbar
         currentLanguage={language}
         onSelectLanguage={setLanguage}

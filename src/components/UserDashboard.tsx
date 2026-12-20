@@ -117,60 +117,60 @@ export const UserDashboard: React.FC = () => {
     setStatusMessage(t('dashLangSaved'));
   };
 
+  const inputCls =
+    'w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm text-[#111827] focus:outline-none focus:border-[#0F2942] focus:ring-2 focus:ring-[#0F2942]/10 transition-colors';
+
   return (
     <section
       id="dashboard-section"
-      className="py-10 sm:py-14 bg-[#000000] border-b border-white/15 scroll-mt-16 text-white"
+      className="py-10 sm:py-14 bg-[#F8F9FA] border-b border-slate-200 scroll-mt-16 text-[#111827]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div
-          className="rounded-[16px] bg-[#0f0f0f] border border-white/15 p-5 sm:p-7"
-          style={{ boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.15)' }}
-        >
+        <div className="rounded-xl bg-white border border-slate-200 p-5 sm:p-7">
           {/* Dashboard Header */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-white/10">
-            <div className="flex items-start gap-3">
-              <div className="w-11 h-11 rounded-xl bg-[#161616] border border-white/15 flex items-center justify-center shrink-0">
-                <User className="w-5 h-5 text-teal-400" />
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+            <div className="flex items-start gap-3.5">
+              <div className="w-10 h-10 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0">
+                <User className="w-5 h-5 text-[#0F2942]" />
               </div>
               <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-xl font-extrabold text-white tracking-tight">
+                <div className="flex flex-wrap items-center gap-3">
+                  <h2 className="font-display text-2xl font-semibold text-[#0F2942] tracking-tight">
                     {t('dashTitle')}
                   </h2>
                   {user.is_verified ? (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-emerald-300">
-                      <ShieldCheck className="w-3 h-3" />
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-[#047857]">
+                      <ShieldCheck className="w-3.5 h-3.5" />
                       <span>{t('dashVerified')}</span>
                     </span>
                   ) : (
                     <button
                       type="button"
                       onClick={() => openAuthModal('otp')}
-                      className="inline-flex items-center gap-1 text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-300 hover:bg-amber-500/25 cursor-pointer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#B45309] hover:text-[#92400E] underline underline-offset-2 cursor-pointer"
                     >
-                      <AlertCircle className="w-3 h-3" />
+                      <AlertCircle className="w-3.5 h-3.5" />
                       <span>{t('dashUnverified')} · {t('dashVerifyNow')}</span>
                     </button>
                   )}
                 </div>
-                <p className="text-xs text-zinc-400 mt-0.5">
+                <p className="text-xs text-slate-600 mt-0.5">
                   {user.full_name} · {user.email} · {user.mobile_number}
                 </p>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
-              <div className="flex items-center gap-1.5 bg-[#161616] border border-white/15 rounded-xl px-3 py-1.5 text-xs">
-                <Globe className="w-3.5 h-3.5 text-teal-400" />
+              <div className="flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs">
+                <Globe className="w-3.5 h-3.5 text-slate-500" />
                 <select
                   value={language}
                   onChange={(e) => handleLanguageChange(e.target.value as Language)}
-                  className="bg-transparent text-white font-semibold focus:outline-none cursor-pointer"
+                  className="bg-transparent text-[#111827] font-medium focus:outline-none cursor-pointer"
                   aria-label={t('authPreferredLangLabel')}
                 >
                   {supportedLanguages.map((l) => (
-                    <option key={l.code} value={l.code} className="bg-[#0f0f0f]">
+                    <option key={l.code} value={l.code}>
                       {l.nativeName} ({l.name})
                     </option>
                   ))}
@@ -180,30 +180,30 @@ export const UserDashboard: React.FC = () => {
               <button
                 type="button"
                 onClick={signOut}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#161616] hover:bg-red-500/20 border border-white/15 hover:border-red-400/40 text-xs font-semibold text-zinc-200 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-red-50 border border-slate-300 hover:border-red-300 text-xs font-medium text-slate-700 hover:text-[#B91C1C] transition-colors cursor-pointer"
               >
-                <LogOut className="w-3.5 h-3.5 text-red-400" />
+                <LogOut className="w-3.5 h-3.5" />
                 <span>{t('navLogout')}</span>
               </button>
             </div>
           </div>
 
           {statusMessage && (
-            <div className="mt-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/35 text-xs text-emerald-200 flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <div className="mt-4 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-medium text-[#047857] flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>{statusMessage}</span>
             </div>
           )}
 
           {/* Navigation Tabs */}
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap gap-6 border-b border-slate-200">
             <button
               type="button"
               onClick={() => setActiveTab('profile')}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
+              className={`pb-3 text-sm font-medium flex items-center gap-1.5 cursor-pointer border-b-2 -mb-px transition-colors ${
                 activeTab === 'profile'
-                  ? 'bg-white text-black'
-                  : 'bg-[#161616] text-zinc-300 border border-white/10 hover:text-white'
+                  ? 'border-[#0F2942] text-[#0F2942] font-semibold'
+                  : 'border-transparent text-slate-500 hover:text-[#111827]'
               }`}
             >
               <User className="w-3.5 h-3.5" />
@@ -212,10 +212,10 @@ export const UserDashboard: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveTab('prefs')}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
+              className={`pb-3 text-sm font-medium flex items-center gap-1.5 cursor-pointer border-b-2 -mb-px transition-colors ${
                 activeTab === 'prefs'
-                  ? 'bg-white text-black'
-                  : 'bg-[#161616] text-zinc-300 border border-white/10 hover:text-white'
+                  ? 'border-[#0F2942] text-[#0F2942] font-semibold'
+                  : 'border-transparent text-slate-500 hover:text-[#111827]'
               }`}
             >
               <Bookmark className="w-3.5 h-3.5" />
@@ -224,10 +224,10 @@ export const UserDashboard: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveTab('chats')}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
+              className={`pb-3 text-sm font-medium flex items-center gap-1.5 cursor-pointer border-b-2 -mb-px transition-colors ${
                 activeTab === 'chats'
-                  ? 'bg-white text-black'
-                  : 'bg-[#161616] text-zinc-300 border border-white/10 hover:text-white'
+                  ? 'border-[#0F2942] text-[#0F2942] font-semibold'
+                  : 'border-transparent text-slate-500 hover:text-[#111827]'
               }`}
             >
               <MessageSquare className="w-3.5 h-3.5" />
@@ -237,21 +237,21 @@ export const UserDashboard: React.FC = () => {
 
           {/* TAB 1: PROFILE */}
           {activeTab === 'profile' && (
-            <form onSubmit={handleSaveProfile} className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <form onSubmit={handleSaveProfile} className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-zinc-400 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
                   {t('authFullNameLabel')}
                 </label>
                 <input
                   type="text"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-[#060606] border border-white/15 text-sm text-white focus:outline-none focus:border-teal-400"
+                  className={inputCls}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-400 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
                   {t('dashAgeLabel')}
                 </label>
                 <input
@@ -260,24 +260,24 @@ export const UserDashboard: React.FC = () => {
                   max={90}
                   value={age}
                   onChange={(e) => setAge(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-[#060606] border border-white/15 text-sm text-white focus:outline-none focus:border-teal-400"
+                  className={`${inputCls} tabular-nums`}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-400 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
                   {t('dashOccupationLabel')}
                 </label>
                 <input
                   type="text"
                   value={occupation}
                   onChange={(e) => setOccupation(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-[#060606] border border-white/15 text-sm text-white focus:outline-none focus:border-teal-400"
+                  className={inputCls}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-400 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
                   {t('monthlyIncome')} (₹)
                 </label>
                 <input
@@ -285,18 +285,18 @@ export const UserDashboard: React.FC = () => {
                   min={0}
                   value={monthlyIncome}
                   onChange={(e) => setMonthlyIncome(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-[#060606] border border-white/15 text-sm font-mono text-white focus:outline-none focus:border-teal-400"
+                  className={`${inputCls} tabular-nums`}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-400 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
                   {t('selectEmploymentLabel')}
                 </label>
                 <select
                   value={employmentType}
                   onChange={(e) => setEmploymentType(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-[#060606] border border-white/15 text-sm text-white focus:outline-none focus:border-teal-400"
+                  className={inputCls}
                 >
                   <option value="salaried">{t('salaried')}</option>
                   <option value="self_employed">{t('selfEmployed')}</option>
@@ -312,25 +312,25 @@ export const UserDashboard: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-400 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
                   {t('dashLocationLabel')}
                 </label>
                 <input
                   type="text"
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-[#060606] border border-white/15 text-sm text-white focus:outline-none focus:border-teal-400"
+                  className={inputCls}
                 />
               </div>
 
               <div className="sm:col-span-2 lg:col-span-2">
-                <label className="block text-xs font-semibold text-zinc-400 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
                   {t('dashUserCategoryLabel')}
                 </label>
                 <select
                   value={userCategory}
                   onChange={(e) => setUserCategory(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-[#060606] border border-white/15 text-sm text-white focus:outline-none focus:border-teal-400"
+                  className={inputCls}
                 >
                   <option value="general">{t('dashCatGeneral')}</option>
                   <option value="women">{t('dashCatWomen')}</option>
@@ -345,7 +345,7 @@ export const UserDashboard: React.FC = () => {
                 <button
                   type="submit"
                   disabled={savingProfile}
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white hover:bg-zinc-200 text-black font-bold text-xs sm:text-sm cursor-pointer disabled:opacity-50"
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-[#0F2942] hover:bg-[#173A5C] text-white font-semibold text-sm cursor-pointer disabled:opacity-50 transition-colors"
                 >
                   <Save className="w-4 h-4" />
                   <span>{t('dashSaveProfileBtn')}</span>
@@ -356,12 +356,15 @@ export const UserDashboard: React.FC = () => {
 
           {/* TAB 2: LOAN PREFERENCES */}
           {activeTab === 'prefs' && (
-            <div className="mt-5 space-y-5">
-              <form onSubmit={handleSavePreference} className="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-[#161616] p-4 rounded-xl border border-white/10">
+            <div className="mt-6 space-y-5">
+              <form
+                onSubmit={handleSavePreference}
+                className="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-[#F8F9FA] p-4 rounded-xl border border-slate-200"
+              >
                 <select
                   value={prefCategory}
                   onChange={(e) => setPrefCategory(e.target.value)}
-                  className="px-3 py-2 rounded-lg bg-[#060606] border border-white/15 text-xs text-white"
+                  className="px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs text-[#111827] focus:outline-none focus:border-[#0F2942]"
                 >
                   <option value="home">{t('loanHomeTitle')}</option>
                   <option value="personal">{t('loanPersonalTitle')}</option>
@@ -382,7 +385,7 @@ export const UserDashboard: React.FC = () => {
                   value={prefAmount}
                   onChange={(e) => setPrefAmount(e.target.value)}
                   placeholder={t('loanAmountLabel')}
-                  className="px-3 py-2 rounded-lg bg-[#060606] border border-white/15 text-xs font-mono text-white"
+                  className="px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs tabular-nums text-[#111827] focus:outline-none focus:border-[#0F2942]"
                 />
 
                 <input
@@ -392,29 +395,34 @@ export const UserDashboard: React.FC = () => {
                   value={prefTenure}
                   onChange={(e) => setPrefTenure(e.target.value)}
                   placeholder={`${t('desiredTenure')} (${t('years')})`}
-                  className="px-3 py-2 rounded-lg bg-[#060606] border border-white/15 text-xs font-mono text-white"
+                  className="px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs tabular-nums text-[#111827] focus:outline-none focus:border-[#0F2942]"
                 />
 
                 <button
                   type="submit"
                   disabled={savingPref}
-                  className="px-3 py-2 rounded-lg bg-white hover:bg-zinc-200 text-black font-bold text-xs cursor-pointer"
+                  className="px-3 py-2 rounded-lg bg-[#0F2942] hover:bg-[#173A5C] text-white font-semibold text-xs cursor-pointer transition-colors disabled:opacity-50"
                 >
                   {t('dashSavePrefBtn')}
                 </button>
               </form>
 
               {preferences.length === 0 ? (
-                <p className="text-xs text-zinc-400">{t('dashNoPrefs')}</p>
+                <p className="text-sm text-slate-500">{t('dashNoPrefs')}</p>
               ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                   {preferences.map((pref) => (
-                    <div key={pref.preference_id} className="p-3.5 rounded-xl bg-[#161616] border border-white/10 text-xs space-y-1">
-                      <div className="font-bold text-teal-400 uppercase font-mono">{pref.loan_category}</div>
-                      <div className="text-base font-bold text-white font-mono">
+                    <div
+                      key={pref.preference_id}
+                      className="p-4 rounded-xl bg-white border border-slate-200 space-y-1"
+                    >
+                      <div className="text-xs font-medium text-[#0F766E] capitalize">
+                        {pref.loan_category.replace(/_/g, ' ')}
+                      </div>
+                      <div className="text-lg font-semibold text-[#0F2942] tabular-nums">
                         ₹{pref.requested_amount.toLocaleString('en-IN')}
                       </div>
-                      <div className="text-zinc-400">
+                      <div className="text-xs text-slate-500">
                         {pref.preferred_tenure} {t('years')}
                       </div>
                     </div>
@@ -426,20 +434,36 @@ export const UserDashboard: React.FC = () => {
 
           {/* TAB 3: SAVED AI CHATS */}
           {activeTab === 'chats' && (
-            <div className="mt-5 space-y-3">
+            <div className="mt-6 space-y-3">
               {conversations.length === 0 ? (
-                <p className="text-xs text-zinc-400">{t('dashNoChats')}</p>
+                <p className="text-sm text-slate-500">{t('dashNoChats')}</p>
               ) : (
                 conversations.map((conv) => (
-                  <div key={conv.conversation_id} className="p-4 rounded-xl bg-[#161616] border border-white/10 space-y-2">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400">
-                      <span className="text-teal-400 font-bold uppercase">{conv.language}</span>
-                      <span>{new Date(conv.created_at).toLocaleString()}</span>
+                  <div
+                    key={conv.conversation_id}
+                    className="p-4 rounded-xl bg-[#F8F9FA] border border-slate-200 space-y-2.5"
+                  >
+                    <div className="flex items-center justify-between text-xs text-slate-500">
+                      <span className="text-[#0F766E] font-semibold uppercase">
+                        {conv.language}
+                      </span>
+                      <span className="tabular-nums">
+                        {new Date(conv.created_at).toLocaleString()}
+                      </span>
                     </div>
-                    <div className="space-y-1.5 text-xs">
+                    <div className="space-y-1.5 text-sm">
                       {conv.messages.slice(-4).map((m) => (
-                        <div key={m.message_id} className={m.sender === 'user' ? 'text-white font-semibold' : 'text-zinc-300'}>
-                          <span className="text-zinc-500 mr-1.5 uppercase font-mono">[{m.sender}]</span>
+                        <div
+                          key={m.message_id}
+                          className={
+                            m.sender === 'user'
+                              ? 'text-[#0F2942] font-medium'
+                              : 'text-slate-700'
+                          }
+                        >
+                          <span className="text-slate-400 mr-1.5 text-xs capitalize">
+                            {m.sender}:
+                          </span>
                           <span>{m.message}</span>
                         </div>
                       ))}

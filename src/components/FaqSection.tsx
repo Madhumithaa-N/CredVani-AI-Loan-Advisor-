@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { HelpCircle, ChevronDown, ExternalLink, ShieldCheck } from 'lucide-react';
+import { ChevronDown, ExternalLink, ShieldCheck } from 'lucide-react';
 
 export const FaqSection: React.FC = () => {
   const { t } = useTranslation();
@@ -21,40 +21,45 @@ export const FaqSection: React.FC = () => {
   ];
 
   return (
-    <section id="faq-section" className="py-12 sm:py-16 bg-[#000000] border-b border-white/15 scroll-mt-16 text-white">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-8">
-          <div className="flex items-center gap-1.5 text-xs font-mono font-bold tracking-wider text-teal-400 uppercase mb-1.5">
-            <HelpCircle className="w-3.5 h-3.5" />
-            <span>{t('heroBadge')}</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+    <section
+      id="faq-section"
+      className="py-16 sm:py-20 bg-white border-b border-slate-200 scroll-mt-16 text-[#111827]"
+    >
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="mb-10">
+          <p className="text-xs font-medium text-[#0F766E] mb-2">
+            {t('heroBadge')}
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#0F2942] tracking-tight">
             {t('faqTitle')}
           </h2>
-          <p className="mt-1.5 text-xs sm:text-sm text-zinc-400">
+          <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
             {t('faqSubtitle')}
           </p>
         </div>
 
-        <div className="space-y-3">
+        <div className="border-t border-b border-slate-200 divide-y divide-slate-200">
           {faqs.map((item, idx) => {
             const isOpen = openIdx === idx;
             return (
-              <div
-                key={idx}
-                className="rounded-xl bg-[#0f0f0f] border border-white/15 overflow-hidden"
-                style={{ boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.1)' }}
-              >
+              <div key={idx}>
                 <button
                   type="button"
                   onClick={() => setOpenIdx(isOpen ? null : idx)}
-                  className="w-full px-5 py-4 text-start flex items-center justify-between gap-3 cursor-pointer hover:bg-white/[0.03]"
+                  aria-expanded={isOpen}
+                  className="w-full py-5 text-start flex items-center justify-between gap-4 cursor-pointer hover:text-[#0F766E] transition-colors"
                 >
-                  <span className="text-sm font-bold text-white">{item.q}</span>
-                  <ChevronDown className={`w-4 h-4 text-teal-400 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                  <span className="text-base font-semibold text-[#0F2942] leading-snug">
+                    {item.q}
+                  </span>
+                  <ChevronDown
+                    className={`w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200 ${
+                      isOpen ? 'rotate-180 text-[#0F2942]' : ''
+                    }`}
+                  />
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-4 pt-1 text-xs sm:text-sm text-zinc-300 leading-relaxed border-t border-white/10">
+                  <div className="pb-5 pr-8 text-sm text-slate-600 leading-relaxed">
                     {item.a}
                   </div>
                 )}
@@ -64,9 +69,9 @@ export const FaqSection: React.FC = () => {
         </div>
 
         {/* Official Verified Scheme Links */}
-        <div className="mt-6 flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex items-center gap-1 text-xs font-mono text-zinc-400">
-            <ShieldCheck className="w-3.5 h-3.5 text-teal-400" />
+        <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-sm">
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+            <ShieldCheck className="w-4 h-4 text-[#047857]" />
             <span>{t('officialSourceLabel')}:</span>
           </span>
           {officialSchemes.map((s) => (
@@ -75,7 +80,7 @@ export const FaqSection: React.FC = () => {
               href={s.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-[#0f0f0f] hover:bg-white/10 border border-white/15 text-xs text-teal-300 transition-colors"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#0F2942] hover:text-[#0F766E] underline decoration-slate-300 underline-offset-4 hover:decoration-[#0F766E] transition-colors"
             >
               <span>{s.name}</span>
               <ExternalLink className="w-3 h-3" />

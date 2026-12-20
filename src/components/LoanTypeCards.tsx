@@ -3,21 +3,19 @@ import { useTranslation } from 'react-i18next';
 import { Language, LoanCategory } from '../types';
 import { LOAN_PRODUCTS } from '../data/loanData';
 import {
-  Home,
-  UserCheck,
-  Car,
-  GraduationCap,
-  Briefcase,
-  Sprout,
-  Coins,
-  Building2,
-  CreditCard,
-  HeartHandshake,
   Accessibility,
   ArrowRight,
-  Calculator,
-  Sparkles,
+  Briefcase,
+  Building2,
+  Car,
+  Coins,
+  CreditCard,
   ExternalLink,
+  GraduationCap,
+  HeartHandshake,
+  Home,
+  Sprout,
+  UserCheck,
 } from 'lucide-react';
 
 interface LoanTypeCardsProps {
@@ -27,21 +25,18 @@ interface LoanTypeCardsProps {
   onAskAiAboutLoan: (loanTitle: string) => void;
 }
 
-const ACCENT_PALETTE: Record<
-  LoanCategory,
-  { colorHex: string; accentText: string }
-> = {
-  home: { colorHex: '#2563EB', accentText: '#60A5FA' },
-  vehicle: { colorHex: '#0D9488', accentText: '#2DD4BF' },
-  education: { colorHex: '#7C3AED', accentText: '#A78BFA' },
-  business: { colorHex: '#4F46E5', accentText: '#818CF8' },
-  personal: { colorHex: '#D97706', accentText: '#FBBF24' },
-  agriculture: { colorHex: '#16A34A', accentText: '#4ADE80' },
-  gold: { colorHex: '#CA8A04', accentText: '#FACC15' },
-  lap: { colorHex: '#0284C7', accentText: '#38BDF8' },
-  credit_line: { colorHex: '#0891B2', accentText: '#22D3EE' },
-  women: { colorHex: '#DB2777', accentText: '#F472B6' },
-  disability: { colorHex: '#10B981', accentText: '#34D399' },
+const LOAN_ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
+  Home,
+  UserCheck,
+  GraduationCap,
+  Car,
+  Briefcase,
+  Coins,
+  Building2,
+  CreditCard,
+  HeartHandshake,
+  Accessibility,
+  Sprout,
 };
 
 export const LoanTypeCards: React.FC<LoanTypeCardsProps> = ({
@@ -54,36 +49,6 @@ export const LoanTypeCards: React.FC<LoanTypeCardsProps> = ({
     'all' | 'property' | 'retail' | 'inclusion'
   >('all');
 
-  const getIcon = (iconName: string, colorHex: string) => {
-    const style = { color: colorHex };
-    switch (iconName) {
-      case 'Home':
-        return <Home className="w-5 h-5" style={style} />;
-      case 'UserCheck':
-        return <UserCheck className="w-5 h-5" style={style} />;
-      case 'Car':
-        return <Car className="w-5 h-5" style={style} />;
-      case 'GraduationCap':
-        return <GraduationCap className="w-5 h-5" style={style} />;
-      case 'Briefcase':
-        return <Briefcase className="w-5 h-5" style={style} />;
-      case 'Sprout':
-        return <Sprout className="w-5 h-5" style={style} />;
-      case 'Coins':
-        return <Coins className="w-5 h-5" style={style} />;
-      case 'Building2':
-        return <Building2 className="w-5 h-5" style={style} />;
-      case 'CreditCard':
-        return <CreditCard className="w-5 h-5" style={style} />;
-      case 'HeartHandshake':
-        return <HeartHandshake className="w-5 h-5" style={style} />;
-      case 'Accessibility':
-        return <Accessibility className="w-5 h-5" style={style} />;
-      default:
-        return <Sparkles className="w-5 h-5" style={style} />;
-    }
-  };
-
   const filteredLoans = LOAN_PRODUCTS.filter((product) => {
     if (activeFilter === 'all') return true;
     if (activeFilter === 'property')
@@ -95,151 +60,144 @@ export const LoanTypeCards: React.FC<LoanTypeCardsProps> = ({
     return true;
   });
 
+  const filterTabs = [
+    { id: 'all' as const, label: `${t('loansFilterAll')} (${LOAN_PRODUCTS.length})` },
+    { id: 'property' as const, label: t('loansFilterProperty') },
+    { id: 'retail' as const, label: t('loansFilterRetail') },
+    { id: 'inclusion' as const, label: t('loansFilterInclusion') },
+  ];
+
   return (
     <section
       id="loans-section"
-      className="py-12 sm:py-16 bg-[#000000] border-b border-white/15 scroll-mt-16 text-white"
+      className="py-16 sm:py-20 bg-white border-b border-slate-200 scroll-mt-16 text-[#111827]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
-          <div>
-            <div className="flex items-center gap-1.5 text-xs font-mono font-bold tracking-wider text-teal-400 uppercase mb-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-teal-400" />
-              <span>{t('ctaExploreLoans')}</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              {t('loansTitle')}
-            </h2>
-            <p className="mt-1.5 text-zinc-400 text-xs sm:text-sm max-w-2xl">
-              {t('loansSubtitle')}
-            </p>
-          </div>
-
-          {/* Interactive Filter Tabs */}
-          <div className="flex items-center gap-1 p-1 bg-[#0f0f0f] border border-white/15 rounded-xl self-start md:self-auto overflow-x-auto max-w-full">
-            <button
-              onClick={() => setActiveFilter('all')}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer shrink-0 ${
-                activeFilter === 'all'
-                  ? 'bg-white text-black font-bold'
-                  : 'text-zinc-400 hover:text-white'
-              }`}
-            >
-              {t('loansFilterAll')} ({LOAN_PRODUCTS.length})
-            </button>
-            <button
-              onClick={() => setActiveFilter('property')}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer shrink-0 ${
-                activeFilter === 'property'
-                  ? 'bg-white text-black font-bold'
-                  : 'text-zinc-400 hover:text-white'
-              }`}
-            >
-              {t('loansFilterProperty')}
-            </button>
-            <button
-              onClick={() => setActiveFilter('retail')}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer shrink-0 ${
-                activeFilter === 'retail'
-                  ? 'bg-white text-black font-bold'
-                  : 'text-zinc-400 hover:text-white'
-              }`}
-            >
-              {t('loansFilterRetail')}
-            </button>
-            <button
-              onClick={() => setActiveFilter('inclusion')}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer shrink-0 ${
-                activeFilter === 'inclusion'
-                  ? 'bg-white text-black font-bold'
-                  : 'text-zinc-400 hover:text-white'
-              }`}
-            >
-              {t('loansFilterInclusion')}
-            </button>
-          </div>
+        {/* Section Heading */}
+        <div className="max-w-2xl mb-8">
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#0F2942] tracking-tight [text-wrap:balance]">
+            {t('loansTitle')}
+          </h2>
+          <p className="mt-2 text-slate-600 text-sm sm:text-base leading-relaxed">
+            {t('loansSubtitle')}
+          </p>
         </div>
 
-        {/* Loan Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        {/* Clean Full-Width Underline Filter Tabs (never clips or scrolls) */}
+        <div
+          className="flex flex-wrap items-center gap-x-7 gap-y-2 border-b border-slate-200 mb-10"
+          role="tablist"
+          aria-label={t('loansTitle')}
+        >
+          {filterTabs.map((tab) => {
+            const isActive = activeFilter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveFilter(tab.id)}
+                className={`pb-3 text-sm font-medium border-b-2 -mb-px transition-colors cursor-pointer whitespace-nowrap ${
+                  isActive
+                    ? 'border-[#0F2942] text-[#0F2942] font-semibold'
+                    : 'border-transparent text-slate-500 hover:text-[#111827] hover:border-slate-300'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Open Hairline Editorial Directory Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
           {filteredLoans.map((loan) => {
             const localizedTitle = t(loan.titleKey);
             const localizedDesc = t(loan.descKey);
-            const palette = ACCENT_PALETTE[loan.id] || {
-              colorHex: '#0D9488',
-              accentText: '#2DD4BF',
-            };
+            const Icon = LOAN_ICON_MAP[loan.iconName] || Home;
 
             return (
-              <div
+              <article
                 key={loan.id}
-                className="group relative flex flex-col justify-between rounded-[16px] bg-[#0f0f0f] border border-white/15 hover:border-white/30 p-5 transition-all duration-200 overflow-hidden"
-                style={{ boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.15)' }}
+                className="group flex flex-col justify-between border-t-2 border-slate-200 hover:border-[#0F2942] pt-5 pb-1 transition-colors"
               >
-                <div
-                  className="absolute top-0 inset-x-0 h-[2px] opacity-85"
-                  style={{ backgroundColor: palette.colorHex }}
-                />
-
                 <div>
-                  <div className="flex items-start justify-between gap-2 mb-3">
-                    <div
-                      className="w-10 h-10 rounded-xl flex items-center justify-center transition-transform group-hover:scale-105 border border-white/10"
-                      style={{ backgroundColor: `${palette.colorHex}22` }}
-                    >
-                      {getIcon(loan.iconName, palette.accentText)}
+                  <div className="flex items-start justify-between gap-4 mb-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span
+                        className="w-9 h-9 rounded-lg bg-slate-100 text-[#0F2942] flex items-center justify-center shrink-0"
+                        aria-hidden="true"
+                      >
+                        <Icon className="w-[18px] h-[18px]" />
+                      </span>
+                      <h3 className="text-[17px] font-semibold text-[#0F2942] leading-snug tracking-tight">
+                        {localizedTitle}
+                      </h3>
                     </div>
 
-                    <div className="text-end">
-                      <div className="text-[10px] font-mono font-semibold text-zinc-500 uppercase tracking-wider">
-                        {t('startingFrom')}
+                    <div className="text-end shrink-0">
+                      <div className="text-xl font-bold tabular-nums text-[#0F766E] leading-none">
+                        {loan.interestRateMin}%
                       </div>
-                      <div
-                        className="text-lg font-bold font-mono tracking-tight"
-                        style={{ color: palette.accentText }}
-                      >
-                        {loan.interestRateMin}%{' '}
-                        <span className="text-[11px] font-normal text-zinc-400">
-                          {t('pAnn')}
-                        </span>
+                      <div className="text-[11px] text-slate-500 mt-1">
+                        {t('pAnn')}
                       </div>
                     </div>
                   </div>
 
-                  <h3 className="text-base font-bold text-white tracking-tight">
-                    {localizedTitle}
-                  </h3>
-
-                  <p className="mt-2 text-xs text-zinc-400 leading-relaxed min-h-[40px]">
+                  <p className="text-sm text-slate-600 leading-relaxed">
                     {localizedDesc}
                   </p>
 
-                  <div className="mt-3 pt-2.5 border-t border-white/10 grid grid-cols-2 gap-2 text-xs">
+                  {/* Inline Loan Terms */}
+                  <dl className="mt-4 flex items-center gap-8 text-sm">
                     <div>
-                      <span className="text-zinc-500 block text-[10px] font-mono uppercase font-semibold">
+                      <dt className="text-xs text-slate-500">
                         {t('maxAmountLabel')}
-                      </span>
-                      <span className="font-bold font-mono text-white">
+                      </dt>
+                      <dd className="font-semibold tabular-nums text-[#111827] mt-0.5">
                         {loan.maxAmount}
-                      </span>
+                      </dd>
                     </div>
                     <div>
-                      <span className="text-zinc-500 block text-[10px] font-mono uppercase font-semibold">
+                      <dt className="text-xs text-slate-500">
                         {t('maxTenureLabel')}
-                      </span>
-                      <span className="font-bold font-mono text-white">
+                      </dt>
+                      <dd className="font-semibold tabular-nums text-[#111827] mt-0.5">
                         {loan.maxTenure}
-                      </span>
+                      </dd>
                     </div>
+                  </dl>
+                </div>
+
+                {/* Clear Action Hierarchy */}
+                <div className="mt-5 pt-4 border-t border-slate-100 space-y-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={() => onSelectEmiLoan(loan.id, loan.interestRateMin)}
+                      className="text-sm font-medium text-slate-700 hover:text-[#0F2942] underline decoration-slate-300 underline-offset-4 hover:decoration-[#0F2942] transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      {t('calcEmiBtn')}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => onSelectEligibilityLoan(loan.id)}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F2942] hover:text-[#0F766E] transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <span>{t('checkEligibilityBtn')}</span>
+                      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                    </button>
                   </div>
 
-                  <div className="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px]">
+                  <div className="flex items-center justify-between text-xs text-slate-500">
                     <a
                       href={loan.officialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-zinc-400 hover:text-teal-400 transition-colors"
+                      className="inline-flex items-center gap-1 hover:text-[#0F2942] transition-colors"
                     >
                       <span>{t('officialSourceLabel')}</span>
                       <ExternalLink className="w-3 h-3" />
@@ -248,37 +206,13 @@ export const LoanTypeCards: React.FC<LoanTypeCardsProps> = ({
                     <button
                       type="button"
                       onClick={() => onAskAiAboutLoan(localizedTitle)}
-                      className="text-teal-400 hover:text-teal-300 font-semibold cursor-pointer"
+                      className="hover:text-[#0F766E] font-medium transition-colors cursor-pointer"
                     >
                       {t('ctaAskAi')}
                     </button>
                   </div>
                 </div>
-
-                {/* Bottom Actions */}
-                <div className="mt-4 pt-3 border-t border-white/10 flex items-center gap-2">
-                  <button
-                    onClick={() => onSelectEmiLoan(loan.id, loan.interestRateMin)}
-                    className="flex-1 inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg bg-[#161616] hover:bg-white/10 text-zinc-200 text-xs font-semibold border border-white/15 transition-colors cursor-pointer"
-                  >
-                    <Calculator className="w-3 h-3 text-zinc-400" />
-                    <span>{t('calcEmiBtn')}</span>
-                  </button>
-
-                  <button
-                    onClick={() => onSelectEligibilityLoan(loan.id)}
-                    className="flex-1 inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-semibold border transition-colors cursor-pointer"
-                    style={{
-                      color: palette.accentText,
-                      borderColor: `${palette.colorHex}55`,
-                      backgroundColor: `${palette.colorHex}1F`,
-                    }}
-                  >
-                    <span>{t('checkEligibilityBtn')}</span>
-                    <ArrowRight className="w-3 h-3" />
-                  </button>
-                </div>
-              </div>
+              </article>
             );
           })}
         </div>

@@ -1,15 +1,31 @@
 @import "tailwindcss";
 
+:root {
+  --bg-canvas: #F8F9FA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --ink-primary: #111827;
+  --ink-secondary: #374151;
+  --ink-muted: #64748B;
+  --border-hairline: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --accent-navy: #0F2942;
+  --accent-navy-hover: #173A5C;
+  --accent-forest: #0F766E;
+}
+
 html {
   scroll-behavior: smooth;
-  background-color: #000000;
-  color: #ffffff;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
 }
 
 body {
-  background-color: #000000;
-  color: #ffffff;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
   font-family: 'Plus Jakarta Sans', 'Noto Sans Kannada', 'Noto Sans Devanagari', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Malayalam', 'Noto Sans Bengali', 'Noto Sans Gujarati', 'Noto Sans Gurmukhi', 'Noto Sans Oriya', 'Noto Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 html[dir="rtl"] body {
@@ -17,30 +33,81 @@ html[dir="rtl"] body {
   line-height: 1.75;
 }
 
-.font-mono {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+.font-display {
+  font-family: 'Source Serif 4', 'Noto Sans Kannada', 'Noto Sans Devanagari', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Malayalam', 'Noto Sans Bengali', 'Noto Sans Gujarati', 'Noto Sans Gurmukhi', 'Noto Sans Oriya', 'Noto Sans Arabic', Georgia, serif;
 }
 
-/* Custom subtle scrollbar for obsidian dark theme */
+.font-mono {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Subtle light-mode scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #000000;
+  background: #F1F5F9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.18);
+  background: #CBD5E1;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.35);
+  background: #94A3B8;
 }
 
-/* Custom range slider styling for dark obsidian theme */
+/* Crisp banking range slider */
 input[type="range"] {
-  accent-color: #14b8a6;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: #E2E8F0;
+  border-radius: 9999px;
+  outline: none;
+  accent-color: #0F2942;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #0F2942;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(15, 41, 66, 0.35);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #0F2942;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(15, 41, 66, 0.35);
+  cursor: pointer;
+}
+
+input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(15, 41, 66, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,8 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Language } from '../types';
-import { CardCarousel3D } from './CardCarousel3D';
-import { Bot, ArrowRight, ShieldCheck, Scale, Lock } from 'lucide-react';
+import { ArrowRight, Landmark } from 'lucide-react';
 
 interface HeroProps {
   currentLanguage?: Language;
@@ -10,108 +9,119 @@ interface HeroProps {
   onExploreLoansClick: () => void;
 }
 
+const HERO_IMAGE_PATH = '/src/assets/images/credvani_hero_editorial_1797760728243.jpg';
+
 export const Hero: React.FC<HeroProps> = ({
   onAskAiClick,
   onExploreLoansClick,
 }) => {
   const { t } = useTranslation();
+  const [imgFailed, setImgFailed] = useState(false);
 
   return (
-    <section className="relative overflow-hidden bg-[#000000] pt-8 pb-12 sm:pt-12 sm:pb-16 border-b border-white/15 text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
-          {/* Left Column: High-Contrast Obsidian Editorial Copy & CTAs */}
-          <div className="lg:col-span-6 space-y-6">
-            <div className="flex items-center gap-2 text-xs font-mono font-semibold tracking-wider text-teal-400 uppercase">
-              <ShieldCheck className="w-4 h-4 text-teal-400" />
-              <span>{t('heroBadge')}</span>
+    <section className="bg-white border-b border-slate-200 text-[#111827]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-14 sm:pb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+          {/* Left Column: Calm Editorial Proposition & Actions */}
+          <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
+            <div className="text-xs font-medium text-[#0F766E]">
+              {t('heroBadge')}
+              <span aria-hidden="true" className="mx-2 text-slate-300">·</span>
+              <span className="text-slate-500">{t('zeroCibilNote')}</span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-extrabold tracking-tight text-white leading-[1.22]">
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-[46px] font-semibold tracking-tight text-[#0F2942] leading-[1.15] [text-wrap:balance]">
               <span>{t('heroHeadlinePart1')} </span>
-              <span className="text-teal-400">{t('heroHeadlinePart2')}</span>{' '}
-              <span className="relative inline-block">
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-200 to-teal-300 font-black">
-                  {t('heroHeadlinePart3')}
-                </span>
-                <span className="absolute -bottom-1 inset-x-0 w-full h-[2px] bg-gradient-to-r from-teal-400 via-blue-400 to-white/60 rounded-full" />
-              </span>
+              <span className="text-[#0F766E]">{t('heroHeadlinePart2')}</span>{' '}
+              <span>{t('heroHeadlinePart3')}</span>
             </h1>
 
-            <p className="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-xl font-normal">
+            <p className="text-[15px] sm:text-base text-slate-600 leading-relaxed max-w-[60ch]">
               {t('heroSubtext')}
             </p>
 
-            {/* Primary & Secondary CTAs */}
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
+                type="button"
                 onClick={onAskAiClick}
-                className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl bg-white hover:bg-zinc-200 active:scale-95 text-black font-bold text-sm sm:text-base transition-all cursor-pointer group"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#0F2942] hover:bg-[#173A5C] text-white font-semibold text-sm transition-colors cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2942] focus-visible:ring-offset-2"
               >
-                <Bot className="w-4 h-4 sm:w-5 sm:h-5 text-black" />
                 <span>{t('ctaAskAi')}</span>
-                <ArrowRight className="w-4 h-4 text-black group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
               </button>
 
               <button
+                type="button"
                 onClick={onExploreLoansClick}
-                className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl bg-[#0f0f0f] hover:bg-white/10 text-white font-semibold text-sm sm:text-base border border-white/15 hover:border-white/30 transition-all cursor-pointer"
-                style={{ boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.15)' }}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-white hover:bg-slate-50 text-[#0F2942] font-semibold text-sm border border-slate-300 hover:border-slate-400 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2942] focus-visible:ring-offset-2"
               >
-                <Scale className="w-4 h-4 text-teal-400" />
                 <span>{t('ctaExploreLoans')}</span>
               </button>
-
-              <div className="flex items-center gap-1.5 text-xs text-zinc-400 sm:ms-1 font-mono">
-                <Lock className="w-3.5 h-3.5 text-emerald-400" />
-                <span>{t('zeroCibilNote')}</span>
-              </div>
-            </div>
-
-            {/* 4 Trust Metrics Strip */}
-            <div className="pt-6 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-5">
-              <div>
-                <div className="text-lg sm:text-xl font-bold font-mono text-white tracking-tight flex items-baseline gap-1.5">
-                  <span>{t('heroStat1Value')}</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" />
-                </div>
-                <div className="text-[11px] text-zinc-400 mt-0.5 font-medium">
-                  {t('heroStat1Label')}
-                </div>
-              </div>
-
-              <div>
-                <div className="text-lg sm:text-xl font-bold font-mono text-teal-400 tracking-tight">
-                  {t('heroStat2Value')}
-                </div>
-                <div className="text-[11px] text-zinc-400 mt-0.5 font-medium">
-                  {t('heroStat2Label')}
-                </div>
-              </div>
-
-              <div>
-                <div className="text-lg sm:text-xl font-bold font-mono text-amber-400 tracking-tight">
-                  {t('heroStat3Value')}
-                </div>
-                <div className="text-[11px] text-zinc-400 mt-0.5 font-medium">
-                  {t('heroStat3Label')}
-                </div>
-              </div>
-
-              <div>
-                <div className="text-lg sm:text-xl font-bold font-mono text-emerald-400 tracking-tight">
-                  {t('heroStat4Value')}
-                </div>
-                <div className="text-[11px] text-zinc-400 mt-0.5 font-medium">
-                  {t('heroStat4Label')}
-                </div>
-              </div>
             </div>
           </div>
 
-          {/* Right Column: Interactive 60fps Volumetric 3D Card Cylinder Carousel (Keep LTR for 3D geometry) */}
-          <div className="lg:col-span-6 relative" dir="ltr">
-            <CardCarousel3D />
+          {/* Right Column: Authentic Documentary Editorial Photography */}
+          <div className="lg:col-span-6 flex">
+            <div className="relative w-full aspect-[4/3] lg:aspect-auto lg:h-full min-h-[280px] lg:min-h-[380px] rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
+              {!imgFailed ? (
+                <img
+                  src={HERO_IMAGE_PATH}
+                  alt="Indian homebuyers reviewing loan options with a financial advisor at a sunlit table"
+                  referrerPolicy="no-referrer"
+                  onError={() => setImgFailed(true)}
+                  className="w-full h-full object-cover object-center"
+                />
+              ) : (
+                <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-slate-100 to-slate-200 text-slate-600">
+                  <Landmark className="w-10 h-10 text-[#0F2942] mb-3" />
+                  <p className="font-display text-lg font-semibold text-[#0F2942]">
+                    {t('brandName')}
+                  </p>
+                  <p className="text-xs text-slate-500 mt-1 max-w-xs">
+                    {t('heroBadge')}
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Full-Width 4-Column Unboxed Key Figures Row */}
+        <div className="mt-12 pt-8 border-t border-slate-200 grid grid-cols-2 lg:grid-cols-4 gap-y-6 lg:gap-y-0 lg:divide-x divide-slate-200">
+          <div className="lg:pe-8">
+            <div className="font-display text-3xl sm:text-4xl font-semibold tabular-nums text-[#0F2942] tracking-tight">
+              {t('heroStat1Value')}
+            </div>
+            <div className="text-xs sm:text-[13px] text-slate-500 mt-1.5">
+              {t('heroStat1Label')}
+            </div>
+          </div>
+
+          <div className="lg:px-8">
+            <div className="font-display text-3xl sm:text-4xl font-semibold tabular-nums text-[#0F766E] tracking-tight">
+              {t('heroStat2Value')}
+            </div>
+            <div className="text-xs sm:text-[13px] text-slate-500 mt-1.5">
+              {t('heroStat2Label')}
+            </div>
+          </div>
+
+          <div className="lg:px-8">
+            <div className="font-display text-3xl sm:text-4xl font-semibold tabular-nums text-[#0F2942] tracking-tight">
+              {t('heroStat3Value')}
+            </div>
+            <div className="text-xs sm:text-[13px] text-slate-500 mt-1.5">
+              {t('heroStat3Label')}
+            </div>
+          </div>
+
+          <div className="lg:ps-8">
+            <div className="font-display text-3xl sm:text-4xl font-semibold tabular-nums text-[#0F2942] tracking-tight">
+              {t('heroStat4Value')}
+            </div>
+            <div className="text-xs sm:text-[13px] text-slate-500 mt-1.5">
+              {t('heroStat4Label')}
+            </div>
           </div>
         </div>
       </div>
