@@ -72,6 +72,42 @@ def _resolve_bank_url_policy(
                 path_aliases=ICICI_CANONICAL_PATH_ALIASES,
             ),
         )
+    if "hdfc" in low:
+        from app.scraper.hdfc_config import (
+            HDFC_ALLOWED_HOSTS,
+            HDFC_ALLOWED_SUFFIXES,
+        )
+        from app.scraper.hdfc_parser import hdfc_canonicalize_url
+
+        return (
+            HDFC_ALLOWED_HOSTS,
+            allowed_suffixes if allowed_suffixes is not None else HDFC_ALLOWED_SUFFIXES,
+            hdfc_canonicalize_url,
+        )
+    if "axis" in low:
+        from app.scraper.axis_config import (
+            AXIS_ALLOWED_HOSTS,
+            AXIS_ALLOWED_SUFFIXES,
+        )
+        from app.scraper.axis_parser import axis_canonicalize_url
+
+        return (
+            AXIS_ALLOWED_HOSTS,
+            allowed_suffixes if allowed_suffixes is not None else AXIS_ALLOWED_SUFFIXES,
+            axis_canonicalize_url,
+        )
+    if "union bank" in low or "unionbank" in low:
+        from app.scraper.union_bank_config import (
+            UBI_ALLOWED_HOSTS,
+            UBI_ALLOWED_SUFFIXES,
+        )
+        from app.scraper.union_bank_parser import ubi_canonicalize_url
+
+        return (
+            UBI_ALLOWED_HOSTS,
+            allowed_suffixes if allowed_suffixes is not None else UBI_ALLOWED_SUFFIXES,
+            ubi_canonicalize_url,
+        )
     return None, allowed_suffixes, canonicalize_url
 
 

@@ -1,0 +1,359 @@
+{
+  "bank": "Union Bank of India",
+  "generated_at": "2026-12-21T13:25:49.831816+00:00",
+  "total_errors": 50,
+  "failed_urls": [
+    "https://www.unionbankofindia.bank.in/en/details/cgtmse",
+    "https://www.unionbankofindia.bank.in/en/details/gold-loan-interest-rates",
+    "https://www.unionbankofindia.bank.in/en/details/kisan-credit-card",
+    "https://www.unionbankofindia.bank.in/en/details/mclr-and-eblr",
+    "https://www.unionbankofindia.bank.in/en/details/msme-interest-rates",
+    "https://www.unionbankofindia.bank.in/en/details/pmegp",
+    "https://www.unionbankofindia.bank.in/en/details/pradhan-mantri-awas-yojana",
+    "https://www.unionbankofindia.bank.in/en/details/pradhan-mantri-mudra-yojana",
+    "https://www.unionbankofindia.bank.in/en/details/rate-of-interest",
+    "https://www.unionbankofindia.bank.in/en/details/service-charges",
+    "https://www.unionbankofindia.bank.in/en/details/stand-up-india",
+    "https://www.unionbankofindia.bank.in/en/details/union-ashiyana",
+    "https://www.unionbankofindia.bank.in/en/details/union-awas",
+    "https://www.unionbankofindia.bank.in/en/details/union-contractor-scheme",
+    "https://www.unionbankofindia.bank.in/en/details/union-dairy-scheme",
+    "https://www.unionbankofindia.bank.in/en/details/union-digital-education-loan",
+    "https://www.unionbankofindia.bank.in/en/details/union-digital-personal-loan",
+    "https://www.unionbankofindia.bank.in/en/details/union-digital-vehicle-loan",
+    "https://www.unionbankofindia.bank.in/en/details/union-education",
+    "https://www.unionbankofindia.bank.in/en/details/union-education-abroad",
+    "https://www.unionbankofindia.bank.in/en/details/union-education-premier-institutions",
+    "https://www.unionbankofindia.bank.in/en/details/union-green-miles",
+    "https://www.unionbankofindia.bank.in/en/details/union-home",
+    "https://www.unionbankofindia.bank.in/en/details/union-home-smart-save",
+    "https://www.unionbankofindia.bank.in/en/details/union-home-top-up",
+    "https://www.unionbankofindia.bank.in/en/details/union-kisan-pushpak",
+    "https://www.unionbankofindia.bank.in/en/details/union-krishi-kamdhenu-gold-loan",
+    "https://www.unionbankofindia.bank.in/en/details/union-loan-against-securities",
+    "https://www.unionbankofindia.bank.in/en/details/union-miles",
+    "https://www.unionbankofindia.bank.in/en/details/union-mortgage",
+    "https://www.unionbankofindia.bank.in/en/details/union-mortgage-plus",
+    "https://www.unionbankofindia.bank.in/en/details/union-mortgage-sod",
+    "https://www.unionbankofindia.bank.in/en/details/union-msme-gold-loan-plus",
+    "https://www.unionbankofindia.bank.in/en/details/union-msme-suvidha",
+    "https://www.unionbankofindia.bank.in/en/details/union-nari-shakti",
+    "https://www.unionbankofindia.bank.in/en/details/union-nari-shakti-stp",
+    "https://www.unionbankofindia.bank.in/en/details/union-overdraft-against-deposits",
+    "https://www.unionbankofindia.bank.in/en/details/union-personal",
+    "https://www.unionbankofindia.bank.in/en/details/union-personal-non-salaried",
+    "https://www.unionbankofindia.bank.in/en/details/union-personal-pensioners",
+    "https://www.unionbankofindia.bank.in/en/details/union-personal-salaried",
+    "https://www.unionbankofindia.bank.in/en/details/union-personal-women-professionals",
+    "https://www.unionbankofindia.bank.in/en/details/union-reverse-mortgage",
+    "https://www.unionbankofindia.bank.in/en/details/union-shg-finance",
+    "https://www.unionbankofindia.bank.in/en/details/union-skill-loan",
+    "https://www.unionbankofindia.bank.in/en/details/union-swarna-shakti",
+    "https://www.unionbankofindia.bank.in/en/details/union-two-wheeler-loan",
+    "https://www.unionbankofindia.bank.in/en/details/union-used-car-loan",
+    "https://www.unionbankofindia.bank.in/en/details/union-yuva-shakti",
+    "https://www.unionbankofindia.bank.in/robots.txt"
+  ],
+  "errors": [
+    {
+      "url": "https://www.unionbankofindia.bank.in/robots.txt",
+      "stage": "robots_txt",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /robots.txt (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa19510>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/mclr-and-eblr",
+      "stage": "rate_html",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/mclr-and-eblr (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa3b110>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/rate-of-interest",
+      "stage": "rate_html",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/rate-of-interest (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa3bb90>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/service-charges",
+      "stage": "rate_html",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/service-charges (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa48ad0>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/gold-loan-interest-rates",
+      "stage": "rate_html",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/gold-loan-interest-rates (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa499d0>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/msme-interest-rates",
+      "stage": "rate_html",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/msme-interest-rates (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa4a8d0>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-home",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-home (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa52910>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-awas",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-awas (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa535d0>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-home-smart-save",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-home-smart-save (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa4a8d0>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-home-top-up",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-home-top-up (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa490d0>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-ashiyana",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-ashiyana (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa48a90>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/pradhan-mantri-awas-yojana",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/pradhan-mantri-awas-yojana (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa19410>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-personal",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-personal (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa3b9d0>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-personal-salaried",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-personal-salaried (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa3b650>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-personal-non-salaried",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-personal-non-salaried (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa536d0>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-digital-personal-loan",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-digital-personal-loan (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa50590>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-personal-women-professionals",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-personal-women-professionals (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eaf7749d0>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-personal-pensioners",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-personal-pensioners (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eaf7758d0>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-education",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-education (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eaf7767d0>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-digital-education-loan",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-digital-education-loan (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eaf7776d0>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-education-premier-institutions",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-education-premier-institutions (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eaf780610>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-education-abroad",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-education-abroad (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eaf776350>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-skill-loan",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-skill-loan (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eaf776f10>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-miles",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-miles (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eaf776890>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-green-miles",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-green-miles (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eaf774f50>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-digital-vehicle-loan",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-digital-vehicle-loan (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eaf7749d0>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-two-wheeler-loan",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-two-wheeler-loan (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa3bad0>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-used-car-loan",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-used-car-loan (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa3b690>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-swarna-shakti",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-swarna-shakti (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa53390>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-krishi-kamdhenu-gold-loan",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-krishi-kamdhenu-gold-loan (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa50690>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-msme-gold-loan-plus",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-msme-gold-loan-plus (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa4ac50>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-mortgage",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-mortgage (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa4aa50>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-mortgage-plus",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-mortgage-plus (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa4a950>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-reverse-mortgage",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-reverse-mortgage (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eaf781410>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-mortgage-sod",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-mortgage-sod (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eaf781f90>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-msme-suvidha",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-msme-suvidha (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa53090>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-yuva-shakti",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-yuva-shakti (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa50690>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-contractor-scheme",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-contractor-scheme (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa51790>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/pradhan-mantri-mudra-yojana",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/pradhan-mantri-mudra-yojana (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa18790>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/pmegp",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/pmegp (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa4a8d0>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/cgtmse",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/cgtmse (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa4a5d0>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/stand-up-india",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/stand-up-india (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa3bcd0>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/kisan-credit-card",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/kisan-credit-card (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa3ae90>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-kisan-pushpak",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-kisan-pushpak (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eaf774110>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-dairy-scheme",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-dairy-scheme (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eaf775c90>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-shg-finance",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-shg-finance (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eaf7761d0>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-nari-shakti",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-nari-shakti (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eaf781450>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-nari-shakti-stp",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-nari-shakti-stp (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eaf7826d0>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-overdraft-against-deposits",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-overdraft-against-deposits (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eaf783750>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    },
+    {
+      "url": "https://www.unionbankofindia.bank.in/en/details/union-loan-against-securities",
+      "stage": "product_fetch",
+      "status_code": 0,
+      "error": "Request failure: HTTPSConnectionPool(host='www.unionbankofindia.bank.in', port=443): Max retries exceeded with url: /en/details/union-loan-against-securities (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.unionbankofindia.bank.in', port=443) at 0x7f5eafa3b650>, 'Connection to www.unionbankofindia.bank.in timed out. (connect timeout=1)'))"
+    }
+  ]
+}
