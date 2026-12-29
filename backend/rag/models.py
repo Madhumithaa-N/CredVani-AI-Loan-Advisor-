@@ -167,6 +167,7 @@ class IndexRequest(BaseModel):
     include_remote_pdfs: bool = False
     include_mssql: bool = False
     clear_namespace_first: bool = False
+    skip_existing: bool = True
     dry_run: bool = False
     namespace: Optional[str] = Field(default=None, max_length=128)
     max_remote_pdfs_per_bank: int = Field(default=5, ge=0, le=25)
@@ -193,6 +194,7 @@ class IndexResponse(BaseModel):
     documents_loaded: int
     chunks_created: int
     vectors_upserted: int
+    vectors_skipped: int = 0
     banks_indexed: Dict[str, int] = Field(default_factory=dict)
     source_type_counts: Dict[str, int] = Field(default_factory=dict)
     warnings: List[str] = Field(default_factory=list)

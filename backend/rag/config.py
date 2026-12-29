@@ -71,9 +71,11 @@ class RagSettings:
     gemini_api_key: str = field(default="", repr=False)
     gemini_embedding_model: str = "gemini-embedding-2"
     gemini_embedding_dimension: int = 768
+    gemini_embed_rpm_limit: int = 85  # Set 0 on paid tier to disable pacing (free tier limit is 100/min)
     gemini_llm_model: str = "gemini-helium"
     gemini_fallback_llm_model: str = "gemini-3.5-flash-lite"
     llm_max_retries: int = 3
+    embed_max_retries: int = 8
     llm_timeout_seconds: float = 45.0
 
     # Pinecone vector database — never hardcode keys
@@ -151,6 +153,7 @@ class RagSettings:
             "gemini_configured": self.has_gemini_key,
             "gemini_embedding_model": self.gemini_embedding_model,
             "gemini_embedding_dimension": self.gemini_embedding_dimension,
+            "gemini_embed_rpm_limit": self.gemini_embed_rpm_limit,
             "gemini_llm_model": self.gemini_llm_model,
             "pinecone_configured": self.has_pinecone_key,
             "pinecone_index_name": self.pinecone_index_name,
@@ -191,9 +194,11 @@ def load_settings_from_env() -> RagSettings:
         gemini_api_key=gemini_key,
         gemini_embedding_model=os.getenv("GEMINI_EMBEDDING_MODEL", "gemini-embedding-2").strip() or "gemini-embedding-2",
         gemini_embedding_dimension=_env_int("GEMINI_EMBEDDING_DIMENSION", 768, minimum=128, maximum=3072),
+        gemini_embed_rpm_limit=_env_int("GEMINI_EMBED_RPM_LIMIT", 85, minimum=0, maximum=10000),
         gemini_llm_model=os.getenv("GEMINI_LLM_MODEL", "gemini-helium").strip() or "gemini-helium",
         gemini_fallback_llm_model=os.getenv("GEMINI_FALLBACK_LLM_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite",
         llm_max_retries=_env_int("RAG_LLM_MAX_RETRIES", 3, minimum=1, maximum=6),
+        embed_max_retries=_env_int("RAG_EMBED_MAX_RETRIES", 8, minimum=1, maximum=20),
         llm_timeout_seconds=_env_float("RAG_LLM_TIMEOUT_SECONDS", 45.0, minimum=5.0, maximum=180.0),
         pinecone_api_key=os.getenv("PINECONE_API_KEY", "").strip(),
         pinecone_index_name=os.getenv("PINECONE_INDEX_NAME", "credvani-loans").strip() or "credvani-loans",

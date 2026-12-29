@@ -266,6 +266,33 @@ class TestRagPipelineEndToEnd(unittest.TestCase):
         self.assertEqual(empty_resp.confidence_score, 0.0)
         self.assertTrue(any("Union Bank of India" in n for n in empty_resp.missing_information_notes))
 
+    def test_retry_delay_parsing_and_rate_limit_backoff(self) -> None:
+        from unittest.mock import patch
+
+        from backend.rag.vectorstore import parse_retry_delay_seconds, retry_with_backoff
+
+        sample_err = (
+            "429 RESOURCE_EXHAUSTED. Please retry in 59.248844818s. "
+            "{'retryDelay': '59s'}"
+        )
+        self.assertAlmostEqual(parse_retry_delay_seconds(sample_err), 59.248844818, places=4)
+        self.assertEqual(parse_retry_delay_seconds("{'retryDelay': '12s'}"), 12.0)
+        self.assertIsNone(parse_retry_delay_seconds("transient network error"))
+
+        attempts = {"n": 0}
+
+        def flaky() -> str:
+            attempts["n"] += 1
+            if attempts["n"] == 1:
+                raise RuntimeError("429 RESOURCE_EXHAUSTED Please retry in 10s.")
+            return "ok"
+
+        with patch("backend.rag.vectorstore.time.sleep") as mock_sleep:
+            result = retry_with_backoff(flaky, max_retries=3, operation_name="test_embed")
+        self.assertEqual(result, "ok")
+        self.assertEqual(attempts["n"], 2)
+        mock_sleep.assert_called_once_with(12.0)
+
 
 @unittest.skipUnless(HAS_FASTAPI, "fastapi not installed in current Python environment")
 class TestFastApiRagRouter(unittest.TestCase):

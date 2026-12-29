@@ -247,11 +247,16 @@ class CredVaniRagPipeline:
         warnings = list(ingestion.warnings)
         errors = list(ingestion.errors)
         upserted = 0
+        skipped = 0
 
         if not request.dry_run:
             if request.clear_namespace_first:
                 self.vector_store.delete_vectors(namespace=target_ns, delete_all=True)
-            upserted = self.vector_store.upsert_chunks(chunks, namespace=target_ns)
+            upserted, skipped = self.vector_store.upsert_chunks(
+                chunks,
+                namespace=target_ns,
+                skip_existing=request.skip_existing and not request.clear_namespace_first,
+            )
 
         duration_ms = int((time.perf_counter() - started) * 1000)
         if request.dry_run:
@@ -268,6 +273,7 @@ class CredVaniRagPipeline:
             documents_loaded=len(ingestion.documents),
             chunks_created=len(chunks),
             vectors_upserted=upserted,
+            vectors_skipped=skipped,
             banks_indexed=ingestion.banks_loaded,
             source_type_counts=ingestion.source_type_counts,
             warnings=warnings,

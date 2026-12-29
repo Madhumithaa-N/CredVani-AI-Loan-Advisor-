@@ -26,11 +26,17 @@ def main() -> int:
     parser.add_argument("--include-remote-pdfs", action="store_true", help="Also fetch allowlisted official bank PDFs (requires RAG_ALLOW_REMOTE_PDF_FETCH=true).")
     parser.add_argument("--include-mssql", action="store_true", help="Also ingest structured loan rows from CredVaniAI_DB.")
     parser.add_argument("--clear-first", action="store_true", help="Clear target Pinecone namespace before upserting.")
+    parser.add_argument("--force-reindex", action="store_true", help="Re-embed and overwrite chunks even if already in Pinecone.")
+    parser.add_argument("--rpm-limit", type=int, default=None, help="Override GEMINI_EMBED_RPM_LIMIT (e.g. 0 on paid tier, 85 on free tier).")
     parser.add_argument("--no-markdown", action="store_true", help="Skip markdown coverage reports.")
     parser.add_argument("--verbose", action="store_true", help="Enable DEBUG logging.")
     args = parser.parse_args()
 
+    from dataclasses import replace
+
     settings = get_settings()
+    if args.rpm_limit is not None:
+        settings = replace(settings, gemini_embed_rpm_limit=max(0, args.rpm_limit))
     configure_rag_logging("DEBUG" if args.verbose else settings.log_level)
 
     pipeline = CredVaniRagPipeline(settings=settings)
@@ -42,6 +48,7 @@ def main() -> int:
         include_remote_pdfs=args.include_remote_pdfs,
         include_mssql=args.include_mssql,
         clear_namespace_first=args.clear_first,
+        skip_existing=not args.force_reindex,
     )
     resp = pipeline.index(req)
     print(json.dumps(resp.model_dump(), indent=2))
