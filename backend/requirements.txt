@@ -1,3 +1,27 @@
+# Existing scraper dependencies (preserved)
 requests>=2.31.0
 beautifulsoup4>=4.12.0
 pydantic>=2.6.0
+
+# FastAPI backend & runtime config
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+python-dotenv>=1.0.1
+
+# LangChain RAG orchestration + Google Gemini + Pinecone
+langchain>=0.3.14
+langchain-core>=0.3.28
+langchain-text-splitters>=0.3.4
+langchain-google-genai>=2.0.7
+langchain-pinecone>=0.2.0
+pinecone>=5.4.0
+
+# Document preprocessing (PDF)
+pypdf>=5.1.0
+
+# Optional Microsoft SQL Server (CredVaniAI_DB) structured integration
+pyodbc>=5.2.0
+
+# Testing
+pytest>=8.3.0
+httpx>=0.27.0

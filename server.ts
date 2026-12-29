@@ -531,10 +531,11 @@ async function createServer() {
   if (FASTAPI_BACKEND_URL) {
     app.use('/api', async (req: Request, res: Response) => {
       try {
-        const targetUrl = `${FASTAPI_BACKEND_URL}${req.url}`;
+        const targetUrl = `${FASTAPI_BACKEND_URL}${req.originalUrl}`;
         const headers: Record<string, string> = { 'Content-Type': 'application/json' };
         if (req.headers.authorization) headers.Authorization = req.headers.authorization;
         if (req.headers.cookie) headers.Cookie = req.headers.cookie;
+        if (typeof req.headers['x-api-key'] === 'string') headers['X-API-Key'] = req.headers['x-api-key'];
 
         const upstream = await fetch(targetUrl, {
           method: req.method,
