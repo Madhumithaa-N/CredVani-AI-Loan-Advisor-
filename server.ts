@@ -88,6 +88,8 @@ const SNAPSHOT_FILES = [
   { bank_code: 'sbi', default_name: 'State Bank of India', filename: 'sbi_loans.json' },
   { bank_code: 'canarabank', default_name: 'Canara Bank', filename: 'canarabank_loans.json' },
   { bank_code: 'icici', default_name: 'ICICI Bank', filename: 'icici_loans.json' },
+  { bank_code: 'iob', default_name: 'Indian Overseas Bank', filename: 'iob_bank.json' },
+  { bank_code: 'ippb', default_name: 'India Post Payments Bank (IPPB)', filename: 'ippb_loans.json' },
 ] as const;
 
 let cachedSnapshotProducts: typeof LOAN_PRODUCTS | null = null;

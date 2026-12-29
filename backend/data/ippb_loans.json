@@ -1,0 +1,4771 @@
+{
+  "bank": "India Post Payments Bank (IPPB)",
+  "base_url": "https://ippbonline.bank.in",
+  "generated_at": "2026-12-21T17:24:03.864349+00:00",
+  "total_products": 21,
+  "total_unique_products": 21,
+  "total_category_product_tags": 21,
+  "categories_covered": {
+    "home": 5,
+    "personal": 3,
+    "education": 0,
+    "vehicle": 4,
+    "business": 2,
+    "gold": 2,
+    "lap": 4,
+    "credit_line": 0,
+    "women": 0,
+    "disability": 0,
+    "agriculture": 1,
+    "other": 0
+  },
+  "category_report": {
+    "home": {
+      "category": "home",
+      "label": "Home Loans",
+      "products_tagged_in_category": 5,
+      "primary_category_count": 5,
+      "status": "covered",
+      "search_status": "searched_with_products",
+      "accessible_urls_count": 2,
+      "inaccessible_urls_count": 0,
+      "accessible_urls": [
+        "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services",
+        "https://ippbonline.bank.in/web/ippb/home-loan"
+      ],
+      "product_names": [
+        "IPPB Home Loan (Aadhar Housing Finance)",
+        "IPPB Home Loan (Aavas Financiers Ltd.)",
+        "IPPB Home Loan (HDFC Bank)",
+        "IPPB Home Loan (Homefirst Finance)",
+        "IPPB Home Loan (Muthoot Fincorp Ltd.)"
+      ],
+      "missing_fields_count": {
+        "age_limits": 5,
+        "income_limits": 5,
+        "loan_amount": 5,
+        "repayment_tenure": 5,
+        "processing_fees": 5,
+        "required_documents": 5
+      }
+    },
+    "personal": {
+      "category": "personal",
+      "label": "Personal Loans",
+      "products_tagged_in_category": 3,
+      "primary_category_count": 3,
+      "status": "covered",
+      "search_status": "searched_with_products",
+      "accessible_urls_count": 2,
+      "inaccessible_urls_count": 0,
+      "accessible_urls": [
+        "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services",
+        "https://ippbonline.bank.in/web/ippb/personal-loan"
+      ],
+      "product_names": [
+        "IPPB Personal Loan (Aditya Birla Capital Ltd)",
+        "IPPB Personal Loan (FIBE)",
+        "IPPB Personal Loan (HDFC Bank)"
+      ],
+      "missing_fields_count": {
+        "age_limits": 3,
+        "income_limits": 3,
+        "loan_amount": 3,
+        "repayment_tenure": 3,
+        "processing_fees": 3,
+        "required_documents": 3
+      }
+    },
+    "education": {
+      "category": "education",
+      "label": "Education Loans",
+      "products_tagged_in_category": 0,
+      "primary_category_count": 0,
+      "status": "not_listed_on_portal",
+      "search_status": "searched_zero_products",
+      "accessible_urls_count": 0,
+      "inaccessible_urls_count": 0,
+      "accessible_urls": [],
+      "product_names": [],
+      "missing_fields_count": {}
+    },
+    "vehicle": {
+      "category": "vehicle",
+      "label": "Vehicle Loans",
+      "products_tagged_in_category": 4,
+      "primary_category_count": 4,
+      "status": "covered",
+      "search_status": "searched_with_products",
+      "accessible_urls_count": 2,
+      "inaccessible_urls_count": 0,
+      "accessible_urls": [
+        "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services",
+        "https://ippbonline.bank.in/web/ippb/vehicle-loan"
+      ],
+      "product_names": [
+        "IPPB Auto Loan (New Vehicle – Personal Use) (HDFC Bank)",
+        "IPPB Commercial Vehicle Loan (HDFC Bank)",
+        "IPPB Two-Wheeler (2W) Loan (HDFC Bank)",
+        "IPPB Used Car Loan (HDFC Bank)"
+      ],
+      "missing_fields_count": {
+        "age_limits": 4,
+        "income_limits": 4,
+        "loan_amount": 4,
+        "repayment_tenure": 4,
+        "processing_fees": 4,
+        "required_documents": 4
+      }
+    },
+    "business": {
+      "category": "business",
+      "label": "Business / MSME Loans",
+      "products_tagged_in_category": 2,
+      "primary_category_count": 2,
+      "status": "covered",
+      "search_status": "searched_with_products",
+      "accessible_urls_count": 2,
+      "inaccessible_urls_count": 0,
+      "accessible_urls": [
+        "https://ippbonline.bank.in/web/ippb/business-loan",
+        "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      ],
+      "product_names": [
+        "IPPB Business Loan (HDFC Bank)",
+        "IPPB Business Loan (Muthoot Fincorp Ltd.)"
+      ],
+      "missing_fields_count": {
+        "age_limits": 2,
+        "income_limits": 2,
+        "loan_amount": 2,
+        "repayment_tenure": 2,
+        "processing_fees": 2,
+        "required_documents": 2
+      }
+    },
+    "gold": {
+      "category": "gold",
+      "label": "Gold Loans",
+      "products_tagged_in_category": 2,
+      "primary_category_count": 2,
+      "status": "covered",
+      "search_status": "searched_with_products",
+      "accessible_urls_count": 2,
+      "inaccessible_urls_count": 0,
+      "accessible_urls": [
+        "https://ippbonline.bank.in/web/ippb/gold-loan",
+        "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      ],
+      "product_names": [
+        "IPPB Gold Loan (HDFC Bank)",
+        "IPPB Gold Loan (Muthoot Fincorp Ltd.)"
+      ],
+      "missing_fields_count": {
+        "age_limits": 2,
+        "income_limits": 2,
+        "loan_amount": 2,
+        "repayment_tenure": 2,
+        "processing_fees": 2,
+        "required_documents": 2
+      }
+    },
+    "lap": {
+      "category": "lap",
+      "label": "Loan Against Property",
+      "products_tagged_in_category": 4,
+      "primary_category_count": 4,
+      "status": "covered",
+      "search_status": "searched_with_products",
+      "accessible_urls_count": 2,
+      "inaccessible_urls_count": 0,
+      "accessible_urls": [
+        "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services",
+        "https://ippbonline.bank.in/web/ippb/home-loan"
+      ],
+      "product_names": [
+        "IPPB Loan Against Property (Aadhar Housing Finance)",
+        "IPPB Loan Against Property (Aavas Financiers Ltd.)",
+        "IPPB Loan Against Property (Homefirst Finance)",
+        "IPPB Loan Against Property (Muthoot Fincorp Ltd.)"
+      ],
+      "missing_fields_count": {
+        "age_limits": 4,
+        "income_limits": 4,
+        "loan_amount": 4,
+        "repayment_tenure": 4,
+        "processing_fees": 4,
+        "required_documents": 4
+      }
+    },
+    "credit_line": {
+      "category": "credit_line",
+      "label": "Credit Cards / Credit Lines",
+      "products_tagged_in_category": 0,
+      "primary_category_count": 0,
+      "status": "not_listed_on_portal",
+      "search_status": "searched_zero_products",
+      "accessible_urls_count": 0,
+      "inaccessible_urls_count": 0,
+      "accessible_urls": [],
+      "product_names": [],
+      "missing_fields_count": {}
+    },
+    "women": {
+      "category": "women",
+      "label": "Women-Focused Loans",
+      "products_tagged_in_category": 0,
+      "primary_category_count": 0,
+      "status": "not_listed_on_portal",
+      "search_status": "searched_zero_products",
+      "accessible_urls_count": 0,
+      "inaccessible_urls_count": 0,
+      "accessible_urls": [],
+      "product_names": [],
+      "missing_fields_count": {}
+    },
+    "disability": {
+      "category": "disability",
+      "label": "Loans for Persons with Disabilities",
+      "products_tagged_in_category": 0,
+      "primary_category_count": 0,
+      "status": "not_listed_on_portal",
+      "search_status": "searched_zero_products",
+      "accessible_urls_count": 0,
+      "inaccessible_urls_count": 0,
+      "accessible_urls": [],
+      "product_names": [],
+      "missing_fields_count": {}
+    },
+    "agriculture": {
+      "category": "agriculture",
+      "label": "Agriculture / KCC Loans",
+      "products_tagged_in_category": 1,
+      "primary_category_count": 1,
+      "status": "covered",
+      "search_status": "searched_with_products",
+      "accessible_urls_count": 2,
+      "inaccessible_urls_count": 0,
+      "accessible_urls": [
+        "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services",
+        "https://ippbonline.bank.in/web/ippb/kcc-loan"
+      ],
+      "product_names": [
+        "IPPB Kisan Credit Card (KCC) Loan (HDFC Bank)"
+      ],
+      "missing_fields_count": {
+        "age_limits": 1,
+        "income_limits": 1,
+        "loan_amount": 1,
+        "repayment_tenure": 1,
+        "processing_fees": 1,
+        "required_documents": 1
+      }
+    },
+    "other": {
+      "category": "other",
+      "label": "Other Loan Schemes",
+      "products_tagged_in_category": 0,
+      "primary_category_count": 0,
+      "status": "not_listed_on_portal",
+      "search_status": "searched_zero_products",
+      "accessible_urls_count": 0,
+      "inaccessible_urls_count": 0,
+      "accessible_urls": [],
+      "product_names": [],
+      "missing_fields_count": {}
+    }
+  },
+  "missing_categories": [
+    "education",
+    "credit_line",
+    "women",
+    "disability",
+    "other"
+  ],
+  "searched_categories": [
+    "home",
+    "personal",
+    "education",
+    "vehicle",
+    "business",
+    "gold",
+    "lap",
+    "credit_line",
+    "women",
+    "disability",
+    "agriculture",
+    "other"
+  ],
+  "zero_product_categories": [
+    "education",
+    "credit_line",
+    "women",
+    "disability",
+    "other"
+  ],
+  "inaccessible_categories": [],
+  "not_listed_categories": [
+    "education",
+    "credit_line",
+    "women",
+    "disability",
+    "other"
+  ],
+  "category_notes": {
+    "referral_model": "IPPB is a Payments Bank and acts strictly as a Loan Lead Referrer to Lending Partner Banks/NBFCs on a non-risk participation basis.",
+    "education": "No standalone Education Loan referral page is listed on ippbonline.bank.in (Gold Loan notes education as a permissible end-use).",
+    "women": "No standalone Women-specific loan referral page is listed on ippbonline.bank.in.",
+    "disability": "No standalone Disability loan referral page is listed on ippbonline.bank.in.",
+    "credit_line": "No Credit Card / Credit Line referral page is listed on ippbonline.bank.in."
+  },
+  "incomplete_records_summary": {
+    "total_incomplete": 21,
+    "partial_count": 0,
+    "complete_count": 0,
+    "by_missing_field": {
+      "age_limits": 21,
+      "income_limits": 21,
+      "loan_amount": 21,
+      "repayment_tenure": 21,
+      "processing_fees": 21,
+      "required_documents": 21
+    },
+    "by_category_missing": {
+      "agriculture": {
+        "age_limits": 1,
+        "income_limits": 1,
+        "loan_amount": 1,
+        "repayment_tenure": 1,
+        "processing_fees": 1,
+        "required_documents": 1
+      },
+      "business": {
+        "age_limits": 2,
+        "income_limits": 2,
+        "loan_amount": 2,
+        "repayment_tenure": 2,
+        "processing_fees": 2,
+        "required_documents": 2
+      },
+      "gold": {
+        "age_limits": 2,
+        "income_limits": 2,
+        "loan_amount": 2,
+        "repayment_tenure": 2,
+        "processing_fees": 2,
+        "required_documents": 2
+      },
+      "home": {
+        "age_limits": 5,
+        "income_limits": 5,
+        "loan_amount": 5,
+        "repayment_tenure": 5,
+        "processing_fees": 5,
+        "required_documents": 5
+      },
+      "lap": {
+        "age_limits": 4,
+        "income_limits": 4,
+        "loan_amount": 4,
+        "repayment_tenure": 4,
+        "processing_fees": 4,
+        "required_documents": 4
+      },
+      "personal": {
+        "age_limits": 3,
+        "income_limits": 3,
+        "loan_amount": 3,
+        "repayment_tenure": 3,
+        "processing_fees": 3,
+        "required_documents": 3
+      },
+      "vehicle": {
+        "age_limits": 4,
+        "income_limits": 4,
+        "loan_amount": 4,
+        "repayment_tenure": 4,
+        "processing_fees": 4,
+        "required_documents": 4
+      }
+    },
+    "records": [
+      {
+        "product_id": "ippb-kcc-loan-8ecf213b03",
+        "loan_name": "IPPB Kisan Credit Card (KCC) Loan (HDFC Bank)",
+        "primary_category": "agriculture",
+        "status": "incomplete",
+        "missing_fields": [
+          "age_limits",
+          "income_limits",
+          "loan_amount",
+          "repayment_tenure",
+          "processing_fees",
+          "required_documents"
+        ],
+        "source_url": "https://ippbonline.bank.in/web/ippb/kcc-loan"
+      },
+      {
+        "product_id": "ippb-business-loan-76809d36ce",
+        "loan_name": "IPPB Business Loan (HDFC Bank)",
+        "primary_category": "business",
+        "status": "incomplete",
+        "missing_fields": [
+          "age_limits",
+          "income_limits",
+          "loan_amount",
+          "repayment_tenure",
+          "processing_fees",
+          "required_documents"
+        ],
+        "source_url": "https://ippbonline.bank.in/web/ippb/business-loan"
+      },
+      {
+        "product_id": "ippb-business-loan-919914dfea",
+        "loan_name": "IPPB Business Loan (Muthoot Fincorp Ltd.)",
+        "primary_category": "business",
+        "status": "incomplete",
+        "missing_fields": [
+          "age_limits",
+          "income_limits",
+          "loan_amount",
+          "repayment_tenure",
+          "processing_fees",
+          "required_documents"
+        ],
+        "source_url": "https://ippbonline.bank.in/web/ippb/business-loan"
+      },
+      {
+        "product_id": "ippb-gold-loan-b6c88c890f",
+        "loan_name": "IPPB Gold Loan (HDFC Bank)",
+        "primary_category": "gold",
+        "status": "incomplete",
+        "missing_fields": [
+          "age_limits",
+          "income_limits",
+          "loan_amount",
+          "repayment_tenure",
+          "processing_fees",
+          "required_documents"
+        ],
+        "source_url": "https://ippbonline.bank.in/web/ippb/gold-loan"
+      },
+      {
+        "product_id": "ippb-gold-loan-f54ef905c6",
+        "loan_name": "IPPB Gold Loan (Muthoot Fincorp Ltd.)",
+        "primary_category": "gold",
+        "status": "incomplete",
+        "missing_fields": [
+          "age_limits",
+          "income_limits",
+          "loan_amount",
+          "repayment_tenure",
+          "processing_fees",
+          "required_documents"
+        ],
+        "source_url": "https://ippbonline.bank.in/web/ippb/gold-loan"
+      },
+      {
+        "product_id": "ippb-home-loan-6b4f3af3e9",
+        "loan_name": "IPPB Home Loan (Aadhar Housing Finance)",
+        "primary_category": "home",
+        "status": "incomplete",
+        "missing_fields": [
+          "age_limits",
+          "income_limits",
+          "loan_amount",
+          "repayment_tenure",
+          "processing_fees",
+          "required_documents"
+        ],
+        "source_url": "https://ippbonline.bank.in/web/ippb/home-loan"
+      },
+      {
+        "product_id": "ippb-home-loan-1fc972e588",
+        "loan_name": "IPPB Home Loan (Aavas Financiers Ltd.)",
+        "primary_category": "home",
+        "status": "incomplete",
+        "missing_fields": [
+          "age_limits",
+          "income_limits",
+          "loan_amount",
+          "repayment_tenure",
+          "processing_fees",
+          "required_documents"
+        ],
+        "source_url": "https://ippbonline.bank.in/web/ippb/home-loan"
+      },
+      {
+        "product_id": "ippb-home-loan-442b4700f9",
+        "loan_name": "IPPB Home Loan (HDFC Bank)",
+        "primary_category": "home",
+        "status": "incomplete",
+        "missing_fields": [
+          "age_limits",
+          "income_limits",
+          "loan_amount",
+          "repayment_tenure",
+          "processing_fees",
+          "required_documents"
+        ],
+        "source_url": "https://ippbonline.bank.in/web/ippb/home-loan"
+      },
+      {
+        "product_id": "ippb-home-loan-8797bd3d58",
+        "loan_name": "IPPB Home Loan (Homefirst Finance)",
+        "primary_category": "home",
+        "status": "incomplete",
+        "missing_fields": [
+          "age_limits",
+          "income_limits",
+          "loan_amount",
+          "repayment_tenure",
+          "processing_fees",
+          "required_documents"
+        ],
+        "source_url": "https://ippbonline.bank.in/web/ippb/home-loan"
+      },
+      {
+        "product_id": "ippb-home-loan-22397e3ecc",
+        "loan_name": "IPPB Home Loan (Muthoot Fincorp Ltd.)",
+        "primary_category": "home",
+        "status": "incomplete",
+        "missing_fields": [
+          "age_limits",
+          "income_limits",
+          "loan_amount",
+          "repayment_tenure",
+          "processing_fees",
+          "required_documents"
+        ],
+        "source_url": "https://ippbonline.bank.in/web/ippb/home-loan"
+      },
+      {
+        "product_id": "ippb-home-loan-f7d5377dda",
+        "loan_name": "IPPB Loan Against Property (Aadhar Housing Finance)",
+        "primary_category": "lap",
+        "status": "incomplete",
+        "missing_fields": [
+          "age_limits",
+          "income_limits",
+          "loan_amount",
+          "repayment_tenure",
+          "processing_fees",
+          "required_documents"
+        ],
+        "source_url": "https://ippbonline.bank.in/web/ippb/home-loan"
+      },
+      {
+        "product_id": "ippb-home-loan-2d38863573",
+        "loan_name": "IPPB Loan Against Property (Aavas Financiers Ltd.)",
+        "primary_category": "lap",
+        "status": "incomplete",
+        "missing_fields": [
+          "age_limits",
+          "income_limits",
+          "loan_amount",
+          "repayment_tenure",
+          "processing_fees",
+          "required_documents"
+        ],
+        "source_url": "https://ippbonline.bank.in/web/ippb/home-loan"
+      },
+      {
+        "product_id": "ippb-home-loan-7ea21a845e",
+        "loan_name": "IPPB Loan Against Property (Homefirst Finance)",
+        "primary_category": "lap",
+        "status": "incomplete",
+        "missing_fields": [
+          "age_limits",
+          "income_limits",
+          "loan_amount",
+          "repayment_tenure",
+          "processing_fees",
+          "required_documents"
+        ],
+        "source_url": "https://ippbonline.bank.in/web/ippb/home-loan"
+      },
+      {
+        "product_id": "ippb-home-loan-98532363ad",
+        "loan_name": "IPPB Loan Against Property (Muthoot Fincorp Ltd.)",
+        "primary_category": "lap",
+        "status": "incomplete",
+        "missing_fields": [
+          "age_limits",
+          "income_limits",
+          "loan_amount",
+          "repayment_tenure",
+          "processing_fees",
+          "required_documents"
+        ],
+        "source_url": "https://ippbonline.bank.in/web/ippb/home-loan"
+      },
+      {
+        "product_id": "ippb-personal-loan-c059aa621b",
+        "loan_name": "IPPB Personal Loan (Aditya Birla Capital Ltd)",
+        "primary_category": "personal",
+        "status": "incomplete",
+        "missing_fields": [
+          "age_limits",
+          "income_limits",
+          "loan_amount",
+          "repayment_tenure",
+          "processing_fees",
+          "required_documents"
+        ],
+        "source_url": "https://ippbonline.bank.in/web/ippb/personal-loan"
+      },
+      {
+        "product_id": "ippb-personal-loan-08e6ad2e0b",
+        "loan_name": "IPPB Personal Loan (FIBE)",
+        "primary_category": "personal",
+        "status": "incomplete",
+        "missing_fields": [
+          "age_limits",
+          "income_limits",
+          "loan_amount",
+          "repayment_tenure",
+          "processing_fees",
+          "required_documents"
+        ],
+        "source_url": "https://ippbonline.bank.in/web/ippb/personal-loan"
+      },
+      {
+        "product_id": "ippb-personal-loan-fe4817591d",
+        "loan_name": "IPPB Personal Loan (HDFC Bank)",
+        "primary_category": "personal",
+        "status": "incomplete",
+        "missing_fields": [
+          "age_limits",
+          "income_limits",
+          "loan_amount",
+          "repayment_tenure",
+          "processing_fees",
+          "required_documents"
+        ],
+        "source_url": "https://ippbonline.bank.in/web/ippb/personal-loan"
+      },
+      {
+        "product_id": "ippb-vehicle-loan-6e0328be3b",
+        "loan_name": "IPPB Auto Loan (New Vehicle – Personal Use) (HDFC Bank)",
+        "primary_category": "vehicle",
+        "status": "incomplete",
+        "missing_fields": [
+          "age_limits",
+          "income_limits",
+          "loan_amount",
+          "repayment_tenure",
+          "processing_fees",
+          "required_documents"
+        ],
+        "source_url": "https://ippbonline.bank.in/web/ippb/vehicle-loan"
+      },
+      {
+        "product_id": "ippb-vehicle-loan-6a7e887a86",
+        "loan_name": "IPPB Commercial Vehicle Loan (HDFC Bank)",
+        "primary_category": "vehicle",
+        "status": "incomplete",
+        "missing_fields": [
+          "age_limits",
+          "income_limits",
+          "loan_amount",
+          "repayment_tenure",
+          "processing_fees",
+          "required_documents"
+        ],
+        "source_url": "https://ippbonline.bank.in/web/ippb/vehicle-loan"
+      },
+      {
+        "product_id": "ippb-vehicle-loan-b7873ae515",
+        "loan_name": "IPPB Two-Wheeler (2W) Loan (HDFC Bank)",
+        "primary_category": "vehicle",
+        "status": "incomplete",
+        "missing_fields": [
+          "age_limits",
+          "income_limits",
+          "loan_amount",
+          "repayment_tenure",
+          "processing_fees",
+          "required_documents"
+        ],
+        "source_url": "https://ippbonline.bank.in/web/ippb/vehicle-loan"
+      },
+      {
+        "product_id": "ippb-vehicle-loan-832f6b0cd0",
+        "loan_name": "IPPB Used Car Loan (HDFC Bank)",
+        "primary_category": "vehicle",
+        "status": "incomplete",
+        "missing_fields": [
+          "age_limits",
+          "income_limits",
+          "loan_amount",
+          "repayment_tenure",
+          "processing_fees",
+          "required_documents"
+        ],
+        "source_url": "https://ippbonline.bank.in/web/ippb/vehicle-loan"
+      }
+    ]
+  },
+  "validation_report": {
+    "total_products_extracted": 21,
+    "total_unique_products": 21,
+    "total_category_product_tags": 21,
+    "total_verified_complete": 0,
+    "total_partial": 0,
+    "total_incomplete": 21,
+    "strict_db_sync_candidates_count": 0,
+    "strict_db_sync_candidate_ids": [],
+    "application_status_counts": {
+      "assisted_branch_or_doorstep_referral": 17,
+      "online_lead_available": 2,
+      "offline_assisted_lead_only": 2
+    },
+    "missing_fields_by_category": {
+      "agriculture": {
+        "age_limits": 1,
+        "income_limits": 1,
+        "loan_amount": 1,
+        "repayment_tenure": 1,
+        "processing_fees": 1,
+        "required_documents": 1
+      },
+      "business": {
+        "age_limits": 2,
+        "income_limits": 2,
+        "loan_amount": 2,
+        "repayment_tenure": 2,
+        "processing_fees": 2,
+        "required_documents": 2
+      },
+      "gold": {
+        "age_limits": 2,
+        "income_limits": 2,
+        "loan_amount": 2,
+        "repayment_tenure": 2,
+        "processing_fees": 2,
+        "required_documents": 2
+      },
+      "home": {
+        "age_limits": 5,
+        "income_limits": 5,
+        "loan_amount": 5,
+        "repayment_tenure": 5,
+        "processing_fees": 5,
+        "required_documents": 5
+      },
+      "lap": {
+        "age_limits": 4,
+        "income_limits": 4,
+        "loan_amount": 4,
+        "repayment_tenure": 4,
+        "processing_fees": 4,
+        "required_documents": 4
+      },
+      "personal": {
+        "age_limits": 3,
+        "income_limits": 3,
+        "loan_amount": 3,
+        "repayment_tenure": 3,
+        "processing_fees": 3,
+        "required_documents": 3
+      },
+      "vehicle": {
+        "age_limits": 4,
+        "income_limits": 4,
+        "loan_amount": 4,
+        "repayment_tenure": 4,
+        "processing_fees": 4,
+        "required_documents": 4
+      }
+    },
+    "duplicate_records_merged": 0,
+    "conflicting_interest_rates": 0,
+    "inaccessible_sources_count": 0,
+    "unique_attempted_urls_count": 8,
+    "unique_accessible_urls_count": 8,
+    "unique_inaccessible_urls_count": 0,
+    "searched_categories": [
+      "home",
+      "personal",
+      "education",
+      "vehicle",
+      "business",
+      "gold",
+      "lap",
+      "credit_line",
+      "women",
+      "disability",
+      "agriculture",
+      "other"
+    ],
+    "zero_product_categories": [
+      "education",
+      "credit_line",
+      "women",
+      "disability",
+      "other"
+    ],
+    "dataset_validation_errors": []
+  },
+  "rate_benchmarks": {
+    "note": "IPPB does not publish its own MCLR/RLLR/Repo benchmark rates because loans are originated by partner Banks/NBFCs."
+  },
+  "rate_sources": [
+    "https://ippbonline.bank.in/web/ippb/home-loan",
+    "https://ippbonline.bank.in/web/ippb/vehicle-loan",
+    "https://ippbonline.bank.in/web/ippb/gold-loan",
+    "https://ippbonline.bank.in/web/ippb/personal-loan",
+    "https://ippbonline.bank.in/web/ippb/kcc-loan",
+    "https://ippbonline.bank.in/web/ippb/business-loan"
+  ],
+  "errors": [],
+  "products": [
+    {
+      "product_id": "ippb-kcc-loan-8ecf213b03",
+      "bank": "india_post_payments_bank",
+      "bank_name": "India Post Payments Bank (IPPB)",
+      "lending_partner": "HDFC Bank",
+      "service_locations": "Pan India",
+      "referral_only_notice": "Kisan Credit Card (KCC) Loan Facing financial hurdles shouldn't hold back your harvest. The Kisan Credit Card (KCC) Loan scheme, offered by IPPB on referral basis in collaboration with our partners, provides farmers with a convenient and secure credit solution. IPPB ensures access to timely funds at subsidized interest rates, empowering you to meet various a",
+      "loan_name": "IPPB Kisan Credit Card (KCC) Loan (HDFC Bank)",
+      "primary_category": "agriculture",
+      "category_tags": [
+        "agriculture"
+      ],
+      "description": "Facing financial hurdles shouldn't hold back your harvest. The Kisan Credit Card (KCC) Loan scheme, offered by IPPB on referral basis in collaboration with our partners, provides farmers with a convenient and secure credit solution.",
+      "loan_purpose": "IPPB ensures access to timely funds at subsidized interest rates, empowering you to meet various agricultural needs and ensure a flourishing farm.",
+      "target_customers": [
+        "Facing financial hurdles shouldn't hold back your harvest. The Kisan Credit Card (KCC) Loan scheme, offered by IPPB on referral basis in collaboration with our partners, provides farmers with a convenient and secure credit solution."
+      ],
+      "eligibility_criteria": [
+        "Subject to eligibility criteria and credit appraisal set by lending partner HDFC Bank."
+      ],
+      "employment_types": [
+        "Farmers / Agriculturists"
+      ],
+      "credit_score_requirement": null,
+      "experience_requirement": null,
+      "age_limits": {
+        "min_age_years": null,
+        "max_age_years": null,
+        "age_at_loan_maturity": null,
+        "category_age_conditions": [],
+        "raw_text": null,
+        "data_status": "not_disclosed",
+        "source_url": "https://ippbonline.bank.in/web/ippb/kcc-loan"
+      },
+      "income_limits": {
+        "min_monthly_income_inr": null,
+        "min_annual_income_inr": null,
+        "max_annual_income_inr": null,
+        "raw_text": null
+      },
+      "loan_amount": {
+        "min_amount_inr": null,
+        "max_amount_inr": null,
+        "no_upper_limit": null,
+        "income_based_multiplier": null,
+        "margin_requirement": null,
+        "special_purpose_limits": [],
+        "raw_text": null
+      },
+      "interest_rate": {
+        "min_rate_pct": 7.0,
+        "max_rate_pct": 18.75,
+        "rate_type": null,
+        "benchmark": null,
+        "spread_pct": null,
+        "women_concession_pct": null,
+        "category_concessions": [],
+        "effective_date": null,
+        "raw_text": "7.00% to 18.75%",
+        "rate_slabs": [
+          {
+            "tier": null,
+            "description": "7.00% to 18.75%",
+            "min_rate_pct": 7.0,
+            "max_rate_pct": 18.75,
+            "rate_basis": "per_annum"
+          }
+        ],
+        "conflicts": []
+      },
+      "repayment_tenure": {
+        "min_months": null,
+        "max_months": null,
+        "moratorium_period": null,
+        "repayment_frequency": null,
+        "repayment_options": null,
+        "prepayment_rules": null,
+        "foreclosure_charges": null,
+        "raw_text": null
+      },
+      "processing_fees": null,
+      "charges": {
+        "processing_fees": null,
+        "documentation_charges": null,
+        "administrative_charges": null,
+        "penal_charges": null,
+        "other_charges": null,
+        "gst_applicable": null,
+        "gst_note": null,
+        "raw_text": null
+      },
+      "special_benefits": [
+        "Kisan Credit Card (KCC) Loan Facing financial hurdles shouldn't hold back your harvest. The Kisan Credit Card (KCC) Loan scheme, offered by IPPB on referral basis in collaboration with our partners, provides farmers with a convenient and secure credit solution. IPPB ensures acces",
+        "IPPB ensures access to timely funds at subsidized interest rates, empowering you to meet various agricultural needs and ensure a flourishing farm.",
+        "Service locations: Pan India"
+      ],
+      "special_features": {
+        "women_concessions": [],
+        "student_concessions": [],
+        "disability_benefits": [],
+        "government_subsidies": [
+          "Kisan Credit Card (KCC) Loan Facing financial hurdles shouldn't hold back your harvest. The Kisan Credit Card (KCC) Loan scheme, offered by IPPB on referral basis in collaboration with our partners, provides farmers with a convenient and secure credit solution. IPPB ensures acces",
+          "Facing financial hurdles shouldn't hold back your harvest. The Kisan Credit Card (KCC) Loan scheme, offered by IPPB on referral basis in collaboration with our partners, provides farmers with a convenient and secure credit solution.",
+          "IPPB ensures access to timely funds at subsidized interest rates, empowering you to meet various agricultural needs and ensure a flourishing farm."
+        ],
+        "special_conditions": [
+          "Referral partner: HDFC Bank",
+          "Service locations: Pan India"
+        ],
+        "tax_benefits": [],
+        "insurance_requirements": [],
+        "insurance_charges": null,
+        "terms_and_conditions": []
+      },
+      "collateral_requirements": {
+        "is_collateral_required": null,
+        "collateral_free_limit_inr": null,
+        "primary_security": null,
+        "collateral_security": null,
+        "guarantor_requirement": null,
+        "raw_text": null
+      },
+      "required_documents": [],
+      "documents_breakdown": {
+        "identity_proof": [],
+        "address_proof": [],
+        "income_proof": [],
+        "bank_statements": [],
+        "property_or_collateral_docs": [],
+        "other_documents": []
+      },
+      "application_links": [
+        "https://www.hdfcbank.com/personal/borrow/popular-loans"
+      ],
+      "application_info": {
+        "application_status": "assisted_branch_or_doorstep_referral",
+        "official_application_url": "https://www.hdfcbank.com/personal/borrow/popular-loans",
+        "alternate_application_urls": [],
+        "invalid_application_links": [],
+        "application_procedure": [
+          "Visit nearest Post Office or request doorstep assistance from GDS/Postman enabled with ऋृण Setu (Rin Setu) app to generate a loan lead.",
+          "Or use self-service through the IPPB Mobile Banking App."
+        ],
+        "branch_and_contact": {
+          "gro_details": "Mr. Mehernosh Dhamodiwala , grievance.redressal@hdfcbank.com",
+          "partner_website": "https://www.hdfcbank.com/personal/borrow/popular-loans",
+          "gro_source_url": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+        }
+      },
+      "source_urls": [
+        "https://ippbonline.bank.in/web/ippb/kcc-loan",
+        "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      ],
+      "source_pdfs": [],
+      "field_sources": {
+        "basic_info": "https://ippbonline.bank.in/web/ippb/kcc-loan",
+        "interest_rate": "https://ippbonline.bank.in/web/ippb/kcc-loan",
+        "application_links": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      },
+      "field_status": {
+        "description": "verified",
+        "eligibility_criteria": "partner_discretion",
+        "age_limits": "not_disclosed",
+        "income_limits": "not_disclosed",
+        "loan_amount": "not_disclosed",
+        "interest_rate": "verified",
+        "repayment_tenure": "not_disclosed",
+        "processing_fees": "not_disclosed",
+        "collateral_requirements": "not_disclosed",
+        "special_benefits": "verified",
+        "required_documents": "not_disclosed",
+        "application_links": "assisted_branch_or_doorstep_referral"
+      },
+      "extraction_method": "html_bs4",
+      "is_js_rendered": false,
+      "data_completeness_status": "incomplete",
+      "strict_db_sync_eligible": false,
+      "missing_fields": [
+        "age_limits",
+        "income_limits",
+        "loan_amount",
+        "repayment_tenure",
+        "processing_fees",
+        "required_documents"
+      ],
+      "validation_warnings": [
+        "IPPB acts as a Loan Lead Referrer; loan amount, tenure, fees, collateral, and eligibility terms are determined by the lending partner."
+      ],
+      "published_effective_date": null,
+      "last_updated_date": null,
+      "verified_at": "2026-12-21T17:24:03.864349+00:00"
+    },
+    {
+      "product_id": "ippb-business-loan-76809d36ce",
+      "bank": "india_post_payments_bank",
+      "bank_name": "India Post Payments Bank (IPPB)",
+      "lending_partner": "HDFC Bank",
+      "service_locations": "Pan India",
+      "referral_only_notice": "Business Loan India Post Payments Bank (IPPB) understands the importance of access to credit for businesses of all sizes. We have partnered with trusted lenders to provide you with a variety of loan options to meet your specific needs. Through our Loan Referral Services, you can explore a diverse range of financial solutions to help you achieve your business",
+      "loan_name": "IPPB Business Loan (HDFC Bank)",
+      "primary_category": "business",
+      "category_tags": [
+        "business"
+      ],
+      "description": "India Post Payments Bank (IPPB) understands the importance of access to credit for businesses of all sizes. We have partnered with trusted lenders to provide you with a variety of loan options to meet your specific needs.",
+      "loan_purpose": "Expand your existing operations",
+      "target_customers": [
+        "India Post Payments Bank (IPPB) understands the importance of access to credit for businesses of all sizes. We have partnered with trusted lenders to provide you with a variety of loan options to meet your specific needs."
+      ],
+      "eligibility_criteria": [
+        "Subject to eligibility criteria and credit appraisal set by lending partner HDFC Bank."
+      ],
+      "employment_types": [
+        "Business Owners / MSME"
+      ],
+      "credit_score_requirement": null,
+      "experience_requirement": null,
+      "age_limits": {
+        "min_age_years": null,
+        "max_age_years": null,
+        "age_at_loan_maturity": null,
+        "category_age_conditions": [],
+        "raw_text": null,
+        "data_status": "not_disclosed",
+        "source_url": "https://ippbonline.bank.in/web/ippb/business-loan"
+      },
+      "income_limits": {
+        "min_monthly_income_inr": null,
+        "min_annual_income_inr": null,
+        "max_annual_income_inr": null,
+        "raw_text": null
+      },
+      "loan_amount": {
+        "min_amount_inr": null,
+        "max_amount_inr": null,
+        "no_upper_limit": null,
+        "income_based_multiplier": null,
+        "margin_requirement": null,
+        "special_purpose_limits": [],
+        "raw_text": null
+      },
+      "interest_rate": {
+        "min_rate_pct": 10.0,
+        "max_rate_pct": 22.5,
+        "rate_type": null,
+        "benchmark": null,
+        "spread_pct": null,
+        "women_concession_pct": null,
+        "category_concessions": [],
+        "effective_date": null,
+        "raw_text": "10.00% to 22.50%",
+        "rate_slabs": [
+          {
+            "tier": null,
+            "description": "10.00% to 22.50%",
+            "min_rate_pct": 10.0,
+            "max_rate_pct": 22.5,
+            "rate_basis": "per_annum"
+          }
+        ],
+        "conflicts": []
+      },
+      "repayment_tenure": {
+        "min_months": null,
+        "max_months": null,
+        "moratorium_period": null,
+        "repayment_frequency": null,
+        "repayment_options": null,
+        "prepayment_rules": null,
+        "foreclosure_charges": null,
+        "raw_text": null
+      },
+      "processing_fees": null,
+      "charges": {
+        "processing_fees": null,
+        "documentation_charges": null,
+        "administrative_charges": null,
+        "penal_charges": null,
+        "other_charges": null,
+        "gst_applicable": null,
+        "gst_note": null,
+        "raw_text": null
+      },
+      "special_benefits": [
+        "Service locations: Pan India"
+      ],
+      "special_features": {
+        "women_concessions": [],
+        "student_concessions": [],
+        "disability_benefits": [],
+        "government_subsidies": [],
+        "special_conditions": [
+          "Referral partner: HDFC Bank",
+          "Service locations: Pan India"
+        ],
+        "tax_benefits": [],
+        "insurance_requirements": [],
+        "insurance_charges": null,
+        "terms_and_conditions": []
+      },
+      "collateral_requirements": {
+        "is_collateral_required": null,
+        "collateral_free_limit_inr": null,
+        "primary_security": null,
+        "collateral_security": null,
+        "guarantor_requirement": null,
+        "raw_text": null
+      },
+      "required_documents": [],
+      "documents_breakdown": {
+        "identity_proof": [],
+        "address_proof": [],
+        "income_proof": [],
+        "bank_statements": [],
+        "property_or_collateral_docs": [],
+        "other_documents": []
+      },
+      "application_links": [
+        "https://ippb.esthenos.com/web/lead",
+        "https://www.hdfcbank.com/personal/borrow/popular-loans"
+      ],
+      "application_info": {
+        "application_status": "online_lead_available",
+        "official_application_url": "https://ippb.esthenos.com/web/lead",
+        "alternate_application_urls": [
+          "https://www.hdfcbank.com/personal/borrow/popular-loans"
+        ],
+        "invalid_application_links": [],
+        "application_procedure": [
+          "Visit nearest Post Office or request doorstep assistance from GDS/Postman enabled with ऋृण Setu (Rin Setu) app to generate a loan lead.",
+          "Online lead submission available via IPPB referral portal: https://ippb.esthenos.com/web/lead"
+        ],
+        "branch_and_contact": {
+          "gro_details": "Mr. Mehernosh Dhamodiwala , grievance.redressal@hdfcbank.com",
+          "partner_website": "https://www.hdfcbank.com/personal/borrow/popular-loans",
+          "gro_source_url": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+        }
+      },
+      "source_urls": [
+        "https://ippbonline.bank.in/web/ippb/business-loan",
+        "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      ],
+      "source_pdfs": [],
+      "field_sources": {
+        "basic_info": "https://ippbonline.bank.in/web/ippb/business-loan",
+        "interest_rate": "https://ippbonline.bank.in/web/ippb/business-loan",
+        "application_links": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      },
+      "field_status": {
+        "description": "verified",
+        "eligibility_criteria": "partner_discretion",
+        "age_limits": "not_disclosed",
+        "income_limits": "not_disclosed",
+        "loan_amount": "not_disclosed",
+        "interest_rate": "verified",
+        "repayment_tenure": "not_disclosed",
+        "processing_fees": "not_disclosed",
+        "collateral_requirements": "not_disclosed",
+        "special_benefits": "verified",
+        "required_documents": "not_disclosed",
+        "application_links": "online_lead_available"
+      },
+      "extraction_method": "html_bs4",
+      "is_js_rendered": false,
+      "data_completeness_status": "incomplete",
+      "strict_db_sync_eligible": false,
+      "missing_fields": [
+        "age_limits",
+        "income_limits",
+        "loan_amount",
+        "repayment_tenure",
+        "processing_fees",
+        "required_documents"
+      ],
+      "validation_warnings": [
+        "IPPB acts as a Loan Lead Referrer; loan amount, tenure, fees, collateral, and eligibility terms are determined by the lending partner."
+      ],
+      "published_effective_date": null,
+      "last_updated_date": null,
+      "verified_at": "2026-12-21T17:24:03.864349+00:00"
+    },
+    {
+      "product_id": "ippb-business-loan-919914dfea",
+      "bank": "india_post_payments_bank",
+      "bank_name": "India Post Payments Bank (IPPB)",
+      "lending_partner": "Muthoot Fincorp Ltd.",
+      "service_locations": "Pan India",
+      "referral_only_notice": "Business Loan India Post Payments Bank (IPPB) understands the importance of access to credit for businesses of all sizes. We have partnered with trusted lenders to provide you with a variety of loan options to meet your specific needs. Through our Loan Referral Services, you can explore a diverse range of financial solutions to help you achieve your business",
+      "loan_name": "IPPB Business Loan (Muthoot Fincorp Ltd.)",
+      "primary_category": "business",
+      "category_tags": [
+        "business"
+      ],
+      "description": "India Post Payments Bank (IPPB) understands the importance of access to credit for businesses of all sizes. We have partnered with trusted lenders to provide you with a variety of loan options to meet your specific needs.",
+      "loan_purpose": "Expand your existing operations",
+      "target_customers": [
+        "India Post Payments Bank (IPPB) understands the importance of access to credit for businesses of all sizes. We have partnered with trusted lenders to provide you with a variety of loan options to meet your specific needs."
+      ],
+      "eligibility_criteria": [
+        "Subject to eligibility criteria and credit appraisal set by lending partner Muthoot Fincorp Ltd.."
+      ],
+      "employment_types": [
+        "Business Owners / MSME"
+      ],
+      "credit_score_requirement": null,
+      "experience_requirement": null,
+      "age_limits": {
+        "min_age_years": null,
+        "max_age_years": null,
+        "age_at_loan_maturity": null,
+        "category_age_conditions": [],
+        "raw_text": null,
+        "data_status": "not_disclosed",
+        "source_url": "https://ippbonline.bank.in/web/ippb/business-loan"
+      },
+      "income_limits": {
+        "min_monthly_income_inr": null,
+        "min_annual_income_inr": null,
+        "max_annual_income_inr": null,
+        "raw_text": null
+      },
+      "loan_amount": {
+        "min_amount_inr": null,
+        "max_amount_inr": null,
+        "no_upper_limit": null,
+        "income_based_multiplier": null,
+        "margin_requirement": null,
+        "special_purpose_limits": [],
+        "raw_text": null
+      },
+      "interest_rate": {
+        "min_rate_pct": null,
+        "max_rate_pct": 28.0,
+        "rate_type": null,
+        "benchmark": null,
+        "spread_pct": null,
+        "women_concession_pct": null,
+        "category_concessions": [],
+        "effective_date": null,
+        "raw_text": "Up to 28.00 %",
+        "rate_slabs": [
+          {
+            "tier": null,
+            "description": "Up to 28.00 %",
+            "min_rate_pct": null,
+            "max_rate_pct": 28.0,
+            "rate_basis": "per_annum"
+          }
+        ],
+        "conflicts": []
+      },
+      "repayment_tenure": {
+        "min_months": null,
+        "max_months": null,
+        "moratorium_period": null,
+        "repayment_frequency": null,
+        "repayment_options": null,
+        "prepayment_rules": null,
+        "foreclosure_charges": null,
+        "raw_text": null
+      },
+      "processing_fees": null,
+      "charges": {
+        "processing_fees": null,
+        "documentation_charges": null,
+        "administrative_charges": null,
+        "penal_charges": null,
+        "other_charges": null,
+        "gst_applicable": null,
+        "gst_note": null,
+        "raw_text": null
+      },
+      "special_benefits": [
+        "Service locations: Pan India"
+      ],
+      "special_features": {
+        "women_concessions": [],
+        "student_concessions": [],
+        "disability_benefits": [],
+        "government_subsidies": [],
+        "special_conditions": [
+          "Referral partner: Muthoot Fincorp Ltd.",
+          "Service locations: Pan India"
+        ],
+        "tax_benefits": [],
+        "insurance_requirements": [],
+        "insurance_charges": null,
+        "terms_and_conditions": []
+      },
+      "collateral_requirements": {
+        "is_collateral_required": null,
+        "collateral_free_limit_inr": null,
+        "primary_security": null,
+        "collateral_security": null,
+        "guarantor_requirement": null,
+        "raw_text": null
+      },
+      "required_documents": [],
+      "documents_breakdown": {
+        "identity_proof": [],
+        "address_proof": [],
+        "income_proof": [],
+        "bank_statements": [],
+        "property_or_collateral_docs": [],
+        "other_documents": []
+      },
+      "application_links": [
+        "https://ippb.esthenos.com/web/lead",
+        "https://muthootfincorp.com/regulatory-and-compliance"
+      ],
+      "application_info": {
+        "application_status": "online_lead_available",
+        "official_application_url": "https://ippb.esthenos.com/web/lead",
+        "alternate_application_urls": [
+          "https://muthootfincorp.com/regulatory-and-compliance"
+        ],
+        "invalid_application_links": [],
+        "application_procedure": [
+          "Visit nearest Post Office or request doorstep assistance from GDS/Postman enabled with ऋृण Setu (Rin Setu) app to generate a loan lead.",
+          "Online lead submission available via IPPB referral portal: https://ippb.esthenos.com/web/lead"
+        ],
+        "branch_and_contact": {
+          "gro_details": "Ms. Julia Mathew, Ph: 0471- 4911626, julia.mathew@muthoot.com",
+          "partner_website": "https://muthootfincorp.com/regulatory-and-compliance",
+          "gro_source_url": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+        }
+      },
+      "source_urls": [
+        "https://ippbonline.bank.in/web/ippb/business-loan",
+        "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      ],
+      "source_pdfs": [],
+      "field_sources": {
+        "basic_info": "https://ippbonline.bank.in/web/ippb/business-loan",
+        "interest_rate": "https://ippbonline.bank.in/web/ippb/business-loan",
+        "application_links": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      },
+      "field_status": {
+        "description": "verified",
+        "eligibility_criteria": "partner_discretion",
+        "age_limits": "not_disclosed",
+        "income_limits": "not_disclosed",
+        "loan_amount": "not_disclosed",
+        "interest_rate": "verified",
+        "repayment_tenure": "not_disclosed",
+        "processing_fees": "not_disclosed",
+        "collateral_requirements": "not_disclosed",
+        "special_benefits": "verified",
+        "required_documents": "not_disclosed",
+        "application_links": "online_lead_available"
+      },
+      "extraction_method": "html_bs4",
+      "is_js_rendered": false,
+      "data_completeness_status": "incomplete",
+      "strict_db_sync_eligible": false,
+      "missing_fields": [
+        "age_limits",
+        "income_limits",
+        "loan_amount",
+        "repayment_tenure",
+        "processing_fees",
+        "required_documents"
+      ],
+      "validation_warnings": [
+        "IPPB acts as a Loan Lead Referrer; loan amount, tenure, fees, collateral, and eligibility terms are determined by the lending partner."
+      ],
+      "published_effective_date": null,
+      "last_updated_date": null,
+      "verified_at": "2026-12-21T17:24:03.864349+00:00"
+    },
+    {
+      "product_id": "ippb-gold-loan-b6c88c890f",
+      "bank": "india_post_payments_bank",
+      "bank_name": "India Post Payments Bank (IPPB)",
+      "lending_partner": "HDFC Bank",
+      "service_locations": "Pan India",
+      "referral_only_notice": "Gold Loan Do you have gold sitting idle that could be helping you achieve your financial goals? Then let your gold unlock the value and provide you with the funds you need for various purposes, including: Personal expenses, Business ventures, Education, any other financial requirement. Select Lending Partner Interest Rate Service Locations HDFC Bank HDFC Ban",
+      "loan_name": "IPPB Gold Loan (HDFC Bank)",
+      "primary_category": "gold",
+      "category_tags": [
+        "gold"
+      ],
+      "description": "Do you have gold sitting idle that could be helping you achieve your financial goals? Then let your gold unlock the value and provide you with the funds you need for various purposes, including: Personal expenses, Business ventures, Education, any other financial requirement.",
+      "loan_purpose": "Do you have gold sitting idle that could be helping you achieve your financial goals? Then let your gold unlock the value and provide you with the funds you need for various purposes, including: Personal expenses, Business ventures, Education, any other financial requirement.",
+      "target_customers": [],
+      "eligibility_criteria": [
+        "Subject to eligibility criteria and credit appraisal set by lending partner HDFC Bank."
+      ],
+      "employment_types": [
+        "Business Owners / MSME"
+      ],
+      "credit_score_requirement": null,
+      "experience_requirement": null,
+      "age_limits": {
+        "min_age_years": null,
+        "max_age_years": null,
+        "age_at_loan_maturity": null,
+        "category_age_conditions": [],
+        "raw_text": null,
+        "data_status": "not_disclosed",
+        "source_url": "https://ippbonline.bank.in/web/ippb/gold-loan"
+      },
+      "income_limits": {
+        "min_monthly_income_inr": null,
+        "min_annual_income_inr": null,
+        "max_annual_income_inr": null,
+        "raw_text": null
+      },
+      "loan_amount": {
+        "min_amount_inr": null,
+        "max_amount_inr": null,
+        "no_upper_limit": null,
+        "income_based_multiplier": null,
+        "margin_requirement": null,
+        "special_purpose_limits": [],
+        "raw_text": null
+      },
+      "interest_rate": {
+        "min_rate_pct": 8.3,
+        "max_rate_pct": 16.55,
+        "rate_type": null,
+        "benchmark": null,
+        "spread_pct": null,
+        "women_concession_pct": null,
+        "category_concessions": [],
+        "effective_date": null,
+        "raw_text": "8.30% to 16.55%",
+        "rate_slabs": [
+          {
+            "tier": null,
+            "description": "8.30% to 16.55%",
+            "min_rate_pct": 8.3,
+            "max_rate_pct": 16.55,
+            "rate_basis": "per_annum"
+          }
+        ],
+        "conflicts": []
+      },
+      "repayment_tenure": {
+        "min_months": null,
+        "max_months": null,
+        "moratorium_period": null,
+        "repayment_frequency": null,
+        "repayment_options": null,
+        "prepayment_rules": null,
+        "foreclosure_charges": null,
+        "raw_text": null
+      },
+      "processing_fees": null,
+      "charges": {
+        "processing_fees": null,
+        "documentation_charges": null,
+        "administrative_charges": null,
+        "penal_charges": null,
+        "other_charges": null,
+        "gst_applicable": null,
+        "gst_note": null,
+        "raw_text": null
+      },
+      "special_benefits": [
+        "Service locations: Pan India"
+      ],
+      "special_features": {
+        "women_concessions": [],
+        "student_concessions": [],
+        "disability_benefits": [],
+        "government_subsidies": [],
+        "special_conditions": [
+          "Referral partner: HDFC Bank",
+          "Service locations: Pan India"
+        ],
+        "tax_benefits": [],
+        "insurance_requirements": [],
+        "insurance_charges": null,
+        "terms_and_conditions": []
+      },
+      "collateral_requirements": {
+        "is_collateral_required": null,
+        "collateral_free_limit_inr": null,
+        "primary_security": null,
+        "collateral_security": null,
+        "guarantor_requirement": null,
+        "raw_text": null
+      },
+      "required_documents": [],
+      "documents_breakdown": {
+        "identity_proof": [],
+        "address_proof": [],
+        "income_proof": [],
+        "bank_statements": [],
+        "property_or_collateral_docs": [],
+        "other_documents": []
+      },
+      "application_links": [
+        "https://www.hdfcbank.com/personal/borrow/popular-loans"
+      ],
+      "application_info": {
+        "application_status": "assisted_branch_or_doorstep_referral",
+        "official_application_url": "https://www.hdfcbank.com/personal/borrow/popular-loans",
+        "alternate_application_urls": [],
+        "invalid_application_links": [],
+        "application_procedure": [
+          "Visit nearest Post Office or request doorstep assistance from GDS/Postman enabled with ऋृण Setu (Rin Setu) app to generate a loan lead.",
+          "Or use self-service through the IPPB Mobile Banking App."
+        ],
+        "branch_and_contact": {
+          "gro_details": "Mr. Mehernosh Dhamodiwala , grievance.redressal@hdfcbank.com",
+          "partner_website": "https://www.hdfcbank.com/personal/borrow/popular-loans",
+          "gro_source_url": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+        }
+      },
+      "source_urls": [
+        "https://ippbonline.bank.in/web/ippb/gold-loan",
+        "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      ],
+      "source_pdfs": [],
+      "field_sources": {
+        "basic_info": "https://ippbonline.bank.in/web/ippb/gold-loan",
+        "interest_rate": "https://ippbonline.bank.in/web/ippb/gold-loan",
+        "application_links": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      },
+      "field_status": {
+        "description": "verified",
+        "eligibility_criteria": "partner_discretion",
+        "age_limits": "not_disclosed",
+        "income_limits": "not_disclosed",
+        "loan_amount": "not_disclosed",
+        "interest_rate": "verified",
+        "repayment_tenure": "not_disclosed",
+        "processing_fees": "not_disclosed",
+        "collateral_requirements": "not_disclosed",
+        "special_benefits": "verified",
+        "required_documents": "not_disclosed",
+        "application_links": "assisted_branch_or_doorstep_referral"
+      },
+      "extraction_method": "html_bs4",
+      "is_js_rendered": false,
+      "data_completeness_status": "incomplete",
+      "strict_db_sync_eligible": false,
+      "missing_fields": [
+        "age_limits",
+        "income_limits",
+        "loan_amount",
+        "repayment_tenure",
+        "processing_fees",
+        "required_documents"
+      ],
+      "validation_warnings": [
+        "IPPB acts as a Loan Lead Referrer; loan amount, tenure, fees, collateral, and eligibility terms are determined by the lending partner."
+      ],
+      "published_effective_date": null,
+      "last_updated_date": null,
+      "verified_at": "2026-12-21T17:24:03.864349+00:00"
+    },
+    {
+      "product_id": "ippb-gold-loan-f54ef905c6",
+      "bank": "india_post_payments_bank",
+      "bank_name": "India Post Payments Bank (IPPB)",
+      "lending_partner": "Muthoot Fincorp Ltd.",
+      "service_locations": "Pan India",
+      "referral_only_notice": "Gold Loan Do you have gold sitting idle that could be helping you achieve your financial goals? Then let your gold unlock the value and provide you with the funds you need for various purposes, including: Personal expenses, Business ventures, Education, any other financial requirement. Select Lending Partner Interest Rate Service Locations HDFC Bank HDFC Ban",
+      "loan_name": "IPPB Gold Loan (Muthoot Fincorp Ltd.)",
+      "primary_category": "gold",
+      "category_tags": [
+        "gold"
+      ],
+      "description": "Do you have gold sitting idle that could be helping you achieve your financial goals? Then let your gold unlock the value and provide you with the funds you need for various purposes, including: Personal expenses, Business ventures, Education, any other financial requirement.",
+      "loan_purpose": "Do you have gold sitting idle that could be helping you achieve your financial goals? Then let your gold unlock the value and provide you with the funds you need for various purposes, including: Personal expenses, Business ventures, Education, any other financial requirement.",
+      "target_customers": [],
+      "eligibility_criteria": [
+        "Subject to eligibility criteria and credit appraisal set by lending partner Muthoot Fincorp Ltd.."
+      ],
+      "employment_types": [
+        "Business Owners / MSME"
+      ],
+      "credit_score_requirement": null,
+      "experience_requirement": null,
+      "age_limits": {
+        "min_age_years": null,
+        "max_age_years": null,
+        "age_at_loan_maturity": null,
+        "category_age_conditions": [],
+        "raw_text": null,
+        "data_status": "not_disclosed",
+        "source_url": "https://ippbonline.bank.in/web/ippb/gold-loan"
+      },
+      "income_limits": {
+        "min_monthly_income_inr": null,
+        "min_annual_income_inr": null,
+        "max_annual_income_inr": null,
+        "raw_text": null
+      },
+      "loan_amount": {
+        "min_amount_inr": null,
+        "max_amount_inr": null,
+        "no_upper_limit": null,
+        "income_based_multiplier": null,
+        "margin_requirement": null,
+        "special_purpose_limits": [],
+        "raw_text": null
+      },
+      "interest_rate": {
+        "min_rate_pct": 10.95,
+        "max_rate_pct": 24.0,
+        "rate_type": null,
+        "benchmark": null,
+        "spread_pct": null,
+        "women_concession_pct": null,
+        "category_concessions": [],
+        "effective_date": null,
+        "raw_text": "10.95% to 24%",
+        "rate_slabs": [
+          {
+            "tier": null,
+            "description": "10.95% to 24%",
+            "min_rate_pct": 10.95,
+            "max_rate_pct": 24.0,
+            "rate_basis": "per_annum"
+          }
+        ],
+        "conflicts": []
+      },
+      "repayment_tenure": {
+        "min_months": null,
+        "max_months": null,
+        "moratorium_period": null,
+        "repayment_frequency": null,
+        "repayment_options": null,
+        "prepayment_rules": null,
+        "foreclosure_charges": null,
+        "raw_text": null
+      },
+      "processing_fees": null,
+      "charges": {
+        "processing_fees": null,
+        "documentation_charges": null,
+        "administrative_charges": null,
+        "penal_charges": null,
+        "other_charges": null,
+        "gst_applicable": null,
+        "gst_note": null,
+        "raw_text": null
+      },
+      "special_benefits": [
+        "Service locations: Pan India"
+      ],
+      "special_features": {
+        "women_concessions": [],
+        "student_concessions": [],
+        "disability_benefits": [],
+        "government_subsidies": [],
+        "special_conditions": [
+          "Referral partner: Muthoot Fincorp Ltd.",
+          "Service locations: Pan India"
+        ],
+        "tax_benefits": [],
+        "insurance_requirements": [],
+        "insurance_charges": null,
+        "terms_and_conditions": []
+      },
+      "collateral_requirements": {
+        "is_collateral_required": null,
+        "collateral_free_limit_inr": null,
+        "primary_security": null,
+        "collateral_security": null,
+        "guarantor_requirement": null,
+        "raw_text": null
+      },
+      "required_documents": [],
+      "documents_breakdown": {
+        "identity_proof": [],
+        "address_proof": [],
+        "income_proof": [],
+        "bank_statements": [],
+        "property_or_collateral_docs": [],
+        "other_documents": []
+      },
+      "application_links": [
+        "https://muthootfincorp.com/regulatory-and-compliance"
+      ],
+      "application_info": {
+        "application_status": "assisted_branch_or_doorstep_referral",
+        "official_application_url": "https://muthootfincorp.com/regulatory-and-compliance",
+        "alternate_application_urls": [],
+        "invalid_application_links": [],
+        "application_procedure": [
+          "Visit nearest Post Office or request doorstep assistance from GDS/Postman enabled with ऋृण Setu (Rin Setu) app to generate a loan lead.",
+          "Or use self-service through the IPPB Mobile Banking App."
+        ],
+        "branch_and_contact": {
+          "gro_details": "Ms. Julia Mathew, Ph: 0471- 4911626, julia.mathew@muthoot.com",
+          "partner_website": "https://muthootfincorp.com/regulatory-and-compliance",
+          "gro_source_url": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+        }
+      },
+      "source_urls": [
+        "https://ippbonline.bank.in/web/ippb/gold-loan",
+        "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      ],
+      "source_pdfs": [],
+      "field_sources": {
+        "basic_info": "https://ippbonline.bank.in/web/ippb/gold-loan",
+        "interest_rate": "https://ippbonline.bank.in/web/ippb/gold-loan",
+        "application_links": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      },
+      "field_status": {
+        "description": "verified",
+        "eligibility_criteria": "partner_discretion",
+        "age_limits": "not_disclosed",
+        "income_limits": "not_disclosed",
+        "loan_amount": "not_disclosed",
+        "interest_rate": "verified",
+        "repayment_tenure": "not_disclosed",
+        "processing_fees": "not_disclosed",
+        "collateral_requirements": "not_disclosed",
+        "special_benefits": "verified",
+        "required_documents": "not_disclosed",
+        "application_links": "assisted_branch_or_doorstep_referral"
+      },
+      "extraction_method": "html_bs4",
+      "is_js_rendered": false,
+      "data_completeness_status": "incomplete",
+      "strict_db_sync_eligible": false,
+      "missing_fields": [
+        "age_limits",
+        "income_limits",
+        "loan_amount",
+        "repayment_tenure",
+        "processing_fees",
+        "required_documents"
+      ],
+      "validation_warnings": [
+        "IPPB acts as a Loan Lead Referrer; loan amount, tenure, fees, collateral, and eligibility terms are determined by the lending partner."
+      ],
+      "published_effective_date": null,
+      "last_updated_date": null,
+      "verified_at": "2026-12-21T17:24:03.864349+00:00"
+    },
+    {
+      "product_id": "ippb-home-loan-6b4f3af3e9",
+      "bank": "india_post_payments_bank",
+      "bank_name": "India Post Payments Bank (IPPB)",
+      "lending_partner": "Aadhar Housing Finance",
+      "service_locations": null,
+      "referral_only_notice": "Home Loan IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations. Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be availed against residential properties for personal/business purposes. Home Loans a",
+      "loan_name": "IPPB Home Loan (Aadhar Housing Finance)",
+      "primary_category": "home",
+      "category_tags": [
+        "home"
+      ],
+      "description": "IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations.",
+      "loan_purpose": "Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be availed against residential properties for personal/business purposes.",
+      "target_customers": [
+        "IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations.",
+        "Home Loans are available to salaried individuals, professionals, and self-employed individuals meeting the eligibility criteria set by our partner housing finance companies."
+      ],
+      "eligibility_criteria": [
+        "Home Loan IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations. Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be availed against residential properties for",
+        "Subject to eligibility criteria and credit appraisal set by lending partner Aadhar Housing Finance."
+      ],
+      "employment_types": [
+        "Salaried",
+        "Professionals",
+        "Self-Employed",
+        "Business Owners / MSME"
+      ],
+      "credit_score_requirement": null,
+      "experience_requirement": null,
+      "age_limits": {
+        "min_age_years": null,
+        "max_age_years": null,
+        "age_at_loan_maturity": null,
+        "category_age_conditions": [],
+        "raw_text": null,
+        "data_status": "not_disclosed",
+        "source_url": "https://ippbonline.bank.in/web/ippb/home-loan"
+      },
+      "income_limits": {
+        "min_monthly_income_inr": null,
+        "min_annual_income_inr": null,
+        "max_annual_income_inr": null,
+        "raw_text": null
+      },
+      "loan_amount": {
+        "min_amount_inr": null,
+        "max_amount_inr": null,
+        "no_upper_limit": null,
+        "income_based_multiplier": null,
+        "margin_requirement": null,
+        "special_purpose_limits": [],
+        "raw_text": null
+      },
+      "interest_rate": {
+        "min_rate_pct": 12.0,
+        "max_rate_pct": null,
+        "rate_type": null,
+        "benchmark": null,
+        "spread_pct": null,
+        "women_concession_pct": null,
+        "category_concessions": [],
+        "effective_date": null,
+        "raw_text": "Home Loan 12% and above",
+        "rate_slabs": [
+          {
+            "tier": null,
+            "description": "Home Loan 12% and above",
+            "min_rate_pct": 12.0,
+            "max_rate_pct": null,
+            "rate_basis": "per_annum"
+          }
+        ],
+        "conflicts": []
+      },
+      "repayment_tenure": {
+        "min_months": null,
+        "max_months": null,
+        "moratorium_period": null,
+        "repayment_frequency": null,
+        "repayment_options": null,
+        "prepayment_rules": null,
+        "foreclosure_charges": null,
+        "raw_text": null
+      },
+      "processing_fees": null,
+      "charges": {
+        "processing_fees": null,
+        "documentation_charges": null,
+        "administrative_charges": null,
+        "penal_charges": null,
+        "other_charges": null,
+        "gst_applicable": null,
+        "gst_note": null,
+        "raw_text": null
+      },
+      "special_benefits": [
+        "Home Loan IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations. Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be ava",
+        "IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations."
+      ],
+      "special_features": {
+        "women_concessions": [],
+        "student_concessions": [],
+        "disability_benefits": [],
+        "government_subsidies": [],
+        "special_conditions": [
+          "Referral partner: Aadhar Housing Finance"
+        ],
+        "tax_benefits": [],
+        "insurance_requirements": [],
+        "insurance_charges": null,
+        "terms_and_conditions": []
+      },
+      "collateral_requirements": {
+        "is_collateral_required": null,
+        "collateral_free_limit_inr": null,
+        "primary_security": null,
+        "collateral_security": null,
+        "guarantor_requirement": null,
+        "raw_text": null
+      },
+      "required_documents": [],
+      "documents_breakdown": {
+        "identity_proof": [],
+        "address_proof": [],
+        "income_proof": [],
+        "bank_statements": [],
+        "property_or_collateral_docs": [],
+        "other_documents": []
+      },
+      "application_links": [
+        "https://aadharhousing.com/"
+      ],
+      "application_info": {
+        "application_status": "assisted_branch_or_doorstep_referral",
+        "official_application_url": "https://aadharhousing.com/",
+        "alternate_application_urls": [],
+        "invalid_application_links": [],
+        "application_procedure": [
+          "Visit nearest Post Office or request doorstep assistance from GDS/Postman enabled with ऋृण Setu (Rin Setu) app to generate a loan lead.",
+          "Or use self-service through the IPPB Mobile Banking App."
+        ],
+        "branch_and_contact": {
+          "gro_details": "Mr. Balaji KV, grievanceredressal.officer@aadharhousing.com",
+          "partner_website": "https://aadharhousing.com/",
+          "gro_source_url": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+        }
+      },
+      "source_urls": [
+        "https://ippbonline.bank.in/web/ippb/home-loan",
+        "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      ],
+      "source_pdfs": [],
+      "field_sources": {
+        "basic_info": "https://ippbonline.bank.in/web/ippb/home-loan",
+        "interest_rate": "https://ippbonline.bank.in/web/ippb/home-loan",
+        "application_links": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      },
+      "field_status": {
+        "description": "verified",
+        "eligibility_criteria": "partner_discretion",
+        "age_limits": "not_disclosed",
+        "income_limits": "not_disclosed",
+        "loan_amount": "not_disclosed",
+        "interest_rate": "verified",
+        "repayment_tenure": "not_disclosed",
+        "processing_fees": "not_disclosed",
+        "collateral_requirements": "not_disclosed",
+        "special_benefits": "verified",
+        "required_documents": "not_disclosed",
+        "application_links": "assisted_branch_or_doorstep_referral"
+      },
+      "extraction_method": "html_bs4",
+      "is_js_rendered": false,
+      "data_completeness_status": "incomplete",
+      "strict_db_sync_eligible": false,
+      "missing_fields": [
+        "age_limits",
+        "income_limits",
+        "loan_amount",
+        "repayment_tenure",
+        "processing_fees",
+        "required_documents"
+      ],
+      "validation_warnings": [
+        "IPPB acts as a Loan Lead Referrer; loan amount, tenure, fees, collateral, and eligibility terms are determined by the lending partner."
+      ],
+      "published_effective_date": null,
+      "last_updated_date": null,
+      "verified_at": "2026-12-21T17:24:03.864349+00:00"
+    },
+    {
+      "product_id": "ippb-home-loan-1fc972e588",
+      "bank": "india_post_payments_bank",
+      "bank_name": "India Post Payments Bank (IPPB)",
+      "lending_partner": "Aavas Financiers Ltd.",
+      "service_locations": null,
+      "referral_only_notice": "Home Loan IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations. Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be availed against residential properties for personal/business purposes. Home Loans a",
+      "loan_name": "IPPB Home Loan (Aavas Financiers Ltd.)",
+      "primary_category": "home",
+      "category_tags": [
+        "home"
+      ],
+      "description": "IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations.",
+      "loan_purpose": "Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be availed against residential properties for personal/business purposes.",
+      "target_customers": [
+        "IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations.",
+        "Home Loans are available to salaried individuals, professionals, and self-employed individuals meeting the eligibility criteria set by our partner housing finance companies."
+      ],
+      "eligibility_criteria": [
+        "Home Loan IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations. Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be availed against residential properties for",
+        "Subject to eligibility criteria and credit appraisal set by lending partner Aavas Financiers Ltd.."
+      ],
+      "employment_types": [
+        "Salaried",
+        "Professionals",
+        "Self-Employed",
+        "Business Owners / MSME"
+      ],
+      "credit_score_requirement": null,
+      "experience_requirement": null,
+      "age_limits": {
+        "min_age_years": null,
+        "max_age_years": null,
+        "age_at_loan_maturity": null,
+        "category_age_conditions": [],
+        "raw_text": null,
+        "data_status": "not_disclosed",
+        "source_url": "https://ippbonline.bank.in/web/ippb/home-loan"
+      },
+      "income_limits": {
+        "min_monthly_income_inr": null,
+        "min_annual_income_inr": null,
+        "max_annual_income_inr": null,
+        "raw_text": null
+      },
+      "loan_amount": {
+        "min_amount_inr": null,
+        "max_amount_inr": null,
+        "no_upper_limit": null,
+        "income_based_multiplier": null,
+        "margin_requirement": null,
+        "special_purpose_limits": [],
+        "raw_text": null
+      },
+      "interest_rate": {
+        "min_rate_pct": 10.0,
+        "max_rate_pct": 14.0,
+        "rate_type": null,
+        "benchmark": null,
+        "spread_pct": null,
+        "women_concession_pct": null,
+        "category_concessions": [],
+        "effective_date": null,
+        "raw_text": "Home Loan 10%-14%",
+        "rate_slabs": [
+          {
+            "tier": null,
+            "description": "Home Loan 10%-14%",
+            "min_rate_pct": 10.0,
+            "max_rate_pct": 14.0,
+            "rate_basis": "per_annum"
+          }
+        ],
+        "conflicts": []
+      },
+      "repayment_tenure": {
+        "min_months": null,
+        "max_months": null,
+        "moratorium_period": null,
+        "repayment_frequency": null,
+        "repayment_options": null,
+        "prepayment_rules": null,
+        "foreclosure_charges": null,
+        "raw_text": null
+      },
+      "processing_fees": null,
+      "charges": {
+        "processing_fees": null,
+        "documentation_charges": null,
+        "administrative_charges": null,
+        "penal_charges": null,
+        "other_charges": null,
+        "gst_applicable": null,
+        "gst_note": null,
+        "raw_text": null
+      },
+      "special_benefits": [
+        "Home Loan IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations. Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be ava",
+        "IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations."
+      ],
+      "special_features": {
+        "women_concessions": [],
+        "student_concessions": [],
+        "disability_benefits": [],
+        "government_subsidies": [],
+        "special_conditions": [
+          "Referral partner: Aavas Financiers Ltd."
+        ],
+        "tax_benefits": [],
+        "insurance_requirements": [],
+        "insurance_charges": null,
+        "terms_and_conditions": []
+      },
+      "collateral_requirements": {
+        "is_collateral_required": null,
+        "collateral_free_limit_inr": null,
+        "primary_security": null,
+        "collateral_security": null,
+        "guarantor_requirement": null,
+        "raw_text": null
+      },
+      "required_documents": [],
+      "documents_breakdown": {
+        "identity_proof": [],
+        "address_proof": [],
+        "income_proof": [],
+        "bank_statements": [],
+        "property_or_collateral_docs": [],
+        "other_documents": []
+      },
+      "application_links": [
+        "https://www.aavas.in"
+      ],
+      "application_info": {
+        "application_status": "assisted_branch_or_doorstep_referral",
+        "official_application_url": "https://www.aavas.in",
+        "alternate_application_urls": [],
+        "invalid_application_links": [],
+        "application_procedure": [
+          "Visit nearest Post Office or request doorstep assistance from GDS/Postman enabled with ऋृण Setu (Rin Setu) app to generate a loan lead.",
+          "Or use self-service through the IPPB Mobile Banking App."
+        ],
+        "branch_and_contact": {
+          "gro_details": "Ms Pratibha Sharma, Ph: +91 141 4659230 https://www.aavas.in/resource/grievance-redressal-policy",
+          "partner_website": "https://www.aavas.in",
+          "gro_source_url": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+        }
+      },
+      "source_urls": [
+        "https://ippbonline.bank.in/web/ippb/home-loan",
+        "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      ],
+      "source_pdfs": [],
+      "field_sources": {
+        "basic_info": "https://ippbonline.bank.in/web/ippb/home-loan",
+        "interest_rate": "https://ippbonline.bank.in/web/ippb/home-loan",
+        "application_links": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      },
+      "field_status": {
+        "description": "verified",
+        "eligibility_criteria": "partner_discretion",
+        "age_limits": "not_disclosed",
+        "income_limits": "not_disclosed",
+        "loan_amount": "not_disclosed",
+        "interest_rate": "verified",
+        "repayment_tenure": "not_disclosed",
+        "processing_fees": "not_disclosed",
+        "collateral_requirements": "not_disclosed",
+        "special_benefits": "verified",
+        "required_documents": "not_disclosed",
+        "application_links": "assisted_branch_or_doorstep_referral"
+      },
+      "extraction_method": "html_bs4",
+      "is_js_rendered": false,
+      "data_completeness_status": "incomplete",
+      "strict_db_sync_eligible": false,
+      "missing_fields": [
+        "age_limits",
+        "income_limits",
+        "loan_amount",
+        "repayment_tenure",
+        "processing_fees",
+        "required_documents"
+      ],
+      "validation_warnings": [
+        "IPPB acts as a Loan Lead Referrer; loan amount, tenure, fees, collateral, and eligibility terms are determined by the lending partner."
+      ],
+      "published_effective_date": null,
+      "last_updated_date": null,
+      "verified_at": "2026-12-21T17:24:03.864349+00:00"
+    },
+    {
+      "product_id": "ippb-home-loan-442b4700f9",
+      "bank": "india_post_payments_bank",
+      "bank_name": "India Post Payments Bank (IPPB)",
+      "lending_partner": "HDFC Bank",
+      "service_locations": null,
+      "referral_only_notice": "Home Loan IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations. Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be availed against residential properties for personal/business purposes. Home Loans a",
+      "loan_name": "IPPB Home Loan (HDFC Bank)",
+      "primary_category": "home",
+      "category_tags": [
+        "home"
+      ],
+      "description": "IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations.",
+      "loan_purpose": "Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be availed against residential properties for personal/business purposes.",
+      "target_customers": [
+        "IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations.",
+        "Home Loans are available to salaried individuals, professionals, and self-employed individuals meeting the eligibility criteria set by our partner housing finance companies."
+      ],
+      "eligibility_criteria": [
+        "Home Loan IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations. Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be availed against residential properties for",
+        "Subject to eligibility criteria and credit appraisal set by lending partner HDFC Bank."
+      ],
+      "employment_types": [
+        "Salaried",
+        "Professionals",
+        "Self-Employed",
+        "Business Owners / MSME"
+      ],
+      "credit_score_requirement": null,
+      "experience_requirement": null,
+      "age_limits": {
+        "min_age_years": null,
+        "max_age_years": null,
+        "age_at_loan_maturity": null,
+        "category_age_conditions": [],
+        "raw_text": null,
+        "data_status": "not_disclosed",
+        "source_url": "https://ippbonline.bank.in/web/ippb/home-loan"
+      },
+      "income_limits": {
+        "min_monthly_income_inr": null,
+        "min_annual_income_inr": null,
+        "max_annual_income_inr": null,
+        "raw_text": null
+      },
+      "loan_amount": {
+        "min_amount_inr": null,
+        "max_amount_inr": null,
+        "no_upper_limit": null,
+        "income_based_multiplier": null,
+        "margin_requirement": null,
+        "special_purpose_limits": [],
+        "raw_text": null
+      },
+      "interest_rate": {
+        "min_rate_pct": 8.5,
+        "max_rate_pct": 10.0,
+        "rate_type": null,
+        "benchmark": null,
+        "spread_pct": null,
+        "women_concession_pct": null,
+        "category_concessions": [],
+        "effective_date": null,
+        "raw_text": "8.50% to 10.00%",
+        "rate_slabs": [
+          {
+            "tier": null,
+            "description": "8.50% to 10.00%",
+            "min_rate_pct": 8.5,
+            "max_rate_pct": 10.0,
+            "rate_basis": "per_annum"
+          }
+        ],
+        "conflicts": []
+      },
+      "repayment_tenure": {
+        "min_months": null,
+        "max_months": null,
+        "moratorium_period": null,
+        "repayment_frequency": null,
+        "repayment_options": null,
+        "prepayment_rules": null,
+        "foreclosure_charges": null,
+        "raw_text": null
+      },
+      "processing_fees": null,
+      "charges": {
+        "processing_fees": null,
+        "documentation_charges": null,
+        "administrative_charges": null,
+        "penal_charges": null,
+        "other_charges": null,
+        "gst_applicable": null,
+        "gst_note": null,
+        "raw_text": null
+      },
+      "special_benefits": [
+        "Home Loan IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations. Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be ava",
+        "IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations."
+      ],
+      "special_features": {
+        "women_concessions": [],
+        "student_concessions": [],
+        "disability_benefits": [],
+        "government_subsidies": [],
+        "special_conditions": [
+          "Referral partner: HDFC Bank"
+        ],
+        "tax_benefits": [],
+        "insurance_requirements": [],
+        "insurance_charges": null,
+        "terms_and_conditions": []
+      },
+      "collateral_requirements": {
+        "is_collateral_required": null,
+        "collateral_free_limit_inr": null,
+        "primary_security": null,
+        "collateral_security": null,
+        "guarantor_requirement": null,
+        "raw_text": null
+      },
+      "required_documents": [],
+      "documents_breakdown": {
+        "identity_proof": [],
+        "address_proof": [],
+        "income_proof": [],
+        "bank_statements": [],
+        "property_or_collateral_docs": [],
+        "other_documents": []
+      },
+      "application_links": [
+        "https://www.hdfcbank.com/personal/borrow/popular-loans"
+      ],
+      "application_info": {
+        "application_status": "offline_assisted_lead_only",
+        "official_application_url": "https://www.hdfcbank.com/personal/borrow/popular-loans",
+        "alternate_application_urls": [],
+        "invalid_application_links": [],
+        "application_procedure": [
+          "Visit nearest Post Office or request doorstep assistance from GDS/Postman enabled with ऋृण Setu (Rin Setu) app to generate a loan lead.",
+          "HDFC Bank is marked (*) as offline/assisted lead generation only (not available for online lead generation on IPPB portal)."
+        ],
+        "branch_and_contact": {
+          "gro_details": "Mr. Mehernosh Dhamodiwala , grievance.redressal@hdfcbank.com",
+          "partner_website": "https://www.hdfcbank.com/personal/borrow/popular-loans",
+          "gro_source_url": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+        }
+      },
+      "source_urls": [
+        "https://ippbonline.bank.in/web/ippb/home-loan",
+        "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      ],
+      "source_pdfs": [],
+      "field_sources": {
+        "basic_info": "https://ippbonline.bank.in/web/ippb/home-loan",
+        "interest_rate": "https://ippbonline.bank.in/web/ippb/home-loan",
+        "application_links": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      },
+      "field_status": {
+        "description": "verified",
+        "eligibility_criteria": "partner_discretion",
+        "age_limits": "not_disclosed",
+        "income_limits": "not_disclosed",
+        "loan_amount": "not_disclosed",
+        "interest_rate": "verified",
+        "repayment_tenure": "not_disclosed",
+        "processing_fees": "not_disclosed",
+        "collateral_requirements": "not_disclosed",
+        "special_benefits": "verified",
+        "required_documents": "not_disclosed",
+        "application_links": "offline_assisted_lead_only"
+      },
+      "extraction_method": "html_bs4",
+      "is_js_rendered": false,
+      "data_completeness_status": "incomplete",
+      "strict_db_sync_eligible": false,
+      "missing_fields": [
+        "age_limits",
+        "income_limits",
+        "loan_amount",
+        "repayment_tenure",
+        "processing_fees",
+        "required_documents"
+      ],
+      "validation_warnings": [
+        "IPPB acts as a Loan Lead Referrer; loan amount, tenure, fees, collateral, and eligibility terms are determined by the lending partner."
+      ],
+      "published_effective_date": null,
+      "last_updated_date": null,
+      "verified_at": "2026-12-21T17:24:03.864349+00:00"
+    },
+    {
+      "product_id": "ippb-home-loan-8797bd3d58",
+      "bank": "india_post_payments_bank",
+      "bank_name": "India Post Payments Bank (IPPB)",
+      "lending_partner": "Homefirst Finance",
+      "service_locations": null,
+      "referral_only_notice": "Home Loan IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations. Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be availed against residential properties for personal/business purposes. Home Loans a",
+      "loan_name": "IPPB Home Loan (Homefirst Finance)",
+      "primary_category": "home",
+      "category_tags": [
+        "home"
+      ],
+      "description": "IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations.",
+      "loan_purpose": "Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be availed against residential properties for personal/business purposes.",
+      "target_customers": [
+        "IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations.",
+        "Home Loans are available to salaried individuals, professionals, and self-employed individuals meeting the eligibility criteria set by our partner housing finance companies."
+      ],
+      "eligibility_criteria": [
+        "Home Loan IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations. Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be availed against residential properties for",
+        "Subject to eligibility criteria and credit appraisal set by lending partner Homefirst Finance."
+      ],
+      "employment_types": [
+        "Salaried",
+        "Professionals",
+        "Self-Employed",
+        "Business Owners / MSME"
+      ],
+      "credit_score_requirement": null,
+      "experience_requirement": null,
+      "age_limits": {
+        "min_age_years": null,
+        "max_age_years": null,
+        "age_at_loan_maturity": null,
+        "category_age_conditions": [],
+        "raw_text": null,
+        "data_status": "not_disclosed",
+        "source_url": "https://ippbonline.bank.in/web/ippb/home-loan"
+      },
+      "income_limits": {
+        "min_monthly_income_inr": null,
+        "min_annual_income_inr": null,
+        "max_annual_income_inr": null,
+        "raw_text": null
+      },
+      "loan_amount": {
+        "min_amount_inr": null,
+        "max_amount_inr": null,
+        "no_upper_limit": null,
+        "income_based_multiplier": null,
+        "margin_requirement": null,
+        "special_purpose_limits": [],
+        "raw_text": null
+      },
+      "interest_rate": {
+        "min_rate_pct": 10.5,
+        "max_rate_pct": 14.0,
+        "rate_type": null,
+        "benchmark": null,
+        "spread_pct": null,
+        "women_concession_pct": null,
+        "category_concessions": [],
+        "effective_date": null,
+        "raw_text": "Home Loan 10.50%- 14.00%",
+        "rate_slabs": [
+          {
+            "tier": null,
+            "description": "Home Loan 10.50%- 14.00%",
+            "min_rate_pct": 10.5,
+            "max_rate_pct": 14.0,
+            "rate_basis": "per_annum"
+          }
+        ],
+        "conflicts": []
+      },
+      "repayment_tenure": {
+        "min_months": null,
+        "max_months": null,
+        "moratorium_period": null,
+        "repayment_frequency": null,
+        "repayment_options": null,
+        "prepayment_rules": null,
+        "foreclosure_charges": null,
+        "raw_text": null
+      },
+      "processing_fees": null,
+      "charges": {
+        "processing_fees": null,
+        "documentation_charges": null,
+        "administrative_charges": null,
+        "penal_charges": null,
+        "other_charges": null,
+        "gst_applicable": null,
+        "gst_note": null,
+        "raw_text": null
+      },
+      "special_benefits": [
+        "Home Loan IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations. Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be ava",
+        "IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations."
+      ],
+      "special_features": {
+        "women_concessions": [],
+        "student_concessions": [],
+        "disability_benefits": [],
+        "government_subsidies": [],
+        "special_conditions": [
+          "Referral partner: Homefirst Finance"
+        ],
+        "tax_benefits": [],
+        "insurance_requirements": [],
+        "insurance_charges": null,
+        "terms_and_conditions": []
+      },
+      "collateral_requirements": {
+        "is_collateral_required": null,
+        "collateral_free_limit_inr": null,
+        "primary_security": null,
+        "collateral_security": null,
+        "guarantor_requirement": null,
+        "raw_text": null
+      },
+      "required_documents": [],
+      "documents_breakdown": {
+        "identity_proof": [],
+        "address_proof": [],
+        "income_proof": [],
+        "bank_statements": [],
+        "property_or_collateral_docs": [],
+        "other_documents": []
+      },
+      "application_links": [
+        "https://homefirstindia.com/"
+      ],
+      "application_info": {
+        "application_status": "assisted_branch_or_doorstep_referral",
+        "official_application_url": "https://homefirstindia.com/",
+        "alternate_application_urls": [],
+        "invalid_application_links": [],
+        "application_procedure": [
+          "Visit nearest Post Office or request doorstep assistance from GDS/Postman enabled with ऋृण Setu (Rin Setu) app to generate a loan lead.",
+          "Or use self-service through the IPPB Mobile Banking App."
+        ],
+        "branch_and_contact": {
+          "gro_details": "Mr. Gaurav Mohta, +91 88805 49911",
+          "partner_website": "https://homefirstindia.com/",
+          "gro_source_url": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+        }
+      },
+      "source_urls": [
+        "https://ippbonline.bank.in/web/ippb/home-loan",
+        "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      ],
+      "source_pdfs": [],
+      "field_sources": {
+        "basic_info": "https://ippbonline.bank.in/web/ippb/home-loan",
+        "interest_rate": "https://ippbonline.bank.in/web/ippb/home-loan",
+        "application_links": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      },
+      "field_status": {
+        "description": "verified",
+        "eligibility_criteria": "partner_discretion",
+        "age_limits": "not_disclosed",
+        "income_limits": "not_disclosed",
+        "loan_amount": "not_disclosed",
+        "interest_rate": "verified",
+        "repayment_tenure": "not_disclosed",
+        "processing_fees": "not_disclosed",
+        "collateral_requirements": "not_disclosed",
+        "special_benefits": "verified",
+        "required_documents": "not_disclosed",
+        "application_links": "assisted_branch_or_doorstep_referral"
+      },
+      "extraction_method": "html_bs4",
+      "is_js_rendered": false,
+      "data_completeness_status": "incomplete",
+      "strict_db_sync_eligible": false,
+      "missing_fields": [
+        "age_limits",
+        "income_limits",
+        "loan_amount",
+        "repayment_tenure",
+        "processing_fees",
+        "required_documents"
+      ],
+      "validation_warnings": [
+        "IPPB acts as a Loan Lead Referrer; loan amount, tenure, fees, collateral, and eligibility terms are determined by the lending partner."
+      ],
+      "published_effective_date": null,
+      "last_updated_date": null,
+      "verified_at": "2026-12-21T17:24:03.864349+00:00"
+    },
+    {
+      "product_id": "ippb-home-loan-22397e3ecc",
+      "bank": "india_post_payments_bank",
+      "bank_name": "India Post Payments Bank (IPPB)",
+      "lending_partner": "Muthoot Fincorp Ltd.",
+      "service_locations": null,
+      "referral_only_notice": "Home Loan IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations. Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be availed against residential properties for personal/business purposes. Home Loans a",
+      "loan_name": "IPPB Home Loan (Muthoot Fincorp Ltd.)",
+      "primary_category": "home",
+      "category_tags": [
+        "home"
+      ],
+      "description": "IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations.",
+      "loan_purpose": "Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be availed against residential properties for personal/business purposes.",
+      "target_customers": [
+        "IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations.",
+        "Home Loans are available to salaried individuals, professionals, and self-employed individuals meeting the eligibility criteria set by our partner housing finance companies."
+      ],
+      "eligibility_criteria": [
+        "Home Loan IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations. Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be availed against residential properties for",
+        "Subject to eligibility criteria and credit appraisal set by lending partner Muthoot Fincorp Ltd.."
+      ],
+      "employment_types": [
+        "Salaried",
+        "Professionals",
+        "Self-Employed",
+        "Business Owners / MSME"
+      ],
+      "credit_score_requirement": null,
+      "experience_requirement": null,
+      "age_limits": {
+        "min_age_years": null,
+        "max_age_years": null,
+        "age_at_loan_maturity": null,
+        "category_age_conditions": [],
+        "raw_text": null,
+        "data_status": "not_disclosed",
+        "source_url": "https://ippbonline.bank.in/web/ippb/home-loan"
+      },
+      "income_limits": {
+        "min_monthly_income_inr": null,
+        "min_annual_income_inr": null,
+        "max_annual_income_inr": null,
+        "raw_text": null
+      },
+      "loan_amount": {
+        "min_amount_inr": null,
+        "max_amount_inr": null,
+        "no_upper_limit": null,
+        "income_based_multiplier": null,
+        "margin_requirement": null,
+        "special_purpose_limits": [],
+        "raw_text": null
+      },
+      "interest_rate": {
+        "min_rate_pct": 12.0,
+        "max_rate_pct": 16.0,
+        "rate_type": null,
+        "benchmark": null,
+        "spread_pct": null,
+        "women_concession_pct": null,
+        "category_concessions": [],
+        "effective_date": null,
+        "raw_text": "Home Loan 12%-16%",
+        "rate_slabs": [
+          {
+            "tier": null,
+            "description": "Home Loan 12%-16%",
+            "min_rate_pct": 12.0,
+            "max_rate_pct": 16.0,
+            "rate_basis": "per_annum"
+          }
+        ],
+        "conflicts": []
+      },
+      "repayment_tenure": {
+        "min_months": null,
+        "max_months": null,
+        "moratorium_period": null,
+        "repayment_frequency": null,
+        "repayment_options": null,
+        "prepayment_rules": null,
+        "foreclosure_charges": null,
+        "raw_text": null
+      },
+      "processing_fees": null,
+      "charges": {
+        "processing_fees": null,
+        "documentation_charges": null,
+        "administrative_charges": null,
+        "penal_charges": null,
+        "other_charges": null,
+        "gst_applicable": null,
+        "gst_note": null,
+        "raw_text": null
+      },
+      "special_benefits": [
+        "Home Loan IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations. Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be ava",
+        "IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations."
+      ],
+      "special_features": {
+        "women_concessions": [],
+        "student_concessions": [],
+        "disability_benefits": [],
+        "government_subsidies": [],
+        "special_conditions": [
+          "Referral partner: Muthoot Fincorp Ltd."
+        ],
+        "tax_benefits": [],
+        "insurance_requirements": [],
+        "insurance_charges": null,
+        "terms_and_conditions": []
+      },
+      "collateral_requirements": {
+        "is_collateral_required": null,
+        "collateral_free_limit_inr": null,
+        "primary_security": null,
+        "collateral_security": null,
+        "guarantor_requirement": null,
+        "raw_text": null
+      },
+      "required_documents": [],
+      "documents_breakdown": {
+        "identity_proof": [],
+        "address_proof": [],
+        "income_proof": [],
+        "bank_statements": [],
+        "property_or_collateral_docs": [],
+        "other_documents": []
+      },
+      "application_links": [
+        "https://muthootfincorp.com/regulatory-and-compliance"
+      ],
+      "application_info": {
+        "application_status": "assisted_branch_or_doorstep_referral",
+        "official_application_url": "https://muthootfincorp.com/regulatory-and-compliance",
+        "alternate_application_urls": [],
+        "invalid_application_links": [],
+        "application_procedure": [
+          "Visit nearest Post Office or request doorstep assistance from GDS/Postman enabled with ऋृण Setu (Rin Setu) app to generate a loan lead.",
+          "Or use self-service through the IPPB Mobile Banking App."
+        ],
+        "branch_and_contact": {
+          "gro_details": "Ms. Julia Mathew, Ph: 0471- 4911626, julia.mathew@muthoot.com",
+          "partner_website": "https://muthootfincorp.com/regulatory-and-compliance",
+          "gro_source_url": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+        }
+      },
+      "source_urls": [
+        "https://ippbonline.bank.in/web/ippb/home-loan",
+        "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      ],
+      "source_pdfs": [],
+      "field_sources": {
+        "basic_info": "https://ippbonline.bank.in/web/ippb/home-loan",
+        "interest_rate": "https://ippbonline.bank.in/web/ippb/home-loan",
+        "application_links": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      },
+      "field_status": {
+        "description": "verified",
+        "eligibility_criteria": "partner_discretion",
+        "age_limits": "not_disclosed",
+        "income_limits": "not_disclosed",
+        "loan_amount": "not_disclosed",
+        "interest_rate": "verified",
+        "repayment_tenure": "not_disclosed",
+        "processing_fees": "not_disclosed",
+        "collateral_requirements": "not_disclosed",
+        "special_benefits": "verified",
+        "required_documents": "not_disclosed",
+        "application_links": "assisted_branch_or_doorstep_referral"
+      },
+      "extraction_method": "html_bs4",
+      "is_js_rendered": false,
+      "data_completeness_status": "incomplete",
+      "strict_db_sync_eligible": false,
+      "missing_fields": [
+        "age_limits",
+        "income_limits",
+        "loan_amount",
+        "repayment_tenure",
+        "processing_fees",
+        "required_documents"
+      ],
+      "validation_warnings": [
+        "IPPB acts as a Loan Lead Referrer; loan amount, tenure, fees, collateral, and eligibility terms are determined by the lending partner."
+      ],
+      "published_effective_date": null,
+      "last_updated_date": null,
+      "verified_at": "2026-12-21T17:24:03.864349+00:00"
+    },
+    {
+      "product_id": "ippb-home-loan-f7d5377dda",
+      "bank": "india_post_payments_bank",
+      "bank_name": "India Post Payments Bank (IPPB)",
+      "lending_partner": "Aadhar Housing Finance",
+      "service_locations": null,
+      "referral_only_notice": "Home Loan IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations. Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be availed against residential properties for personal/business purposes. Home Loans a",
+      "loan_name": "IPPB Loan Against Property (Aadhar Housing Finance)",
+      "primary_category": "lap",
+      "category_tags": [
+        "lap"
+      ],
+      "description": "IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations.",
+      "loan_purpose": "Loan against property can be availed against residential properties for personal/business purposes.",
+      "target_customers": [
+        "IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations.",
+        "Home Loans are available to salaried individuals, professionals, and self-employed individuals meeting the eligibility criteria set by our partner housing finance companies."
+      ],
+      "eligibility_criteria": [
+        "Home Loan IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations. Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be availed against residential properties for",
+        "Subject to eligibility criteria and credit appraisal set by lending partner Aadhar Housing Finance."
+      ],
+      "employment_types": [
+        "Salaried",
+        "Professionals",
+        "Self-Employed",
+        "Business Owners / MSME"
+      ],
+      "credit_score_requirement": null,
+      "experience_requirement": null,
+      "age_limits": {
+        "min_age_years": null,
+        "max_age_years": null,
+        "age_at_loan_maturity": null,
+        "category_age_conditions": [],
+        "raw_text": null,
+        "data_status": "not_disclosed",
+        "source_url": "https://ippbonline.bank.in/web/ippb/home-loan"
+      },
+      "income_limits": {
+        "min_monthly_income_inr": null,
+        "min_annual_income_inr": null,
+        "max_annual_income_inr": null,
+        "raw_text": null
+      },
+      "loan_amount": {
+        "min_amount_inr": null,
+        "max_amount_inr": null,
+        "no_upper_limit": null,
+        "income_based_multiplier": null,
+        "margin_requirement": null,
+        "special_purpose_limits": [],
+        "raw_text": null
+      },
+      "interest_rate": {
+        "min_rate_pct": 15.75,
+        "max_rate_pct": null,
+        "rate_type": null,
+        "benchmark": null,
+        "spread_pct": null,
+        "women_concession_pct": null,
+        "category_concessions": [],
+        "effective_date": null,
+        "raw_text": "Loan Against Property 15.75% and above",
+        "rate_slabs": [
+          {
+            "tier": null,
+            "description": "Loan Against Property 15.75% and above",
+            "min_rate_pct": 15.75,
+            "max_rate_pct": null,
+            "rate_basis": "per_annum"
+          }
+        ],
+        "conflicts": []
+      },
+      "repayment_tenure": {
+        "min_months": null,
+        "max_months": null,
+        "moratorium_period": null,
+        "repayment_frequency": null,
+        "repayment_options": null,
+        "prepayment_rules": null,
+        "foreclosure_charges": null,
+        "raw_text": null
+      },
+      "processing_fees": null,
+      "charges": {
+        "processing_fees": null,
+        "documentation_charges": null,
+        "administrative_charges": null,
+        "penal_charges": null,
+        "other_charges": null,
+        "gst_applicable": null,
+        "gst_note": null,
+        "raw_text": null
+      },
+      "special_benefits": [
+        "Home Loan IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations. Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be ava",
+        "IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations."
+      ],
+      "special_features": {
+        "women_concessions": [],
+        "student_concessions": [],
+        "disability_benefits": [],
+        "government_subsidies": [],
+        "special_conditions": [
+          "Referral partner: Aadhar Housing Finance"
+        ],
+        "tax_benefits": [],
+        "insurance_requirements": [],
+        "insurance_charges": null,
+        "terms_and_conditions": []
+      },
+      "collateral_requirements": {
+        "is_collateral_required": null,
+        "collateral_free_limit_inr": null,
+        "primary_security": null,
+        "collateral_security": null,
+        "guarantor_requirement": null,
+        "raw_text": null
+      },
+      "required_documents": [],
+      "documents_breakdown": {
+        "identity_proof": [],
+        "address_proof": [],
+        "income_proof": [],
+        "bank_statements": [],
+        "property_or_collateral_docs": [],
+        "other_documents": []
+      },
+      "application_links": [
+        "https://aadharhousing.com/"
+      ],
+      "application_info": {
+        "application_status": "assisted_branch_or_doorstep_referral",
+        "official_application_url": "https://aadharhousing.com/",
+        "alternate_application_urls": [],
+        "invalid_application_links": [],
+        "application_procedure": [
+          "Visit nearest Post Office or request doorstep assistance from GDS/Postman enabled with ऋृण Setu (Rin Setu) app to generate a loan lead.",
+          "Or use self-service through the IPPB Mobile Banking App."
+        ],
+        "branch_and_contact": {
+          "gro_details": "Mr. Balaji KV, grievanceredressal.officer@aadharhousing.com",
+          "partner_website": "https://aadharhousing.com/",
+          "gro_source_url": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+        }
+      },
+      "source_urls": [
+        "https://ippbonline.bank.in/web/ippb/home-loan",
+        "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      ],
+      "source_pdfs": [],
+      "field_sources": {
+        "basic_info": "https://ippbonline.bank.in/web/ippb/home-loan",
+        "interest_rate": "https://ippbonline.bank.in/web/ippb/home-loan",
+        "application_links": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      },
+      "field_status": {
+        "description": "verified",
+        "eligibility_criteria": "partner_discretion",
+        "age_limits": "not_disclosed",
+        "income_limits": "not_disclosed",
+        "loan_amount": "not_disclosed",
+        "interest_rate": "verified",
+        "repayment_tenure": "not_disclosed",
+        "processing_fees": "not_disclosed",
+        "collateral_requirements": "not_disclosed",
+        "special_benefits": "verified",
+        "required_documents": "not_disclosed",
+        "application_links": "assisted_branch_or_doorstep_referral"
+      },
+      "extraction_method": "html_bs4",
+      "is_js_rendered": false,
+      "data_completeness_status": "incomplete",
+      "strict_db_sync_eligible": false,
+      "missing_fields": [
+        "age_limits",
+        "income_limits",
+        "loan_amount",
+        "repayment_tenure",
+        "processing_fees",
+        "required_documents"
+      ],
+      "validation_warnings": [
+        "IPPB acts as a Loan Lead Referrer; loan amount, tenure, fees, collateral, and eligibility terms are determined by the lending partner."
+      ],
+      "published_effective_date": null,
+      "last_updated_date": null,
+      "verified_at": "2026-12-21T17:24:03.864349+00:00"
+    },
+    {
+      "product_id": "ippb-home-loan-2d38863573",
+      "bank": "india_post_payments_bank",
+      "bank_name": "India Post Payments Bank (IPPB)",
+      "lending_partner": "Aavas Financiers Ltd.",
+      "service_locations": null,
+      "referral_only_notice": "Home Loan IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations. Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be availed against residential properties for personal/business purposes. Home Loans a",
+      "loan_name": "IPPB Loan Against Property (Aavas Financiers Ltd.)",
+      "primary_category": "lap",
+      "category_tags": [
+        "lap"
+      ],
+      "description": "IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations.",
+      "loan_purpose": "Loan against property can be availed against residential properties for personal/business purposes.",
+      "target_customers": [
+        "IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations.",
+        "Home Loans are available to salaried individuals, professionals, and self-employed individuals meeting the eligibility criteria set by our partner housing finance companies."
+      ],
+      "eligibility_criteria": [
+        "Home Loan IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations. Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be availed against residential properties for",
+        "Subject to eligibility criteria and credit appraisal set by lending partner Aavas Financiers Ltd.."
+      ],
+      "employment_types": [
+        "Salaried",
+        "Professionals",
+        "Self-Employed",
+        "Business Owners / MSME"
+      ],
+      "credit_score_requirement": null,
+      "experience_requirement": null,
+      "age_limits": {
+        "min_age_years": null,
+        "max_age_years": null,
+        "age_at_loan_maturity": null,
+        "category_age_conditions": [],
+        "raw_text": null,
+        "data_status": "not_disclosed",
+        "source_url": "https://ippbonline.bank.in/web/ippb/home-loan"
+      },
+      "income_limits": {
+        "min_monthly_income_inr": null,
+        "min_annual_income_inr": null,
+        "max_annual_income_inr": null,
+        "raw_text": null
+      },
+      "loan_amount": {
+        "min_amount_inr": null,
+        "max_amount_inr": null,
+        "no_upper_limit": null,
+        "income_based_multiplier": null,
+        "margin_requirement": null,
+        "special_purpose_limits": [],
+        "raw_text": null
+      },
+      "interest_rate": {
+        "min_rate_pct": 14.0,
+        "max_rate_pct": 18.0,
+        "rate_type": null,
+        "benchmark": null,
+        "spread_pct": null,
+        "women_concession_pct": null,
+        "category_concessions": [],
+        "effective_date": null,
+        "raw_text": "Loan Against Property 14%-18%",
+        "rate_slabs": [
+          {
+            "tier": null,
+            "description": "Loan Against Property 14%-18%",
+            "min_rate_pct": 14.0,
+            "max_rate_pct": 18.0,
+            "rate_basis": "per_annum"
+          }
+        ],
+        "conflicts": []
+      },
+      "repayment_tenure": {
+        "min_months": null,
+        "max_months": null,
+        "moratorium_period": null,
+        "repayment_frequency": null,
+        "repayment_options": null,
+        "prepayment_rules": null,
+        "foreclosure_charges": null,
+        "raw_text": null
+      },
+      "processing_fees": null,
+      "charges": {
+        "processing_fees": null,
+        "documentation_charges": null,
+        "administrative_charges": null,
+        "penal_charges": null,
+        "other_charges": null,
+        "gst_applicable": null,
+        "gst_note": null,
+        "raw_text": null
+      },
+      "special_benefits": [
+        "Home Loan IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations. Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be ava",
+        "IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations."
+      ],
+      "special_features": {
+        "women_concessions": [],
+        "student_concessions": [],
+        "disability_benefits": [],
+        "government_subsidies": [],
+        "special_conditions": [
+          "Referral partner: Aavas Financiers Ltd."
+        ],
+        "tax_benefits": [],
+        "insurance_requirements": [],
+        "insurance_charges": null,
+        "terms_and_conditions": []
+      },
+      "collateral_requirements": {
+        "is_collateral_required": null,
+        "collateral_free_limit_inr": null,
+        "primary_security": null,
+        "collateral_security": null,
+        "guarantor_requirement": null,
+        "raw_text": null
+      },
+      "required_documents": [],
+      "documents_breakdown": {
+        "identity_proof": [],
+        "address_proof": [],
+        "income_proof": [],
+        "bank_statements": [],
+        "property_or_collateral_docs": [],
+        "other_documents": []
+      },
+      "application_links": [
+        "https://www.aavas.in"
+      ],
+      "application_info": {
+        "application_status": "assisted_branch_or_doorstep_referral",
+        "official_application_url": "https://www.aavas.in",
+        "alternate_application_urls": [],
+        "invalid_application_links": [],
+        "application_procedure": [
+          "Visit nearest Post Office or request doorstep assistance from GDS/Postman enabled with ऋृण Setu (Rin Setu) app to generate a loan lead.",
+          "Or use self-service through the IPPB Mobile Banking App."
+        ],
+        "branch_and_contact": {
+          "gro_details": "Ms Pratibha Sharma, Ph: +91 141 4659230 https://www.aavas.in/resource/grievance-redressal-policy",
+          "partner_website": "https://www.aavas.in",
+          "gro_source_url": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+        }
+      },
+      "source_urls": [
+        "https://ippbonline.bank.in/web/ippb/home-loan",
+        "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      ],
+      "source_pdfs": [],
+      "field_sources": {
+        "basic_info": "https://ippbonline.bank.in/web/ippb/home-loan",
+        "interest_rate": "https://ippbonline.bank.in/web/ippb/home-loan",
+        "application_links": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      },
+      "field_status": {
+        "description": "verified",
+        "eligibility_criteria": "partner_discretion",
+        "age_limits": "not_disclosed",
+        "income_limits": "not_disclosed",
+        "loan_amount": "not_disclosed",
+        "interest_rate": "verified",
+        "repayment_tenure": "not_disclosed",
+        "processing_fees": "not_disclosed",
+        "collateral_requirements": "not_disclosed",
+        "special_benefits": "verified",
+        "required_documents": "not_disclosed",
+        "application_links": "assisted_branch_or_doorstep_referral"
+      },
+      "extraction_method": "html_bs4",
+      "is_js_rendered": false,
+      "data_completeness_status": "incomplete",
+      "strict_db_sync_eligible": false,
+      "missing_fields": [
+        "age_limits",
+        "income_limits",
+        "loan_amount",
+        "repayment_tenure",
+        "processing_fees",
+        "required_documents"
+      ],
+      "validation_warnings": [
+        "IPPB acts as a Loan Lead Referrer; loan amount, tenure, fees, collateral, and eligibility terms are determined by the lending partner."
+      ],
+      "published_effective_date": null,
+      "last_updated_date": null,
+      "verified_at": "2026-12-21T17:24:03.864349+00:00"
+    },
+    {
+      "product_id": "ippb-home-loan-7ea21a845e",
+      "bank": "india_post_payments_bank",
+      "bank_name": "India Post Payments Bank (IPPB)",
+      "lending_partner": "Homefirst Finance",
+      "service_locations": null,
+      "referral_only_notice": "Home Loan IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations. Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be availed against residential properties for personal/business purposes. Home Loans a",
+      "loan_name": "IPPB Loan Against Property (Homefirst Finance)",
+      "primary_category": "lap",
+      "category_tags": [
+        "lap"
+      ],
+      "description": "IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations.",
+      "loan_purpose": "Loan against property can be availed against residential properties for personal/business purposes.",
+      "target_customers": [
+        "IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations.",
+        "Home Loans are available to salaried individuals, professionals, and self-employed individuals meeting the eligibility criteria set by our partner housing finance companies."
+      ],
+      "eligibility_criteria": [
+        "Home Loan IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations. Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be availed against residential properties for",
+        "Subject to eligibility criteria and credit appraisal set by lending partner Homefirst Finance."
+      ],
+      "employment_types": [
+        "Salaried",
+        "Professionals",
+        "Self-Employed",
+        "Business Owners / MSME"
+      ],
+      "credit_score_requirement": null,
+      "experience_requirement": null,
+      "age_limits": {
+        "min_age_years": null,
+        "max_age_years": null,
+        "age_at_loan_maturity": null,
+        "category_age_conditions": [],
+        "raw_text": null,
+        "data_status": "not_disclosed",
+        "source_url": "https://ippbonline.bank.in/web/ippb/home-loan"
+      },
+      "income_limits": {
+        "min_monthly_income_inr": null,
+        "min_annual_income_inr": null,
+        "max_annual_income_inr": null,
+        "raw_text": null
+      },
+      "loan_amount": {
+        "min_amount_inr": null,
+        "max_amount_inr": null,
+        "no_upper_limit": null,
+        "income_based_multiplier": null,
+        "margin_requirement": null,
+        "special_purpose_limits": [],
+        "raw_text": null
+      },
+      "interest_rate": {
+        "min_rate_pct": 14.0,
+        "max_rate_pct": 17.0,
+        "rate_type": null,
+        "benchmark": null,
+        "spread_pct": null,
+        "women_concession_pct": null,
+        "category_concessions": [],
+        "effective_date": null,
+        "raw_text": "Loan Against Property 14.00% -17.00%",
+        "rate_slabs": [
+          {
+            "tier": null,
+            "description": "Loan Against Property 14.00% -17.00%",
+            "min_rate_pct": 14.0,
+            "max_rate_pct": 17.0,
+            "rate_basis": "per_annum"
+          }
+        ],
+        "conflicts": []
+      },
+      "repayment_tenure": {
+        "min_months": null,
+        "max_months": null,
+        "moratorium_period": null,
+        "repayment_frequency": null,
+        "repayment_options": null,
+        "prepayment_rules": null,
+        "foreclosure_charges": null,
+        "raw_text": null
+      },
+      "processing_fees": null,
+      "charges": {
+        "processing_fees": null,
+        "documentation_charges": null,
+        "administrative_charges": null,
+        "penal_charges": null,
+        "other_charges": null,
+        "gst_applicable": null,
+        "gst_note": null,
+        "raw_text": null
+      },
+      "special_benefits": [
+        "Home Loan IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations. Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be ava",
+        "IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations."
+      ],
+      "special_features": {
+        "women_concessions": [],
+        "student_concessions": [],
+        "disability_benefits": [],
+        "government_subsidies": [],
+        "special_conditions": [
+          "Referral partner: Homefirst Finance"
+        ],
+        "tax_benefits": [],
+        "insurance_requirements": [],
+        "insurance_charges": null,
+        "terms_and_conditions": []
+      },
+      "collateral_requirements": {
+        "is_collateral_required": null,
+        "collateral_free_limit_inr": null,
+        "primary_security": null,
+        "collateral_security": null,
+        "guarantor_requirement": null,
+        "raw_text": null
+      },
+      "required_documents": [],
+      "documents_breakdown": {
+        "identity_proof": [],
+        "address_proof": [],
+        "income_proof": [],
+        "bank_statements": [],
+        "property_or_collateral_docs": [],
+        "other_documents": []
+      },
+      "application_links": [
+        "https://homefirstindia.com/"
+      ],
+      "application_info": {
+        "application_status": "assisted_branch_or_doorstep_referral",
+        "official_application_url": "https://homefirstindia.com/",
+        "alternate_application_urls": [],
+        "invalid_application_links": [],
+        "application_procedure": [
+          "Visit nearest Post Office or request doorstep assistance from GDS/Postman enabled with ऋृण Setu (Rin Setu) app to generate a loan lead.",
+          "Or use self-service through the IPPB Mobile Banking App."
+        ],
+        "branch_and_contact": {
+          "gro_details": "Mr. Gaurav Mohta, +91 88805 49911",
+          "partner_website": "https://homefirstindia.com/",
+          "gro_source_url": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+        }
+      },
+      "source_urls": [
+        "https://ippbonline.bank.in/web/ippb/home-loan",
+        "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      ],
+      "source_pdfs": [],
+      "field_sources": {
+        "basic_info": "https://ippbonline.bank.in/web/ippb/home-loan",
+        "interest_rate": "https://ippbonline.bank.in/web/ippb/home-loan",
+        "application_links": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      },
+      "field_status": {
+        "description": "verified",
+        "eligibility_criteria": "partner_discretion",
+        "age_limits": "not_disclosed",
+        "income_limits": "not_disclosed",
+        "loan_amount": "not_disclosed",
+        "interest_rate": "verified",
+        "repayment_tenure": "not_disclosed",
+        "processing_fees": "not_disclosed",
+        "collateral_requirements": "not_disclosed",
+        "special_benefits": "verified",
+        "required_documents": "not_disclosed",
+        "application_links": "assisted_branch_or_doorstep_referral"
+      },
+      "extraction_method": "html_bs4",
+      "is_js_rendered": false,
+      "data_completeness_status": "incomplete",
+      "strict_db_sync_eligible": false,
+      "missing_fields": [
+        "age_limits",
+        "income_limits",
+        "loan_amount",
+        "repayment_tenure",
+        "processing_fees",
+        "required_documents"
+      ],
+      "validation_warnings": [
+        "IPPB acts as a Loan Lead Referrer; loan amount, tenure, fees, collateral, and eligibility terms are determined by the lending partner."
+      ],
+      "published_effective_date": null,
+      "last_updated_date": null,
+      "verified_at": "2026-12-21T17:24:03.864349+00:00"
+    },
+    {
+      "product_id": "ippb-home-loan-98532363ad",
+      "bank": "india_post_payments_bank",
+      "bank_name": "India Post Payments Bank (IPPB)",
+      "lending_partner": "Muthoot Fincorp Ltd.",
+      "service_locations": null,
+      "referral_only_notice": "Home Loan IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations. Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be availed against residential properties for personal/business purposes. Home Loans a",
+      "loan_name": "IPPB Loan Against Property (Muthoot Fincorp Ltd.)",
+      "primary_category": "lap",
+      "category_tags": [
+        "lap"
+      ],
+      "description": "IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations.",
+      "loan_purpose": "Loan against property can be availed against residential properties for personal/business purposes.",
+      "target_customers": [
+        "IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations.",
+        "Home Loans are available to salaried individuals, professionals, and self-employed individuals meeting the eligibility criteria set by our partner housing finance companies."
+      ],
+      "eligibility_criteria": [
+        "Home Loan IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations. Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be availed against residential properties for",
+        "Subject to eligibility criteria and credit appraisal set by lending partner Muthoot Fincorp Ltd.."
+      ],
+      "employment_types": [
+        "Salaried",
+        "Professionals",
+        "Self-Employed",
+        "Business Owners / MSME"
+      ],
+      "credit_score_requirement": null,
+      "experience_requirement": null,
+      "age_limits": {
+        "min_age_years": null,
+        "max_age_years": null,
+        "age_at_loan_maturity": null,
+        "category_age_conditions": [],
+        "raw_text": null,
+        "data_status": "not_disclosed",
+        "source_url": "https://ippbonline.bank.in/web/ippb/home-loan"
+      },
+      "income_limits": {
+        "min_monthly_income_inr": null,
+        "min_annual_income_inr": null,
+        "max_annual_income_inr": null,
+        "raw_text": null
+      },
+      "loan_amount": {
+        "min_amount_inr": null,
+        "max_amount_inr": null,
+        "no_upper_limit": null,
+        "income_based_multiplier": null,
+        "margin_requirement": null,
+        "special_purpose_limits": [],
+        "raw_text": null
+      },
+      "interest_rate": {
+        "min_rate_pct": 14.0,
+        "max_rate_pct": 20.0,
+        "rate_type": null,
+        "benchmark": null,
+        "spread_pct": null,
+        "women_concession_pct": null,
+        "category_concessions": [],
+        "effective_date": null,
+        "raw_text": "Loan Against Property 14%-20%",
+        "rate_slabs": [
+          {
+            "tier": null,
+            "description": "Loan Against Property 14%-20%",
+            "min_rate_pct": 14.0,
+            "max_rate_pct": 20.0,
+            "rate_basis": "per_annum"
+          }
+        ],
+        "conflicts": []
+      },
+      "repayment_tenure": {
+        "min_months": null,
+        "max_months": null,
+        "moratorium_period": null,
+        "repayment_frequency": null,
+        "repayment_options": null,
+        "prepayment_rules": null,
+        "foreclosure_charges": null,
+        "raw_text": null
+      },
+      "processing_fees": null,
+      "charges": {
+        "processing_fees": null,
+        "documentation_charges": null,
+        "administrative_charges": null,
+        "penal_charges": null,
+        "other_charges": null,
+        "gst_applicable": null,
+        "gst_note": null,
+        "raw_text": null
+      },
+      "special_benefits": [
+        "Home Loan IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations. Home Loans can be taken for the purchase of old/ new flat, row houses, construction, renovation. Loan against property can be ava",
+        "IPPB brings home loan at competitive interest rate for you to build a perfect home for your loved ones & fulfil your dreams and aspirations."
+      ],
+      "special_features": {
+        "women_concessions": [],
+        "student_concessions": [],
+        "disability_benefits": [],
+        "government_subsidies": [],
+        "special_conditions": [
+          "Referral partner: Muthoot Fincorp Ltd."
+        ],
+        "tax_benefits": [],
+        "insurance_requirements": [],
+        "insurance_charges": null,
+        "terms_and_conditions": []
+      },
+      "collateral_requirements": {
+        "is_collateral_required": null,
+        "collateral_free_limit_inr": null,
+        "primary_security": null,
+        "collateral_security": null,
+        "guarantor_requirement": null,
+        "raw_text": null
+      },
+      "required_documents": [],
+      "documents_breakdown": {
+        "identity_proof": [],
+        "address_proof": [],
+        "income_proof": [],
+        "bank_statements": [],
+        "property_or_collateral_docs": [],
+        "other_documents": []
+      },
+      "application_links": [
+        "https://muthootfincorp.com/regulatory-and-compliance"
+      ],
+      "application_info": {
+        "application_status": "assisted_branch_or_doorstep_referral",
+        "official_application_url": "https://muthootfincorp.com/regulatory-and-compliance",
+        "alternate_application_urls": [],
+        "invalid_application_links": [],
+        "application_procedure": [
+          "Visit nearest Post Office or request doorstep assistance from GDS/Postman enabled with ऋृण Setu (Rin Setu) app to generate a loan lead.",
+          "Or use self-service through the IPPB Mobile Banking App."
+        ],
+        "branch_and_contact": {
+          "gro_details": "Ms. Julia Mathew, Ph: 0471- 4911626, julia.mathew@muthoot.com",
+          "partner_website": "https://muthootfincorp.com/regulatory-and-compliance",
+          "gro_source_url": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+        }
+      },
+      "source_urls": [
+        "https://ippbonline.bank.in/web/ippb/home-loan",
+        "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      ],
+      "source_pdfs": [],
+      "field_sources": {
+        "basic_info": "https://ippbonline.bank.in/web/ippb/home-loan",
+        "interest_rate": "https://ippbonline.bank.in/web/ippb/home-loan",
+        "application_links": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      },
+      "field_status": {
+        "description": "verified",
+        "eligibility_criteria": "partner_discretion",
+        "age_limits": "not_disclosed",
+        "income_limits": "not_disclosed",
+        "loan_amount": "not_disclosed",
+        "interest_rate": "verified",
+        "repayment_tenure": "not_disclosed",
+        "processing_fees": "not_disclosed",
+        "collateral_requirements": "not_disclosed",
+        "special_benefits": "verified",
+        "required_documents": "not_disclosed",
+        "application_links": "assisted_branch_or_doorstep_referral"
+      },
+      "extraction_method": "html_bs4",
+      "is_js_rendered": false,
+      "data_completeness_status": "incomplete",
+      "strict_db_sync_eligible": false,
+      "missing_fields": [
+        "age_limits",
+        "income_limits",
+        "loan_amount",
+        "repayment_tenure",
+        "processing_fees",
+        "required_documents"
+      ],
+      "validation_warnings": [
+        "IPPB acts as a Loan Lead Referrer; loan amount, tenure, fees, collateral, and eligibility terms are determined by the lending partner."
+      ],
+      "published_effective_date": null,
+      "last_updated_date": null,
+      "verified_at": "2026-12-21T17:24:03.864349+00:00"
+    },
+    {
+      "product_id": "ippb-personal-loan-c059aa621b",
+      "bank": "india_post_payments_bank",
+      "bank_name": "India Post Payments Bank (IPPB)",
+      "lending_partner": "Aditya Birla Capital Ltd",
+      "service_locations": "Pan India",
+      "referral_only_notice": "Personal Loan India Post Payments Bank (IPPB) understands that financial needs can arise anytime. To help you achieve your goals, we offer a personal loan referral service through our trusted partner banks at competitive interest rates. Our digital referral process streamlines the application whether you require a smaller sum for unexpected expenses or a lar",
+      "loan_name": "IPPB Personal Loan (Aditya Birla Capital Ltd)",
+      "primary_category": "personal",
+      "category_tags": [
+        "personal"
+      ],
+      "description": "India Post Payments Bank (IPPB) understands that financial needs can arise anytime. To help you achieve your goals, we offer a personal loan referral service through our trusted partner banks at competitive interest rates.",
+      "loan_purpose": "Our digital referral process streamlines the application whether you require a smaller sum for unexpected expenses or a larger amount.",
+      "target_customers": [],
+      "eligibility_criteria": [
+        "Subject to eligibility criteria and credit appraisal set by lending partner Aditya Birla Capital Ltd."
+      ],
+      "employment_types": [],
+      "credit_score_requirement": null,
+      "experience_requirement": null,
+      "age_limits": {
+        "min_age_years": null,
+        "max_age_years": null,
+        "age_at_loan_maturity": null,
+        "category_age_conditions": [],
+        "raw_text": null,
+        "data_status": "not_disclosed",
+        "source_url": "https://ippbonline.bank.in/web/ippb/personal-loan"
+      },
+      "income_limits": {
+        "min_monthly_income_inr": null,
+        "min_annual_income_inr": null,
+        "max_annual_income_inr": null,
+        "raw_text": null
+      },
+      "loan_amount": {
+        "min_amount_inr": null,
+        "max_amount_inr": null,
+        "no_upper_limit": null,
+        "income_based_multiplier": null,
+        "margin_requirement": null,
+        "special_purpose_limits": [],
+        "raw_text": null
+      },
+      "interest_rate": {
+        "min_rate_pct": 11.0,
+        "max_rate_pct": 24.0,
+        "rate_type": null,
+        "benchmark": null,
+        "spread_pct": null,
+        "women_concession_pct": null,
+        "category_concessions": [],
+        "effective_date": null,
+        "raw_text": "11 % to 24.00%",
+        "rate_slabs": [
+          {
+            "tier": null,
+            "description": "11 % to 24.00%",
+            "min_rate_pct": 11.0,
+            "max_rate_pct": 24.0,
+            "rate_basis": "per_annum"
+          }
+        ],
+        "conflicts": []
+      },
+      "repayment_tenure": {
+        "min_months": null,
+        "max_months": null,
+        "moratorium_period": null,
+        "repayment_frequency": null,
+        "repayment_options": null,
+        "prepayment_rules": null,
+        "foreclosure_charges": null,
+        "raw_text": null
+      },
+      "processing_fees": null,
+      "charges": {
+        "processing_fees": null,
+        "documentation_charges": null,
+        "administrative_charges": null,
+        "penal_charges": null,
+        "other_charges": null,
+        "gst_applicable": null,
+        "gst_note": null,
+        "raw_text": null
+      },
+      "special_benefits": [
+        "Personal Loan India Post Payments Bank (IPPB) understands that financial needs can arise anytime. To help you achieve your goals, we offer a personal loan referral service through our trusted partner banks at competitive interest rates. Our digital referral process streamlines th",
+        "India Post Payments Bank (IPPB) understands that financial needs can arise anytime. To help you achieve your goals, we offer a personal loan referral service through our trusted partner banks at competitive interest rates.",
+        "Service locations: Pan India"
+      ],
+      "special_features": {
+        "women_concessions": [],
+        "student_concessions": [],
+        "disability_benefits": [],
+        "government_subsidies": [],
+        "special_conditions": [
+          "Referral partner: Aditya Birla Capital Ltd",
+          "Service locations: Pan India"
+        ],
+        "tax_benefits": [],
+        "insurance_requirements": [],
+        "insurance_charges": null,
+        "terms_and_conditions": []
+      },
+      "collateral_requirements": {
+        "is_collateral_required": null,
+        "collateral_free_limit_inr": null,
+        "primary_security": null,
+        "collateral_security": null,
+        "guarantor_requirement": null,
+        "raw_text": null
+      },
+      "required_documents": [],
+      "documents_breakdown": {
+        "identity_proof": [],
+        "address_proof": [],
+        "income_proof": [],
+        "bank_statements": [],
+        "property_or_collateral_docs": [],
+        "other_documents": []
+      },
+      "application_links": [
+        "https://www.adityabirlacapital.com"
+      ],
+      "application_info": {
+        "application_status": "assisted_branch_or_doorstep_referral",
+        "official_application_url": "https://www.adityabirlacapital.com",
+        "alternate_application_urls": [],
+        "invalid_application_links": [],
+        "application_procedure": [
+          "Visit nearest Post Office or request doorstep assistance from GDS/Postman enabled with ऋृण Setu (Rin Setu) app to generate a loan lead.",
+          "Or use self-service through the IPPB Mobile Banking App."
+        ],
+        "branch_and_contact": {
+          "gro_details": "https://www.adityabirlacapital.com/loans/grievanceandredressal",
+          "partner_website": "https://www.adityabirlacapital.com",
+          "gro_source_url": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+        }
+      },
+      "source_urls": [
+        "https://ippbonline.bank.in/web/ippb/personal-loan",
+        "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      ],
+      "source_pdfs": [],
+      "field_sources": {
+        "basic_info": "https://ippbonline.bank.in/web/ippb/personal-loan",
+        "interest_rate": "https://ippbonline.bank.in/web/ippb/personal-loan",
+        "application_links": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      },
+      "field_status": {
+        "description": "verified",
+        "eligibility_criteria": "partner_discretion",
+        "age_limits": "not_disclosed",
+        "income_limits": "not_disclosed",
+        "loan_amount": "not_disclosed",
+        "interest_rate": "verified",
+        "repayment_tenure": "not_disclosed",
+        "processing_fees": "not_disclosed",
+        "collateral_requirements": "not_disclosed",
+        "special_benefits": "verified",
+        "required_documents": "not_disclosed",
+        "application_links": "assisted_branch_or_doorstep_referral"
+      },
+      "extraction_method": "html_bs4",
+      "is_js_rendered": false,
+      "data_completeness_status": "incomplete",
+      "strict_db_sync_eligible": false,
+      "missing_fields": [
+        "age_limits",
+        "income_limits",
+        "loan_amount",
+        "repayment_tenure",
+        "processing_fees",
+        "required_documents"
+      ],
+      "validation_warnings": [
+        "IPPB acts as a Loan Lead Referrer; loan amount, tenure, fees, collateral, and eligibility terms are determined by the lending partner."
+      ],
+      "published_effective_date": null,
+      "last_updated_date": null,
+      "verified_at": "2026-12-21T17:24:03.864349+00:00"
+    },
+    {
+      "product_id": "ippb-personal-loan-08e6ad2e0b",
+      "bank": "india_post_payments_bank",
+      "bank_name": "India Post Payments Bank (IPPB)",
+      "lending_partner": "FIBE",
+      "service_locations": "Selected Locations",
+      "referral_only_notice": "Personal Loan India Post Payments Bank (IPPB) understands that financial needs can arise anytime. To help you achieve your goals, we offer a personal loan referral service through our trusted partner banks at competitive interest rates. Our digital referral process streamlines the application whether you require a smaller sum for unexpected expenses or a lar",
+      "loan_name": "IPPB Personal Loan (FIBE)",
+      "primary_category": "personal",
+      "category_tags": [
+        "personal"
+      ],
+      "description": "India Post Payments Bank (IPPB) understands that financial needs can arise anytime. To help you achieve your goals, we offer a personal loan referral service through our trusted partner banks at competitive interest rates.",
+      "loan_purpose": "Our digital referral process streamlines the application whether you require a smaller sum for unexpected expenses or a larger amount.",
+      "target_customers": [],
+      "eligibility_criteria": [
+        "Subject to eligibility criteria and credit appraisal set by lending partner FIBE."
+      ],
+      "employment_types": [],
+      "credit_score_requirement": null,
+      "experience_requirement": null,
+      "age_limits": {
+        "min_age_years": null,
+        "max_age_years": null,
+        "age_at_loan_maturity": null,
+        "category_age_conditions": [],
+        "raw_text": null,
+        "data_status": "not_disclosed",
+        "source_url": "https://ippbonline.bank.in/web/ippb/personal-loan"
+      },
+      "income_limits": {
+        "min_monthly_income_inr": null,
+        "min_annual_income_inr": null,
+        "max_annual_income_inr": null,
+        "raw_text": null
+      },
+      "loan_amount": {
+        "min_amount_inr": null,
+        "max_amount_inr": null,
+        "no_upper_limit": null,
+        "income_based_multiplier": null,
+        "margin_requirement": null,
+        "special_purpose_limits": [],
+        "raw_text": null
+      },
+      "interest_rate": {
+        "min_rate_pct": 18.0,
+        "max_rate_pct": 30.0,
+        "rate_type": null,
+        "benchmark": null,
+        "spread_pct": null,
+        "women_concession_pct": null,
+        "category_concessions": [],
+        "effective_date": null,
+        "raw_text": "1.5%-2.5% pm",
+        "rate_slabs": [
+          {
+            "tier": null,
+            "description": "1.5%-2.5% pm",
+            "min_rate_pct": 18.0,
+            "max_rate_pct": 30.0,
+            "rate_basis": "annualized_from_monthly"
+          }
+        ],
+        "conflicts": []
+      },
+      "repayment_tenure": {
+        "min_months": null,
+        "max_months": null,
+        "moratorium_period": null,
+        "repayment_frequency": null,
+        "repayment_options": null,
+        "prepayment_rules": null,
+        "foreclosure_charges": null,
+        "raw_text": null
+      },
+      "processing_fees": null,
+      "charges": {
+        "processing_fees": null,
+        "documentation_charges": null,
+        "administrative_charges": null,
+        "penal_charges": null,
+        "other_charges": null,
+        "gst_applicable": null,
+        "gst_note": null,
+        "raw_text": null
+      },
+      "special_benefits": [
+        "Personal Loan India Post Payments Bank (IPPB) understands that financial needs can arise anytime. To help you achieve your goals, we offer a personal loan referral service through our trusted partner banks at competitive interest rates. Our digital referral process streamlines th",
+        "India Post Payments Bank (IPPB) understands that financial needs can arise anytime. To help you achieve your goals, we offer a personal loan referral service through our trusted partner banks at competitive interest rates.",
+        "Service locations: Selected Locations"
+      ],
+      "special_features": {
+        "women_concessions": [],
+        "student_concessions": [],
+        "disability_benefits": [],
+        "government_subsidies": [],
+        "special_conditions": [
+          "Referral partner: FIBE",
+          "Service locations: Selected Locations"
+        ],
+        "tax_benefits": [],
+        "insurance_requirements": [],
+        "insurance_charges": null,
+        "terms_and_conditions": []
+      },
+      "collateral_requirements": {
+        "is_collateral_required": null,
+        "collateral_free_limit_inr": null,
+        "primary_security": null,
+        "collateral_security": null,
+        "guarantor_requirement": null,
+        "raw_text": null
+      },
+      "required_documents": [],
+      "documents_breakdown": {
+        "identity_proof": [],
+        "address_proof": [],
+        "income_proof": [],
+        "bank_statements": [],
+        "property_or_collateral_docs": [],
+        "other_documents": []
+      },
+      "application_links": [
+        "https://www.earlysalary.in/"
+      ],
+      "application_info": {
+        "application_status": "assisted_branch_or_doorstep_referral",
+        "official_application_url": "https://www.earlysalary.in/",
+        "alternate_application_urls": [],
+        "invalid_application_links": [],
+        "application_procedure": [
+          "Visit nearest Post Office or request doorstep assistance from GDS/Postman enabled with ऋृण Setu (Rin Setu) app to generate a loan lead.",
+          "Or use self-service through the IPPB Mobile Banking App."
+        ],
+        "branch_and_contact": {
+          "gro_details": "Mr. Amit Nosina, Ph: 020-67639797, grievance@earlysalary.com",
+          "partner_website": "https://www.earlysalary.in/",
+          "gro_source_url": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+        }
+      },
+      "source_urls": [
+        "https://ippbonline.bank.in/web/ippb/personal-loan",
+        "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      ],
+      "source_pdfs": [
+        "https://ippbonline.bank.in/documents/d/ippb/fibe_locations_march-2024"
+      ],
+      "field_sources": {
+        "basic_info": "https://ippbonline.bank.in/web/ippb/personal-loan",
+        "interest_rate": "https://ippbonline.bank.in/web/ippb/personal-loan",
+        "application_links": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      },
+      "field_status": {
+        "description": "verified",
+        "eligibility_criteria": "partner_discretion",
+        "age_limits": "not_disclosed",
+        "income_limits": "not_disclosed",
+        "loan_amount": "not_disclosed",
+        "interest_rate": "verified",
+        "repayment_tenure": "not_disclosed",
+        "processing_fees": "not_disclosed",
+        "collateral_requirements": "not_disclosed",
+        "special_benefits": "verified",
+        "required_documents": "not_disclosed",
+        "application_links": "assisted_branch_or_doorstep_referral"
+      },
+      "extraction_method": "html_bs4",
+      "is_js_rendered": false,
+      "data_completeness_status": "incomplete",
+      "strict_db_sync_eligible": false,
+      "missing_fields": [
+        "age_limits",
+        "income_limits",
+        "loan_amount",
+        "repayment_tenure",
+        "processing_fees",
+        "required_documents"
+      ],
+      "validation_warnings": [
+        "IPPB acts as a Loan Lead Referrer; loan amount, tenure, fees, collateral, and eligibility terms are determined by the lending partner."
+      ],
+      "published_effective_date": null,
+      "last_updated_date": null,
+      "verified_at": "2026-12-21T17:24:03.864349+00:00"
+    },
+    {
+      "product_id": "ippb-personal-loan-fe4817591d",
+      "bank": "india_post_payments_bank",
+      "bank_name": "India Post Payments Bank (IPPB)",
+      "lending_partner": "HDFC Bank",
+      "service_locations": "Pan India",
+      "referral_only_notice": "Personal Loan India Post Payments Bank (IPPB) understands that financial needs can arise anytime. To help you achieve your goals, we offer a personal loan referral service through our trusted partner banks at competitive interest rates. Our digital referral process streamlines the application whether you require a smaller sum for unexpected expenses or a lar",
+      "loan_name": "IPPB Personal Loan (HDFC Bank)",
+      "primary_category": "personal",
+      "category_tags": [
+        "personal"
+      ],
+      "description": "India Post Payments Bank (IPPB) understands that financial needs can arise anytime. To help you achieve your goals, we offer a personal loan referral service through our trusted partner banks at competitive interest rates.",
+      "loan_purpose": "Our digital referral process streamlines the application whether you require a smaller sum for unexpected expenses or a larger amount.",
+      "target_customers": [],
+      "eligibility_criteria": [
+        "Subject to eligibility criteria and credit appraisal set by lending partner HDFC Bank."
+      ],
+      "employment_types": [],
+      "credit_score_requirement": null,
+      "experience_requirement": null,
+      "age_limits": {
+        "min_age_years": null,
+        "max_age_years": null,
+        "age_at_loan_maturity": null,
+        "category_age_conditions": [],
+        "raw_text": null,
+        "data_status": "not_disclosed",
+        "source_url": "https://ippbonline.bank.in/web/ippb/personal-loan"
+      },
+      "income_limits": {
+        "min_monthly_income_inr": null,
+        "min_annual_income_inr": null,
+        "max_annual_income_inr": null,
+        "raw_text": null
+      },
+      "loan_amount": {
+        "min_amount_inr": null,
+        "max_amount_inr": null,
+        "no_upper_limit": null,
+        "income_based_multiplier": null,
+        "margin_requirement": null,
+        "special_purpose_limits": [],
+        "raw_text": null
+      },
+      "interest_rate": {
+        "min_rate_pct": 10.5,
+        "max_rate_pct": 25.0,
+        "rate_type": "Fixed",
+        "benchmark": null,
+        "spread_pct": null,
+        "women_concession_pct": null,
+        "category_concessions": [],
+        "effective_date": null,
+        "raw_text": "10.50 % to 25.00% (fixed)",
+        "rate_slabs": [
+          {
+            "tier": null,
+            "description": "10.50 % to 25.00% (fixed)",
+            "min_rate_pct": 10.5,
+            "max_rate_pct": 25.0,
+            "rate_basis": "per_annum"
+          }
+        ],
+        "conflicts": []
+      },
+      "repayment_tenure": {
+        "min_months": null,
+        "max_months": null,
+        "moratorium_period": null,
+        "repayment_frequency": null,
+        "repayment_options": null,
+        "prepayment_rules": null,
+        "foreclosure_charges": null,
+        "raw_text": null
+      },
+      "processing_fees": null,
+      "charges": {
+        "processing_fees": null,
+        "documentation_charges": null,
+        "administrative_charges": null,
+        "penal_charges": null,
+        "other_charges": null,
+        "gst_applicable": null,
+        "gst_note": null,
+        "raw_text": null
+      },
+      "special_benefits": [
+        "Personal Loan India Post Payments Bank (IPPB) understands that financial needs can arise anytime. To help you achieve your goals, we offer a personal loan referral service through our trusted partner banks at competitive interest rates. Our digital referral process streamlines th",
+        "India Post Payments Bank (IPPB) understands that financial needs can arise anytime. To help you achieve your goals, we offer a personal loan referral service through our trusted partner banks at competitive interest rates.",
+        "Service locations: Pan India"
+      ],
+      "special_features": {
+        "women_concessions": [],
+        "student_concessions": [],
+        "disability_benefits": [],
+        "government_subsidies": [],
+        "special_conditions": [
+          "Referral partner: HDFC Bank",
+          "Service locations: Pan India"
+        ],
+        "tax_benefits": [],
+        "insurance_requirements": [],
+        "insurance_charges": null,
+        "terms_and_conditions": []
+      },
+      "collateral_requirements": {
+        "is_collateral_required": null,
+        "collateral_free_limit_inr": null,
+        "primary_security": null,
+        "collateral_security": null,
+        "guarantor_requirement": null,
+        "raw_text": null
+      },
+      "required_documents": [],
+      "documents_breakdown": {
+        "identity_proof": [],
+        "address_proof": [],
+        "income_proof": [],
+        "bank_statements": [],
+        "property_or_collateral_docs": [],
+        "other_documents": []
+      },
+      "application_links": [
+        "https://www.hdfcbank.com/personal/borrow/popular-loans"
+      ],
+      "application_info": {
+        "application_status": "offline_assisted_lead_only",
+        "official_application_url": "https://www.hdfcbank.com/personal/borrow/popular-loans",
+        "alternate_application_urls": [],
+        "invalid_application_links": [],
+        "application_procedure": [
+          "Visit nearest Post Office or request doorstep assistance from GDS/Postman enabled with ऋृण Setu (Rin Setu) app to generate a loan lead.",
+          "HDFC Bank is marked (*) as offline/assisted lead generation only (not available for online lead generation on IPPB portal)."
+        ],
+        "branch_and_contact": {
+          "gro_details": "Mr. Mehernosh Dhamodiwala , grievance.redressal@hdfcbank.com",
+          "partner_website": "https://www.hdfcbank.com/personal/borrow/popular-loans",
+          "gro_source_url": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+        }
+      },
+      "source_urls": [
+        "https://ippbonline.bank.in/web/ippb/personal-loan",
+        "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      ],
+      "source_pdfs": [],
+      "field_sources": {
+        "basic_info": "https://ippbonline.bank.in/web/ippb/personal-loan",
+        "interest_rate": "https://ippbonline.bank.in/web/ippb/personal-loan",
+        "application_links": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      },
+      "field_status": {
+        "description": "verified",
+        "eligibility_criteria": "partner_discretion",
+        "age_limits": "not_disclosed",
+        "income_limits": "not_disclosed",
+        "loan_amount": "not_disclosed",
+        "interest_rate": "verified",
+        "repayment_tenure": "not_disclosed",
+        "processing_fees": "not_disclosed",
+        "collateral_requirements": "not_disclosed",
+        "special_benefits": "verified",
+        "required_documents": "not_disclosed",
+        "application_links": "offline_assisted_lead_only"
+      },
+      "extraction_method": "html_bs4",
+      "is_js_rendered": false,
+      "data_completeness_status": "incomplete",
+      "strict_db_sync_eligible": false,
+      "missing_fields": [
+        "age_limits",
+        "income_limits",
+        "loan_amount",
+        "repayment_tenure",
+        "processing_fees",
+        "required_documents"
+      ],
+      "validation_warnings": [
+        "IPPB acts as a Loan Lead Referrer; loan amount, tenure, fees, collateral, and eligibility terms are determined by the lending partner."
+      ],
+      "published_effective_date": null,
+      "last_updated_date": null,
+      "verified_at": "2026-12-21T17:24:03.864349+00:00"
+    },
+    {
+      "product_id": "ippb-vehicle-loan-6e0328be3b",
+      "bank": "india_post_payments_bank",
+      "bank_name": "India Post Payments Bank (IPPB)",
+      "lending_partner": "HDFC Bank",
+      "service_locations": "Pan India",
+      "referral_only_notice": "Vehicle Loan At India Post Payments Bank (IPPB), we understand your aspiration to own your dream two-wheeler (2W), four-wheeler (4W), or commercial vehicle. That's why we offer a convenient vehicle loan referral service to help you navigate the process and get behind the wheel of your desired vehicle. Select Lending Partner Interest Rate Service Locations HD",
+      "loan_name": "IPPB Auto Loan (New Vehicle – Personal Use) (HDFC Bank)",
+      "primary_category": "vehicle",
+      "category_tags": [
+        "vehicle"
+      ],
+      "description": "At India Post Payments Bank (IPPB), we understand your aspiration to own your dream two-wheeler (2W), four-wheeler (4W), or commercial vehicle. That's why we offer a convenient vehicle loan referral service to help you navigate the process and get behind the wheel of your desired vehicle.",
+      "loan_purpose": "At India Post Payments Bank (IPPB), we understand your aspiration to own your dream two-wheeler (2W), four-wheeler (4W), or commercial vehicle. That's why we offer a convenient vehicle loan referral service to help you navigate the process and get behind the wheel of your desired vehicle.",
+      "target_customers": [
+        "At India Post Payments Bank (IPPB), we understand your aspiration to own your dream two-wheeler (2W), four-wheeler (4W), or commercial vehicle. That's why we offer a convenient vehicle loan referral service to help you navigate the process and get behind the wheel of your desired vehicle."
+      ],
+      "eligibility_criteria": [
+        "Subject to eligibility criteria and credit appraisal set by lending partner HDFC Bank."
+      ],
+      "employment_types": [],
+      "credit_score_requirement": null,
+      "experience_requirement": null,
+      "age_limits": {
+        "min_age_years": null,
+        "max_age_years": null,
+        "age_at_loan_maturity": null,
+        "category_age_conditions": [],
+        "raw_text": null,
+        "data_status": "not_disclosed",
+        "source_url": "https://ippbonline.bank.in/web/ippb/vehicle-loan"
+      },
+      "income_limits": {
+        "min_monthly_income_inr": null,
+        "min_annual_income_inr": null,
+        "max_annual_income_inr": null,
+        "raw_text": null
+      },
+      "loan_amount": {
+        "min_amount_inr": null,
+        "max_amount_inr": null,
+        "no_upper_limit": null,
+        "income_based_multiplier": null,
+        "margin_requirement": null,
+        "special_purpose_limits": [],
+        "raw_text": null
+      },
+      "interest_rate": {
+        "min_rate_pct": 8.3,
+        "max_rate_pct": 11.0,
+        "rate_type": null,
+        "benchmark": null,
+        "spread_pct": null,
+        "women_concession_pct": null,
+        "category_concessions": [],
+        "effective_date": null,
+        "raw_text": "Auto loan (New vehicle – Personal use only) 8.30% to 11.00%",
+        "rate_slabs": [
+          {
+            "tier": null,
+            "description": "Auto loan (New vehicle – Personal use only) 8.30% to 11.00%",
+            "min_rate_pct": 8.3,
+            "max_rate_pct": 11.0,
+            "rate_basis": "per_annum"
+          }
+        ],
+        "conflicts": []
+      },
+      "repayment_tenure": {
+        "min_months": null,
+        "max_months": null,
+        "moratorium_period": null,
+        "repayment_frequency": null,
+        "repayment_options": null,
+        "prepayment_rules": null,
+        "foreclosure_charges": null,
+        "raw_text": null
+      },
+      "processing_fees": null,
+      "charges": {
+        "processing_fees": null,
+        "documentation_charges": null,
+        "administrative_charges": null,
+        "penal_charges": null,
+        "other_charges": null,
+        "gst_applicable": null,
+        "gst_note": null,
+        "raw_text": null
+      },
+      "special_benefits": [
+        "Service locations: Pan India"
+      ],
+      "special_features": {
+        "women_concessions": [],
+        "student_concessions": [],
+        "disability_benefits": [],
+        "government_subsidies": [],
+        "special_conditions": [
+          "Referral partner: HDFC Bank",
+          "Service locations: Pan India"
+        ],
+        "tax_benefits": [],
+        "insurance_requirements": [],
+        "insurance_charges": null,
+        "terms_and_conditions": []
+      },
+      "collateral_requirements": {
+        "is_collateral_required": null,
+        "collateral_free_limit_inr": null,
+        "primary_security": null,
+        "collateral_security": null,
+        "guarantor_requirement": null,
+        "raw_text": null
+      },
+      "required_documents": [],
+      "documents_breakdown": {
+        "identity_proof": [],
+        "address_proof": [],
+        "income_proof": [],
+        "bank_statements": [],
+        "property_or_collateral_docs": [],
+        "other_documents": []
+      },
+      "application_links": [
+        "https://www.hdfcbank.com/personal/borrow/popular-loans"
+      ],
+      "application_info": {
+        "application_status": "assisted_branch_or_doorstep_referral",
+        "official_application_url": "https://www.hdfcbank.com/personal/borrow/popular-loans",
+        "alternate_application_urls": [],
+        "invalid_application_links": [],
+        "application_procedure": [
+          "Visit nearest Post Office or request doorstep assistance from GDS/Postman enabled with ऋृण Setu (Rin Setu) app to generate a loan lead.",
+          "Or use self-service through the IPPB Mobile Banking App."
+        ],
+        "branch_and_contact": {
+          "gro_details": "Mr. Mehernosh Dhamodiwala , grievance.redressal@hdfcbank.com",
+          "partner_website": "https://www.hdfcbank.com/personal/borrow/popular-loans",
+          "gro_source_url": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+        }
+      },
+      "source_urls": [
+        "https://ippbonline.bank.in/web/ippb/vehicle-loan",
+        "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      ],
+      "source_pdfs": [],
+      "field_sources": {
+        "basic_info": "https://ippbonline.bank.in/web/ippb/vehicle-loan",
+        "interest_rate": "https://ippbonline.bank.in/web/ippb/vehicle-loan",
+        "application_links": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      },
+      "field_status": {
+        "description": "verified",
+        "eligibility_criteria": "partner_discretion",
+        "age_limits": "not_disclosed",
+        "income_limits": "not_disclosed",
+        "loan_amount": "not_disclosed",
+        "interest_rate": "verified",
+        "repayment_tenure": "not_disclosed",
+        "processing_fees": "not_disclosed",
+        "collateral_requirements": "not_disclosed",
+        "special_benefits": "verified",
+        "required_documents": "not_disclosed",
+        "application_links": "assisted_branch_or_doorstep_referral"
+      },
+      "extraction_method": "html_bs4",
+      "is_js_rendered": false,
+      "data_completeness_status": "incomplete",
+      "strict_db_sync_eligible": false,
+      "missing_fields": [
+        "age_limits",
+        "income_limits",
+        "loan_amount",
+        "repayment_tenure",
+        "processing_fees",
+        "required_documents"
+      ],
+      "validation_warnings": [
+        "IPPB acts as a Loan Lead Referrer; loan amount, tenure, fees, collateral, and eligibility terms are determined by the lending partner."
+      ],
+      "published_effective_date": null,
+      "last_updated_date": null,
+      "verified_at": "2026-12-21T17:24:03.864349+00:00"
+    },
+    {
+      "product_id": "ippb-vehicle-loan-6a7e887a86",
+      "bank": "india_post_payments_bank",
+      "bank_name": "India Post Payments Bank (IPPB)",
+      "lending_partner": "HDFC Bank",
+      "service_locations": "Pan India",
+      "referral_only_notice": "Vehicle Loan At India Post Payments Bank (IPPB), we understand your aspiration to own your dream two-wheeler (2W), four-wheeler (4W), or commercial vehicle. That's why we offer a convenient vehicle loan referral service to help you navigate the process and get behind the wheel of your desired vehicle. Select Lending Partner Interest Rate Service Locations HD",
+      "loan_name": "IPPB Commercial Vehicle Loan (HDFC Bank)",
+      "primary_category": "vehicle",
+      "category_tags": [
+        "vehicle"
+      ],
+      "description": "At India Post Payments Bank (IPPB), we understand your aspiration to own your dream two-wheeler (2W), four-wheeler (4W), or commercial vehicle. That's why we offer a convenient vehicle loan referral service to help you navigate the process and get behind the wheel of your desired vehicle.",
+      "loan_purpose": "At India Post Payments Bank (IPPB), we understand your aspiration to own your dream two-wheeler (2W), four-wheeler (4W), or commercial vehicle. That's why we offer a convenient vehicle loan referral service to help you navigate the process and get behind the wheel of your desired vehicle.",
+      "target_customers": [
+        "At India Post Payments Bank (IPPB), we understand your aspiration to own your dream two-wheeler (2W), four-wheeler (4W), or commercial vehicle. That's why we offer a convenient vehicle loan referral service to help you navigate the process and get behind the wheel of your desired vehicle."
+      ],
+      "eligibility_criteria": [
+        "Subject to eligibility criteria and credit appraisal set by lending partner HDFC Bank."
+      ],
+      "employment_types": [],
+      "credit_score_requirement": null,
+      "experience_requirement": null,
+      "age_limits": {
+        "min_age_years": null,
+        "max_age_years": null,
+        "age_at_loan_maturity": null,
+        "category_age_conditions": [],
+        "raw_text": null,
+        "data_status": "not_disclosed",
+        "source_url": "https://ippbonline.bank.in/web/ippb/vehicle-loan"
+      },
+      "income_limits": {
+        "min_monthly_income_inr": null,
+        "min_annual_income_inr": null,
+        "max_annual_income_inr": null,
+        "raw_text": null
+      },
+      "loan_amount": {
+        "min_amount_inr": null,
+        "max_amount_inr": null,
+        "no_upper_limit": null,
+        "income_based_multiplier": null,
+        "margin_requirement": null,
+        "special_purpose_limits": [],
+        "raw_text": null
+      },
+      "interest_rate": {
+        "min_rate_pct": 9.25,
+        "max_rate_pct": 9.75,
+        "rate_type": null,
+        "benchmark": null,
+        "spread_pct": null,
+        "women_concession_pct": null,
+        "category_concessions": [],
+        "effective_date": null,
+        "raw_text": "Commercial Vehicle 9.25% to 9.75%",
+        "rate_slabs": [
+          {
+            "tier": null,
+            "description": "Commercial Vehicle 9.25% to 9.75%",
+            "min_rate_pct": 9.25,
+            "max_rate_pct": 9.75,
+            "rate_basis": "per_annum"
+          }
+        ],
+        "conflicts": []
+      },
+      "repayment_tenure": {
+        "min_months": null,
+        "max_months": null,
+        "moratorium_period": null,
+        "repayment_frequency": null,
+        "repayment_options": null,
+        "prepayment_rules": null,
+        "foreclosure_charges": null,
+        "raw_text": null
+      },
+      "processing_fees": null,
+      "charges": {
+        "processing_fees": null,
+        "documentation_charges": null,
+        "administrative_charges": null,
+        "penal_charges": null,
+        "other_charges": null,
+        "gst_applicable": null,
+        "gst_note": null,
+        "raw_text": null
+      },
+      "special_benefits": [
+        "Service locations: Pan India"
+      ],
+      "special_features": {
+        "women_concessions": [],
+        "student_concessions": [],
+        "disability_benefits": [],
+        "government_subsidies": [],
+        "special_conditions": [
+          "Referral partner: HDFC Bank",
+          "Service locations: Pan India"
+        ],
+        "tax_benefits": [],
+        "insurance_requirements": [],
+        "insurance_charges": null,
+        "terms_and_conditions": []
+      },
+      "collateral_requirements": {
+        "is_collateral_required": null,
+        "collateral_free_limit_inr": null,
+        "primary_security": null,
+        "collateral_security": null,
+        "guarantor_requirement": null,
+        "raw_text": null
+      },
+      "required_documents": [],
+      "documents_breakdown": {
+        "identity_proof": [],
+        "address_proof": [],
+        "income_proof": [],
+        "bank_statements": [],
+        "property_or_collateral_docs": [],
+        "other_documents": []
+      },
+      "application_links": [
+        "https://www.hdfcbank.com/personal/borrow/popular-loans"
+      ],
+      "application_info": {
+        "application_status": "assisted_branch_or_doorstep_referral",
+        "official_application_url": "https://www.hdfcbank.com/personal/borrow/popular-loans",
+        "alternate_application_urls": [],
+        "invalid_application_links": [],
+        "application_procedure": [
+          "Visit nearest Post Office or request doorstep assistance from GDS/Postman enabled with ऋृण Setu (Rin Setu) app to generate a loan lead.",
+          "Or use self-service through the IPPB Mobile Banking App."
+        ],
+        "branch_and_contact": {
+          "gro_details": "Mr. Mehernosh Dhamodiwala , grievance.redressal@hdfcbank.com",
+          "partner_website": "https://www.hdfcbank.com/personal/borrow/popular-loans",
+          "gro_source_url": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+        }
+      },
+      "source_urls": [
+        "https://ippbonline.bank.in/web/ippb/vehicle-loan",
+        "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      ],
+      "source_pdfs": [],
+      "field_sources": {
+        "basic_info": "https://ippbonline.bank.in/web/ippb/vehicle-loan",
+        "interest_rate": "https://ippbonline.bank.in/web/ippb/vehicle-loan",
+        "application_links": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      },
+      "field_status": {
+        "description": "verified",
+        "eligibility_criteria": "partner_discretion",
+        "age_limits": "not_disclosed",
+        "income_limits": "not_disclosed",
+        "loan_amount": "not_disclosed",
+        "interest_rate": "verified",
+        "repayment_tenure": "not_disclosed",
+        "processing_fees": "not_disclosed",
+        "collateral_requirements": "not_disclosed",
+        "special_benefits": "verified",
+        "required_documents": "not_disclosed",
+        "application_links": "assisted_branch_or_doorstep_referral"
+      },
+      "extraction_method": "html_bs4",
+      "is_js_rendered": false,
+      "data_completeness_status": "incomplete",
+      "strict_db_sync_eligible": false,
+      "missing_fields": [
+        "age_limits",
+        "income_limits",
+        "loan_amount",
+        "repayment_tenure",
+        "processing_fees",
+        "required_documents"
+      ],
+      "validation_warnings": [
+        "IPPB acts as a Loan Lead Referrer; loan amount, tenure, fees, collateral, and eligibility terms are determined by the lending partner."
+      ],
+      "published_effective_date": null,
+      "last_updated_date": null,
+      "verified_at": "2026-12-21T17:24:03.864349+00:00"
+    },
+    {
+      "product_id": "ippb-vehicle-loan-b7873ae515",
+      "bank": "india_post_payments_bank",
+      "bank_name": "India Post Payments Bank (IPPB)",
+      "lending_partner": "HDFC Bank",
+      "service_locations": "Pan India",
+      "referral_only_notice": "Vehicle Loan At India Post Payments Bank (IPPB), we understand your aspiration to own your dream two-wheeler (2W), four-wheeler (4W), or commercial vehicle. That's why we offer a convenient vehicle loan referral service to help you navigate the process and get behind the wheel of your desired vehicle. Select Lending Partner Interest Rate Service Locations HD",
+      "loan_name": "IPPB Two-Wheeler (2W) Loan (HDFC Bank)",
+      "primary_category": "vehicle",
+      "category_tags": [
+        "vehicle"
+      ],
+      "description": "At India Post Payments Bank (IPPB), we understand your aspiration to own your dream two-wheeler (2W), four-wheeler (4W), or commercial vehicle. That's why we offer a convenient vehicle loan referral service to help you navigate the process and get behind the wheel of your desired vehicle.",
+      "loan_purpose": "At India Post Payments Bank (IPPB), we understand your aspiration to own your dream two-wheeler (2W), four-wheeler (4W), or commercial vehicle. That's why we offer a convenient vehicle loan referral service to help you navigate the process and get behind the wheel of your desired vehicle.",
+      "target_customers": [
+        "At India Post Payments Bank (IPPB), we understand your aspiration to own your dream two-wheeler (2W), four-wheeler (4W), or commercial vehicle. That's why we offer a convenient vehicle loan referral service to help you navigate the process and get behind the wheel of your desired vehicle."
+      ],
+      "eligibility_criteria": [
+        "Subject to eligibility criteria and credit appraisal set by lending partner HDFC Bank."
+      ],
+      "employment_types": [],
+      "credit_score_requirement": null,
+      "experience_requirement": null,
+      "age_limits": {
+        "min_age_years": null,
+        "max_age_years": null,
+        "age_at_loan_maturity": null,
+        "category_age_conditions": [],
+        "raw_text": null,
+        "data_status": "not_disclosed",
+        "source_url": "https://ippbonline.bank.in/web/ippb/vehicle-loan"
+      },
+      "income_limits": {
+        "min_monthly_income_inr": null,
+        "min_annual_income_inr": null,
+        "max_annual_income_inr": null,
+        "raw_text": null
+      },
+      "loan_amount": {
+        "min_amount_inr": null,
+        "max_amount_inr": null,
+        "no_upper_limit": null,
+        "income_based_multiplier": null,
+        "margin_requirement": null,
+        "special_purpose_limits": [],
+        "raw_text": null
+      },
+      "interest_rate": {
+        "min_rate_pct": 14.5,
+        "max_rate_pct": null,
+        "rate_type": null,
+        "benchmark": null,
+        "spread_pct": null,
+        "women_concession_pct": null,
+        "category_concessions": [],
+        "effective_date": null,
+        "raw_text": "2W loan 14.50% and above",
+        "rate_slabs": [
+          {
+            "tier": null,
+            "description": "2W loan 14.50% and above",
+            "min_rate_pct": 14.5,
+            "max_rate_pct": null,
+            "rate_basis": "per_annum"
+          }
+        ],
+        "conflicts": []
+      },
+      "repayment_tenure": {
+        "min_months": null,
+        "max_months": null,
+        "moratorium_period": null,
+        "repayment_frequency": null,
+        "repayment_options": null,
+        "prepayment_rules": null,
+        "foreclosure_charges": null,
+        "raw_text": null
+      },
+      "processing_fees": null,
+      "charges": {
+        "processing_fees": null,
+        "documentation_charges": null,
+        "administrative_charges": null,
+        "penal_charges": null,
+        "other_charges": null,
+        "gst_applicable": null,
+        "gst_note": null,
+        "raw_text": null
+      },
+      "special_benefits": [
+        "Service locations: Pan India"
+      ],
+      "special_features": {
+        "women_concessions": [],
+        "student_concessions": [],
+        "disability_benefits": [],
+        "government_subsidies": [],
+        "special_conditions": [
+          "Referral partner: HDFC Bank",
+          "Service locations: Pan India"
+        ],
+        "tax_benefits": [],
+        "insurance_requirements": [],
+        "insurance_charges": null,
+        "terms_and_conditions": []
+      },
+      "collateral_requirements": {
+        "is_collateral_required": null,
+        "collateral_free_limit_inr": null,
+        "primary_security": null,
+        "collateral_security": null,
+        "guarantor_requirement": null,
+        "raw_text": null
+      },
+      "required_documents": [],
+      "documents_breakdown": {
+        "identity_proof": [],
+        "address_proof": [],
+        "income_proof": [],
+        "bank_statements": [],
+        "property_or_collateral_docs": [],
+        "other_documents": []
+      },
+      "application_links": [
+        "https://www.hdfcbank.com/personal/borrow/popular-loans"
+      ],
+      "application_info": {
+        "application_status": "assisted_branch_or_doorstep_referral",
+        "official_application_url": "https://www.hdfcbank.com/personal/borrow/popular-loans",
+        "alternate_application_urls": [],
+        "invalid_application_links": [],
+        "application_procedure": [
+          "Visit nearest Post Office or request doorstep assistance from GDS/Postman enabled with ऋृण Setu (Rin Setu) app to generate a loan lead.",
+          "Or use self-service through the IPPB Mobile Banking App."
+        ],
+        "branch_and_contact": {
+          "gro_details": "Mr. Mehernosh Dhamodiwala , grievance.redressal@hdfcbank.com",
+          "partner_website": "https://www.hdfcbank.com/personal/borrow/popular-loans",
+          "gro_source_url": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+        }
+      },
+      "source_urls": [
+        "https://ippbonline.bank.in/web/ippb/vehicle-loan",
+        "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      ],
+      "source_pdfs": [],
+      "field_sources": {
+        "basic_info": "https://ippbonline.bank.in/web/ippb/vehicle-loan",
+        "interest_rate": "https://ippbonline.bank.in/web/ippb/vehicle-loan",
+        "application_links": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      },
+      "field_status": {
+        "description": "verified",
+        "eligibility_criteria": "partner_discretion",
+        "age_limits": "not_disclosed",
+        "income_limits": "not_disclosed",
+        "loan_amount": "not_disclosed",
+        "interest_rate": "verified",
+        "repayment_tenure": "not_disclosed",
+        "processing_fees": "not_disclosed",
+        "collateral_requirements": "not_disclosed",
+        "special_benefits": "verified",
+        "required_documents": "not_disclosed",
+        "application_links": "assisted_branch_or_doorstep_referral"
+      },
+      "extraction_method": "html_bs4",
+      "is_js_rendered": false,
+      "data_completeness_status": "incomplete",
+      "strict_db_sync_eligible": false,
+      "missing_fields": [
+        "age_limits",
+        "income_limits",
+        "loan_amount",
+        "repayment_tenure",
+        "processing_fees",
+        "required_documents"
+      ],
+      "validation_warnings": [
+        "IPPB acts as a Loan Lead Referrer; loan amount, tenure, fees, collateral, and eligibility terms are determined by the lending partner."
+      ],
+      "published_effective_date": null,
+      "last_updated_date": null,
+      "verified_at": "2026-12-21T17:24:03.864349+00:00"
+    },
+    {
+      "product_id": "ippb-vehicle-loan-832f6b0cd0",
+      "bank": "india_post_payments_bank",
+      "bank_name": "India Post Payments Bank (IPPB)",
+      "lending_partner": "HDFC Bank",
+      "service_locations": "Pan India",
+      "referral_only_notice": "Vehicle Loan At India Post Payments Bank (IPPB), we understand your aspiration to own your dream two-wheeler (2W), four-wheeler (4W), or commercial vehicle. That's why we offer a convenient vehicle loan referral service to help you navigate the process and get behind the wheel of your desired vehicle. Select Lending Partner Interest Rate Service Locations HD",
+      "loan_name": "IPPB Used Car Loan (HDFC Bank)",
+      "primary_category": "vehicle",
+      "category_tags": [
+        "vehicle"
+      ],
+      "description": "At India Post Payments Bank (IPPB), we understand your aspiration to own your dream two-wheeler (2W), four-wheeler (4W), or commercial vehicle. That's why we offer a convenient vehicle loan referral service to help you navigate the process and get behind the wheel of your desired vehicle.",
+      "loan_purpose": "At India Post Payments Bank (IPPB), we understand your aspiration to own your dream two-wheeler (2W), four-wheeler (4W), or commercial vehicle. That's why we offer a convenient vehicle loan referral service to help you navigate the process and get behind the wheel of your desired vehicle.",
+      "target_customers": [
+        "At India Post Payments Bank (IPPB), we understand your aspiration to own your dream two-wheeler (2W), four-wheeler (4W), or commercial vehicle. That's why we offer a convenient vehicle loan referral service to help you navigate the process and get behind the wheel of your desired vehicle."
+      ],
+      "eligibility_criteria": [
+        "Subject to eligibility criteria and credit appraisal set by lending partner HDFC Bank."
+      ],
+      "employment_types": [],
+      "credit_score_requirement": null,
+      "experience_requirement": null,
+      "age_limits": {
+        "min_age_years": null,
+        "max_age_years": null,
+        "age_at_loan_maturity": null,
+        "category_age_conditions": [],
+        "raw_text": null,
+        "data_status": "not_disclosed",
+        "source_url": "https://ippbonline.bank.in/web/ippb/vehicle-loan"
+      },
+      "income_limits": {
+        "min_monthly_income_inr": null,
+        "min_annual_income_inr": null,
+        "max_annual_income_inr": null,
+        "raw_text": null
+      },
+      "loan_amount": {
+        "min_amount_inr": null,
+        "max_amount_inr": null,
+        "no_upper_limit": null,
+        "income_based_multiplier": null,
+        "margin_requirement": null,
+        "special_purpose_limits": [],
+        "raw_text": null
+      },
+      "interest_rate": {
+        "min_rate_pct": 9.5,
+        "max_rate_pct": 17.0,
+        "rate_type": null,
+        "benchmark": null,
+        "spread_pct": null,
+        "women_concession_pct": null,
+        "category_concessions": [],
+        "effective_date": null,
+        "raw_text": "Used Car 9.50% to 17%",
+        "rate_slabs": [
+          {
+            "tier": null,
+            "description": "Used Car 9.50% to 17%",
+            "min_rate_pct": 9.5,
+            "max_rate_pct": 17.0,
+            "rate_basis": "per_annum"
+          }
+        ],
+        "conflicts": []
+      },
+      "repayment_tenure": {
+        "min_months": null,
+        "max_months": null,
+        "moratorium_period": null,
+        "repayment_frequency": null,
+        "repayment_options": null,
+        "prepayment_rules": null,
+        "foreclosure_charges": null,
+        "raw_text": null
+      },
+      "processing_fees": null,
+      "charges": {
+        "processing_fees": null,
+        "documentation_charges": null,
+        "administrative_charges": null,
+        "penal_charges": null,
+        "other_charges": null,
+        "gst_applicable": null,
+        "gst_note": null,
+        "raw_text": null
+      },
+      "special_benefits": [
+        "Service locations: Pan India"
+      ],
+      "special_features": {
+        "women_concessions": [],
+        "student_concessions": [],
+        "disability_benefits": [],
+        "government_subsidies": [],
+        "special_conditions": [
+          "Referral partner: HDFC Bank",
+          "Service locations: Pan India"
+        ],
+        "tax_benefits": [],
+        "insurance_requirements": [],
+        "insurance_charges": null,
+        "terms_and_conditions": []
+      },
+      "collateral_requirements": {
+        "is_collateral_required": null,
+        "collateral_free_limit_inr": null,
+        "primary_security": null,
+        "collateral_security": null,
+        "guarantor_requirement": null,
+        "raw_text": null
+      },
+      "required_documents": [],
+      "documents_breakdown": {
+        "identity_proof": [],
+        "address_proof": [],
+        "income_proof": [],
+        "bank_statements": [],
+        "property_or_collateral_docs": [],
+        "other_documents": []
+      },
+      "application_links": [
+        "https://www.hdfcbank.com/personal/borrow/popular-loans"
+      ],
+      "application_info": {
+        "application_status": "assisted_branch_or_doorstep_referral",
+        "official_application_url": "https://www.hdfcbank.com/personal/borrow/popular-loans",
+        "alternate_application_urls": [],
+        "invalid_application_links": [],
+        "application_procedure": [
+          "Visit nearest Post Office or request doorstep assistance from GDS/Postman enabled with ऋृण Setu (Rin Setu) app to generate a loan lead.",
+          "Or use self-service through the IPPB Mobile Banking App."
+        ],
+        "branch_and_contact": {
+          "gro_details": "Mr. Mehernosh Dhamodiwala , grievance.redressal@hdfcbank.com",
+          "partner_website": "https://www.hdfcbank.com/personal/borrow/popular-loans",
+          "gro_source_url": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+        }
+      },
+      "source_urls": [
+        "https://ippbonline.bank.in/web/ippb/vehicle-loan",
+        "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      ],
+      "source_pdfs": [],
+      "field_sources": {
+        "basic_info": "https://ippbonline.bank.in/web/ippb/vehicle-loan",
+        "interest_rate": "https://ippbonline.bank.in/web/ippb/vehicle-loan",
+        "application_links": "https://ippbonline.bank.in/web/ippb/gro-loan-referral-services"
+      },
+      "field_status": {
+        "description": "verified",
+        "eligibility_criteria": "partner_discretion",
+        "age_limits": "not_disclosed",
+        "income_limits": "not_disclosed",
+        "loan_amount": "not_disclosed",
+        "interest_rate": "verified",
+        "repayment_tenure": "not_disclosed",
+        "processing_fees": "not_disclosed",
+        "collateral_requirements": "not_disclosed",
+        "special_benefits": "verified",
+        "required_documents": "not_disclosed",
+        "application_links": "assisted_branch_or_doorstep_referral"
+      },
+      "extraction_method": "html_bs4",
+      "is_js_rendered": false,
+      "data_completeness_status": "incomplete",
+      "strict_db_sync_eligible": false,
+      "missing_fields": [
+        "age_limits",
+        "income_limits",
+        "loan_amount",
+        "repayment_tenure",
+        "processing_fees",
+        "required_documents"
+      ],
+      "validation_warnings": [
+        "IPPB acts as a Loan Lead Referrer; loan amount, tenure, fees, collateral, and eligibility terms are determined by the lending partner."
+      ],
+      "published_effective_date": null,
+      "last_updated_date": null,
+      "verified_at": "2026-12-21T17:24:03.864349+00:00"
+    }
+  ]
+}
